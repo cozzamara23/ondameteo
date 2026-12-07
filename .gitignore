@@ -1,0 +1,30 @@
+# env
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+
+node_modules
+*.local
+
+# Build output and local tooling
+dist
+.tanstack
+
+
+# editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.sw?
+
+
+# Python forecast pipeline
+__pycache__/
+*.py[cod]
+*.nc
+.forecast-tmp/
