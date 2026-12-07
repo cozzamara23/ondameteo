@@ -423,7 +423,7 @@ function HomeContent() {
               <WaveChart hourly={report?.hourly || []} from={startIndex} />
             </div>
 
-            {openMeteo?.hourly?.time?.length ? <OpenMeteoComparison data={openMeteo} /> : null}
+            {openMeteo?.hourly?.time?.length ? <OpenMeteoComparison data={openMeteo} report={report} /> : null}
 
             <div id="settimana" style={anchor} data-pdf-block="giorni">
               <DailyForecast daily={report?.daily || []} />
