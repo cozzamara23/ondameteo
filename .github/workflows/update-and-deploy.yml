@@ -1,6 +1,8 @@
 name: Update forecasts and deploy OndaMeteo
 
 on:
+  push:
+    branches: [main]
   schedule:
     # Copernicus Marine publishes two forecast cycles daily; run after the target delivery windows.
     - cron: '17 8,22 * * *'
