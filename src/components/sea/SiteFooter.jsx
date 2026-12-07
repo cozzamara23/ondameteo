@@ -1,4 +1,5 @@
-import { ShieldAlert } from "lucide-react";
+import { useEffect } from "react";
+import { ShieldAlert, ChartNoAxesColumnIncreasing } from "lucide-react";
 import { useT } from "@/lib/i18n";
 
 const SOURCES = [
@@ -9,6 +10,20 @@ const SOURCES = [
 
 export default function SiteFooter() {
   const { t } = useT();
+
+  useEffect(() => {
+    if (document.querySelector('script[data-goatcounter="https://ondameteo.goatcounter.com/count"]')) return;
+    const script = document.createElement("script");
+    script.setAttribute("data-goatcounter", "https://ondameteo.goatcounter.com/count");
+    script.async = true;
+    script.src = "https://gc.zgo.at/count.js";
+    script.onload = () => {
+      if (window.goatcounter?.visit_count) {
+        window.goatcounter.visit_count({ append: "#ondameteo-visit-count", path: "TOTAL", no_branding: true });
+      }
+    };
+    document.head.appendChild(script);
+  }, []);
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-border bg-secondary/40">
@@ -21,6 +36,20 @@ export default function SiteFooter() {
             <p>{t("ft.p2")}</p>
             <p>{t("ft.p3")}</p>
           </div>
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card px-5 py-4">
+          <div className="flex items-center gap-3">
+            <ChartNoAxesColumnIncreasing className="h-5 w-5 text-accent" aria-hidden="true" />
+            <div>
+              <p className="text-sm font-semibold text-foreground">Visite totali al sito</p>
+              <p className="text-xs text-muted-foreground">Conteggio aggiornato da GoatCounter</p>
+            </div>
+          </div>
+          <div id="ondameteo-visit-count" className="min-h-[60px] min-w-[150px] text-sm font-semibold text-foreground" aria-live="polite">
+            Conteggio in caricamento…
+          </div>
+          <a href="https://ondameteo.goatcounter.com/" target="_blank" rel="noreferrer noopener" className="text-xs font-medium text-accent underline-offset-2 hover:underline">Statistiche ↗</a>
         </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground">
