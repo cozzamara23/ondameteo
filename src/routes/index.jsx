@@ -269,7 +269,7 @@ function HomeContent() {
     { id: "previsioni", label: tx("nav.forecast", null, lang) },
     ...(showTravel ? [{ id: "corse", label: tx("nav.trips", null, lang) }] : []),
     { id: "onde", label: tx("nav.chart", null, lang) },
-    { id: "meteo-11-giorni", label: "11 GIORNI" },
+    { id: "meteo-11-giorni", label: "OPEN-METEO" },
     { id: "traghetti", label: tx("nav.ferries", null, lang) },
   ];
   // Quando si salta a una sezione, il titolo non finisce sotto le barre fisse.
@@ -412,18 +412,16 @@ function HomeContent() {
             </div>
 
             {openMeteo?.hourly?.time?.length ? (
-              <details id="meteo-11-giorni" name="forecast-sources" className="group rounded-[24px] border border-border bg-card" style={anchor}>
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 sm:px-7">
-                  <span>
-                    <span className="block font-display text-xl font-semibold text-foreground">Open-Meteo</span>
-                    <span className="mt-1 block text-xs text-muted-foreground">Confronto indipendente · previsioni fino a 11 giorni</span>
-                  </span>
-                  <span className="shrink-0 rounded-full bg-secondary px-4 py-2 text-xs font-semibold text-accent">Apri confronto <ChevronDown className="ml-1 inline h-3.5 w-3.5 transition-transform group-open:rotate-180" /></span>
-                </summary>
-                <div className="border-t border-border p-3 sm:p-5">
+              <section id="meteo-11-giorni" style={anchor} className="scroll-mt-8">
+                <div className="mb-5">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">Fonte di confronto</p>
+                  <h2 className="mt-1 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-tight text-foreground">Open-Meteo</h2>
+                  <p className="mt-2 text-sm text-muted-foreground">Previsioni marine e meteo fino a 11 giorni · dati indipendenti da Copernicus</p>
+                </div>
+                <div className="rounded-[24px] border border-border bg-card p-3 sm:p-5">
                   <OpenMeteoComparison data={openMeteo} report={report} />
                 </div>
-              </details>
+              </section>
             ) : null}
 
             <div id="settimana" style={anchor} data-pdf-block="giorni">
