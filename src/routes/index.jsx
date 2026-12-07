@@ -296,7 +296,12 @@ function HomeContent() {
             <div className="absolute inset-0 bg-gradient-to-b from-foreground/35 via-foreground/45 to-foreground/80" />
 
             <div className="relative mx-auto flex h-full max-w-[120rem] flex-col justify-between px-5 py-5 sm:px-8 lg:px-16">
-              <div data-pdf-ignore="true" className="flex flex-wrap items-center justify-end gap-2">
+              <div data-pdf-ignore="true" className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-3 rounded-full bg-foreground/30 py-1.5 pl-1.5 pr-4 text-background backdrop-blur-md">
+                  <img src={import.meta.env.BASE_URL + "images/logo.svg"} alt="Logo OndaMeteo" width="48" height="48" className="h-12 w-12 rounded-full object-cover" />
+                  <span className="font-display text-sm font-semibold tracking-wide">OndaMeteo</span>
+                </div>
+                <div className="flex flex-wrap items-center justify-end gap-2">
                 {fetchedLabel ? (
                   <span className="rounded-full bg-foreground/35 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.1em] text-background backdrop-blur">
                     {t("hero.updated")} <span className="font-semibold tnum">{fetchedLabel}</span>
@@ -317,6 +322,7 @@ function HomeContent() {
                   blocks={PDF_BLOCKS}
                   data={{ report, narrative, eoltravel, liberty }}
                 />
+                </div>
               </div>
 
               <div className="pb-16 sm:pb-20">
