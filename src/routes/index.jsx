@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
-import { AlertTriangle, ChevronDown, MapPin, RefreshCw } from "lucide-react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { AlertTriangle, ChevronDown, MapPin } from "lucide-react";
 import TopBar from "@/components/sea/TopBar";
 import TodaySummary from "@/components/sea/TodaySummary";
 import HeroWave from "@/components/sea/HeroWave";
@@ -160,8 +160,6 @@ function HomeContent() {
   const { t, lang } = useT();
   const { report, openMeteo, eoltravel, liberty } = Route.useLoaderData();
   const navigate = useNavigate();
-  const router = useRouter();
-  const [refreshing, setRefreshing] = useState(false);
   const [showMore, setShowMore] = useState(false);
   const headerHeight = useHeaderHeight();
 
@@ -193,15 +191,6 @@ function HomeContent() {
   };
 
   const clearRecents = () => setRecents(clearRecentPlaces());
-
-  const refreshAll = async () => {
-    setRefreshing(true);
-    try {
-      await router.invalidate();
-    } finally {
-      setRefreshing(false);
-    }
-  };
 
   useEffect(() => {
     setQuery(currentLabel);
@@ -316,16 +305,6 @@ function HomeContent() {
                     {t("hero.updated")} <span className="font-semibold tnum">{fetchedLabel}</span>
                   </span>
                 ) : null}
-                <button
-                  type="button"
-                  onClick={refreshAll}
-                  disabled={refreshing}
-                  aria-label={t("hero.refresh")}
-                  title={t("hero.refresh")}
-                  className="flex h-12 w-12 items-center justify-center rounded-full border border-background/30 bg-foreground/35 text-background backdrop-blur transition hover:bg-foreground/50 disabled:opacity-60"
-                >
-                  <RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`} aria-hidden="true" />
-                </button>
                 <PdfExport
                   place={currentLabel}
                   blocks={PDF_BLOCKS}
@@ -424,9 +403,18 @@ function HomeContent() {
             </div>
 
             {openMeteo?.hourly?.time?.length ? (
-              <div id="meteo-11-giorni" style={anchor}>
-                <OpenMeteoComparison data={openMeteo} report={report} />
-              </div>
+              <details id="meteo-11-giorni" name="forecast-sources" className="group rounded-[24px] border border-border bg-card" style={anchor}>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 sm:px-7">
+                  <span>
+                    <span className="block font-display text-xl font-semibold text-foreground">Open-Meteo</span>
+                    <span className="mt-1 block text-xs text-muted-foreground">Confronto indipendente · previsioni fino a 11 giorni</span>
+                  </span>
+                  <span className="shrink-0 rounded-full bg-secondary px-4 py-2 text-xs font-semibold text-accent">Apri confronto <ChevronDown className="ml-1 inline h-3.5 w-3.5 transition-transform group-open:rotate-180" /></span>
+                </summary>
+                <div className="border-t border-border p-3 sm:p-5">
+                  <OpenMeteoComparison data={openMeteo} report={report} />
+                </div>
+              </details>
             ) : null}
 
             <div id="settimana" style={anchor} data-pdf-block="giorni">
