@@ -1,0 +1,468 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
+import { AlertTriangle, ChevronDown, MapPin, RefreshCw } from "lucide-react";
+import TopBar from "@/components/sea/TopBar";
+import TodaySummary from "@/components/sea/TodaySummary";
+import HeroWave from "@/components/sea/HeroWave";
+import WaveChart from "@/components/sea/WaveChart";
+import ForecastNarrative from "@/components/sea/ForecastNarrative";
+import OceanMetrics from "@/components/sea/OceanMetrics";
+import DailyForecast from "@/components/sea/DailyForecast";
+import PdfExport from "@/components/sea/PdfExport";
+import TravelPlanner from "@/components/sea/TravelPlanner";
+import SiteFooter from "@/components/sea/SiteFooter";
+import { POPULAR_SPOTS } from "@/lib/seaDefaults";
+import {
+  addRecentPlace,
+  clearRecentPlaces,
+  isSamePlace,
+  placeToSearch,
+  readFavorite,
+  readRecentPlaces,
+  writeFavorite,
+} from "@/lib/seaPlaces";
+import { buildNarrative } from "@/lib/seaNarrative";
+import { weatherInfo } from "@/lib/seaFormat";
+import { isEolieArea } from "@/lib/travelAdvice";
+import { LangProvider, localeOf, useT } from "@/lib/i18n";
+import { tx } from "@/lib/i18n-extra";
+
+// Sezioni del PDF, nell'ordine in cui compaiono nel documento.
+const PDF_BLOCKS = [
+  { id: "onde", labelKey: "blk.onde" },
+  { id: "grafico", labelKey: "blk.grafico" },
+  { id: "previsione", labelKey: "blk.previsione" },
+  { id: "giorni", labelKey: "blk.giorni" },
+  { id: "partenze", labelKey: "blk.partenze" },
+  { id: "dati", labelKey: "blk.dati", defaultOn: false },
+];
+
+const toNum = (v) => {
+  if (v == null || v === "") return undefined;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : undefined;
+};
+
+export const Route = createFileRoute("/")({
+  validateSearch: (search) => ({
+    lat: toNum(search.lat),
+    lon: toNum(search.lon),
+    nome: search.nome ? String(search.nome) : undefined,
+    regione: search.regione ? String(search.regione) : undefined,
+    paese: search.paese ? String(search.paese) : undefined,
+  }),
+  loaderDeps: ({ search }) => ({
+    lat: search.lat,
+    lon: search.lon,
+    nome: search.nome,
+  }),
+  loader: async ({ deps }) => {
+    const spot = POPULAR_SPOTS.find((item) =>
+      (deps.nome && item.name.toLowerCase() === deps.nome.toLowerCase()) ||
+      (deps.lat != null && deps.lon != null && Math.abs(item.latitude - deps.lat) < 0.02 && Math.abs(item.longitude - deps.lon) < 0.02),
+    ) || POPULAR_SPOTS[0];
+    const url = `${import.meta.env.BASE_URL}forecasts/${spot.id}.json`;
+    let report;
+    try {
+      const response = await fetch(url, { cache: "no-cache" });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      report = await response.json();
+    } catch {
+      report = createPendingReport(spot);
+    }
+    return {
+      report,
+      eoltravel: { items: [], channelUrl: "https://t.me/eoltravel", failed: false },
+      liberty: { items: [], channelUrl: "https://t.me/libertylinesmilazzo", failed: false },
+    };
+  },
+  head: ({ loaderData }) => ({
+    meta: [
+      { title: loaderData?.report?.place?.name ? `${loaderData.report.place.name} — Mare e traghetti | OndaMeteo` : "OndaMeteo — Mare e traghetti" },
+      { name: "description", content: "Onde, vento e condizioni del mare per le isole Eolie e Milazzo, con previsioni marine e meteo." },
+    ],
+  }),
+  component: HomePage,
+});
+
+function createPendingReport(place) {
+  return {
+    place,
+    fetchedAt: null,
+    updatedAt: null,
+    current: {},
+    hourly: [],
+    daily: [],
+    partial: { marine: true, weather: true, weatherStale: false, marineStale: false, pending: true },
+    marineInfo: { source: "in attesa", point: place.id || null },
+  };
+}
+
+function HomePage() {
+  return (
+    <LangProvider>
+      <HomeContent />
+    </LangProvider>
+  );
+}
+
+// Altezza della barra in alto, per agganciare sotto di lei la barra delle sezioni.
+function useHeaderHeight() {
+  const [height, setHeight] = useState(72);
+  useEffect(() => {
+    const el = document.querySelector("header");
+    if (!el) return undefined;
+    const update = () => setHeight(el.offsetHeight);
+    update();
+    if (typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return height;
+}
+
+// Scorciatoie alle sezioni: resta in vista mentre si scorre la pagina.
+function SectionNav({ items, top, lang }) {
+  return (
+    <nav
+      data-pdf-ignore="true"
+      aria-label={tx("nav.aria", null, lang)}
+      className="sticky z-30 -mx-5 mt-8 border-b border-border bg-background/90 px-5 py-2 backdrop-blur-xl sm:-mx-8 sm:px-8 lg:-mx-16 lg:px-16"
+      style={{ top }}
+    >
+      <ul className="flex gap-1.5 overflow-x-auto no-scrollbar">
+        {items.map((item) => (
+          <li key={item.id} className="shrink-0">
+            <a
+              href={`#${item.id}`}
+              className="inline-flex h-9 items-center rounded-full bg-secondary px-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground/80 transition hover:bg-foreground hover:text-background"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+function HomeContent() {
+  const { t, lang } = useT();
+  const { report, eoltravel, liberty } = Route.useLoaderData();
+  const navigate = useNavigate();
+  const router = useRouter();
+  const [refreshing, setRefreshing] = useState(false);
+  const [showMore, setShowMore] = useState(false);
+  const headerHeight = useHeaderHeight();
+
+  const currentLabel = [report?.place?.name, report?.place?.admin1].filter(Boolean).join(", ");
+  const [query, setQuery] = useState(currentLabel);
+  const [results, setResults] = useState(POPULAR_SPOTS);
+  const [searching, setSearching] = useState(false);
+  const search = Route.useSearch();
+  const [recents, setRecents] = useState([]);
+  const [favorite, setFavorite] = useState(null);
+  const printRef = useRef(null);
+
+  useEffect(() => {
+    setRecents(readRecentPlaces());
+    setFavorite(readFavorite());
+  }, []);
+
+  // Senza località nell'URL apre la preferita scelta dall'utente.
+  useEffect(() => {
+    if (search.lat != null || search.lon != null) return;
+    if (!favorite) return;
+    navigate({ to: "/", search: placeToSearch(favorite), replace: true });
+  }, [favorite, search.lat, search.lon, navigate]);
+
+  const toggleFavorite = (spot) => {
+    const next = isSamePlace(spot, favorite) ? null : spot;
+    writeFavorite(next);
+    setFavorite(next);
+  };
+
+  const clearRecents = () => setRecents(clearRecentPlaces());
+
+  const refreshAll = async () => {
+    setRefreshing(true);
+    try {
+      await router.invalidate();
+    } finally {
+      setRefreshing(false);
+    }
+  };
+
+  useEffect(() => {
+    setQuery(currentLabel);
+  }, [currentLabel]);
+
+  useEffect(() => {
+    const q = query.trim();
+    if (q.length < 2) {
+      setResults(POPULAR_SPOTS);
+      setSearching(false);
+      return;
+    }
+    const timer = setTimeout(() => {
+      const normalized = q.toLocaleLowerCase("it");
+      setResults(POPULAR_SPOTS.filter((spot) =>
+        `${spot.name} ${spot.admin1} ${spot.country}`.toLocaleLowerCase("it").includes(normalized),
+      ));
+      setSearching(false);
+    }, 120);
+    return () => clearTimeout(timer);
+  }, [query]);
+
+  const selectSpot = (spot) => {
+    if (!spot) return;
+    setRecents(addRecentPlace(spot));
+    navigate({
+      to: "/",
+      search: {
+        lat: spot.latitude,
+        lon: spot.longitude,
+        nome: spot.name,
+        regione: spot.admin1 || undefined,
+        paese: spot.country || undefined,
+      },
+    });
+  };
+
+  const fetchedLabel = useMemo(() => {
+    if (!report?.fetchedAt) return null;
+    const d = new Date(report.fetchedAt);
+    if (Number.isNaN(d.getTime())) return null;
+    return new Intl.DateTimeFormat(localeOf(lang), {
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Europe/Rome",
+    }).format(d);
+  }, [report?.fetchedAt, lang]);
+  const fetchedAtMs = report?.fetchedAt ? new Date(report.fetchedAt).getTime() : NaN;
+  const dataIsOld = !report?.partial?.pending && (!Number.isFinite(fetchedAtMs) || Date.now() - fetchedAtMs > 18 * 60 * 60 * 1000);
+
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const narrative = useMemo(() => buildNarrative(report), [report, lang]);
+  const current = report?.current;
+  const info = weatherInfo(current?.weatherCode);
+  const noMarine = current?.waveHeight == null;
+  const showTravel = !noMarine && isEolieArea(report?.place);
+
+  const startIndex = useMemo(() => {
+    const hours = report?.hourly || [];
+    const key = String(report?.updatedAt || "").slice(0, 13);
+    const i = hours.findIndex((h) => h.time.slice(0, 13) === key);
+    return i > 0 ? i : 0;
+  }, [report]);
+
+  const navItems = [
+    { id: "oggi", label: tx("nav.today", null, lang) },
+    { id: "previsioni", label: tx("nav.forecast", null, lang) },
+    ...(showTravel ? [{ id: "corse", label: tx("nav.trips", null, lang) }] : []),
+    { id: "onde", label: tx("nav.chart", null, lang) },
+    { id: "settimana", label: tx("nav.week", null, lang) },
+    { id: "traghetti", label: tx("nav.ferries", null, lang) },
+  ];
+  // Quando si salta a una sezione, il titolo non finisce sotto le barre fisse.
+  const anchor = { scrollMarginTop: headerHeight + 64 };
+
+  return (
+    <div className="min-h-screen bg-background">
+      <TopBar
+        query={query}
+        onQueryChange={setQuery}
+        suggestions={results}
+        onSelect={selectSpot}
+        loading={searching}
+        recents={recents}
+        favorite={favorite}
+        onToggleFavorite={toggleFavorite}
+        onClearRecents={clearRecents}
+      />
+
+      <main ref={printRef}>
+        <section className="relative">
+          <div className="relative h-[300px] w-full overflow-hidden sm:h-[400px] lg:h-[440px]">
+            <div className="absolute inset-0 bg-[linear-gradient(135deg,#0d3942_0%,#176b73_48%,#8cae9c_100%)]" aria-label="Sfondo grafico ispirato al mare delle Isole Eolie" role="img">
+              <svg viewBox="0 0 1600 520" preserveAspectRatio="xMidYMid slice" className="h-full w-full opacity-35" aria-hidden="true">
+                <path d="M0 300 C180 245 300 355 480 300 S780 245 960 300 S1260 355 1440 300 S1560 275 1600 290 V520 H0Z" fill="#d5e6d9" />
+                <path d="M0 365 C220 310 350 420 570 365 S920 310 1140 365 S1420 420 1600 355 V520 H0Z" fill="#e6efe7" />
+              </svg>
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-b from-foreground/35 via-foreground/45 to-foreground/80" />
+
+            <div className="relative mx-auto flex h-full max-w-[120rem] flex-col justify-between px-5 py-5 sm:px-8 lg:px-16">
+              <div data-pdf-ignore="true" className="flex flex-wrap items-center justify-end gap-2">
+                {fetchedLabel ? (
+                  <span className="rounded-full bg-foreground/35 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.1em] text-background backdrop-blur">
+                    {t("hero.updated")} <span className="font-semibold tnum">{fetchedLabel}</span>
+                  </span>
+                ) : null}
+                <button
+                  type="button"
+                  onClick={refreshAll}
+                  disabled={refreshing}
+                  aria-label={t("hero.refresh")}
+                  title={t("hero.refresh")}
+                  className="flex h-12 w-12 items-center justify-center rounded-full border border-background/30 bg-foreground/35 text-background backdrop-blur transition hover:bg-foreground/50 disabled:opacity-60"
+                >
+                  <RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`} aria-hidden="true" />
+                </button>
+                <PdfExport
+                  place={currentLabel}
+                  blocks={PDF_BLOCKS}
+                  data={{ report, narrative, eoltravel, liberty }}
+                />
+              </div>
+
+              <div className="pb-16 sm:pb-20">
+                <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em] text-background/85">
+                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                  {t("hero.kicker")}
+                </p>
+                <h1 className="mt-2 font-display text-[clamp(2.25rem,6vw,5rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-background">
+                  {currentLabel || t("hero.place")}
+                </h1>
+                <p className="mt-2 text-sm font-medium text-background/90 sm:text-base">
+                  {info.label}
+                  {current?.airTemp != null ? ` · ${t("hero.air")} ${Math.round(current.airTemp)}°C` : ""}
+                  {current?.waterTemp != null ? ` · ${t("hero.water")} ${Math.round(current.waterTemp)}°C` : ""}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div className="mx-auto max-w-[120rem] px-5 pb-24 sm:px-8 lg:px-16">
+          {/* La risposta per chi deve partire, subito in cima */}
+          <div id="oggi" style={anchor} className="relative z-10 -mt-12 sm:-mt-14">
+            <TodaySummary report={report} />
+          </div>
+
+          <div data-pdf-block="onde" className="mt-6">
+            <HeroWave current={current} />
+          </div>
+
+          {dataIsOld ? (
+            <div className="mt-6 flex items-start gap-3 rounded-[20px] bg-[#F6E8C9] px-5 py-4 text-sm text-[#8A5A16]">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <p>{t("alert.outdated")}</p>
+            </div>
+          ) : null}
+
+          {report?.partial?.pending ? (
+            <div className="mt-6 flex items-start gap-3 rounded-[20px] bg-secondary/70 px-5 py-4 text-sm text-muted-foreground">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+              <p>La struttura del sito è pronta. Il flusso automatico dei dati marini è in configurazione: non mostriamo valori finché non sono disponibili dati verificati.</p>
+            </div>
+          ) : null}
+
+          {report?.partial?.weather ? (
+            <div className="mt-6 flex items-start gap-3 rounded-[20px] bg-[#F6E8C9] px-5 py-4 text-sm text-[#B7791F]">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <p>{t("alert.weather")}</p>
+            </div>
+          ) : null}
+
+          {report?.partial?.weatherStale || report?.partial?.marineStale ? (
+            <div className="mt-6 flex items-start gap-3 rounded-[20px] bg-secondary/60 px-5 py-4 text-sm text-muted-foreground">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+              <p>{t("alert.stale")}</p>
+            </div>
+          ) : null}
+
+          {noMarine ? (
+            <div className="mt-6 flex items-start gap-3 rounded-[20px] bg-sea-tint px-5 py-4 text-sm text-foreground">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+              <p>{report?.partial?.marine ? t("alert.marineBusy") : t("alert.inland")}</p>
+            </div>
+          ) : null}
+
+          <SectionNav items={navItems} top={headerHeight} lang={lang} />
+
+          <div className="mt-12 space-y-16 sm:mt-16 sm:space-y-24">
+            <div id="previsioni" style={anchor} data-pdf-block="previsione">
+              <ForecastNarrative
+                current={current}
+                narrative={narrative}
+                loading={false}
+                updatedAt={report?.updatedAt}
+                place={currentLabel}
+              />
+            </div>
+
+            {showTravel ? (
+              <div id="corse" style={anchor} data-pdf-block="partenze">
+                <TravelPlanner report={report} />
+              </div>
+            ) : null}
+
+            <div id="onde" style={anchor} data-pdf-block="grafico">
+              <WaveChart hourly={report?.hourly || []} from={startIndex} />
+            </div>
+
+            <div id="settimana" style={anchor} data-pdf-block="giorni">
+              <DailyForecast daily={report?.daily || []} />
+            </div>
+
+            <section id="traghetti" style={anchor}>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-tight text-foreground">
+                  {t("tg.title")}
+                </h2>
+                <p className="text-xs text-muted-foreground">Canali ufficiali da consultare prima della partenza</p>
+              </div>
+
+              <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
+                <span>
+                  {t("tg.note")}
+                  {lang !== "it" ? ` ${t("tg.original")}` : ""}
+                </span>
+              </p>
+
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                <a href="https://t.me/eoltravel" target="_blank" rel="noreferrer noopener" className="rounded-[24px] border border-border bg-card p-5 transition hover:bg-secondary/50">
+                  <p className="font-display text-xl font-semibold text-foreground">Eoltravel</p>
+                  <p className="mt-2 text-sm text-muted-foreground">Apri il canale degli aggiornamenti e degli avvisi di viaggio</p>
+                  <span className="mt-4 inline-block text-xs font-semibold text-accent">Apri canale ufficiale ↗</span>
+                </a>
+                <a href="https://t.me/libertylinesmilazzo" target="_blank" rel="noreferrer noopener" className="rounded-[24px] border border-border bg-card p-5 transition hover:bg-secondary/50">
+                  <p className="font-display text-xl font-semibold text-foreground">Liberty Lines</p>
+                  <p className="mt-2 text-sm text-muted-foreground">Consulta direttamente gli avvisi della compagnia</p>
+                  <span className="mt-4 inline-block text-xs font-semibold text-accent">Apri canale ufficiale ↗</span>
+                </a>
+              </div>
+              <p className="mt-3 text-xs text-muted-foreground">Gli avvisi non vengono acquisiti automaticamente in questa versione: verifica sempre con la compagnia prima di raggiungere il porto.</p>
+            </section>
+
+            {/* Dati di dettaglio, chiusi di base: interessano a pochi */}
+            <div data-pdf-block="dati">
+              <button
+                type="button"
+                onClick={() => setShowMore((v) => !v)}
+                aria-expanded={showMore}
+                className="flex w-full items-center justify-between gap-3 rounded-[20px] border border-border bg-card px-5 py-4 text-left text-sm font-semibold text-foreground transition hover:bg-secondary/60"
+              >
+                {showMore ? tx("om.hide", null, lang) : tx("om.show", null, lang)}
+                <ChevronDown
+                  className={`h-4 w-4 shrink-0 text-accent transition-transform ${showMore ? "rotate-180" : ""}`}
+                  aria-hidden="true"
+                />
+              </button>
+              {showMore ? (
+                <div className="mt-8">
+                  <OceanMetrics current={current} sunset={report?.daily?.[0]?.sunset} />
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <SiteFooter />
+    </div>
+  );
+}
