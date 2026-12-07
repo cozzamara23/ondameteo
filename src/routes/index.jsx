@@ -78,12 +78,20 @@ export const Route = createFileRoute("/")({
     } catch {
       report = createPendingReport(spot);
     }
-    return {
-      report,
-      openMeteo,
-      eoltravel: { items: [], channelUrl: "https://t.me/eoltravel", failed: false },
-      liberty: { items: [], channelUrl: "https://t.me/libertylinesmilazzo", failed: false },
+    const readTelegram = async (key, channelUrl) => {
+      try {
+        const response = await fetch(import.meta.env.BASE_URL + "telegram/" + key + ".json", { cache: "no-cache" });
+        if (!response.ok) throw new Error("Telegram feed unavailable");
+        return await response.json();
+      } catch {
+        return { items: [], channelUrl, failed: true };
+      }
     };
+    const [eoltravel, liberty] = await Promise.all([
+      readTelegram("eoltravel", "https://t.me/eoltravel"),
+      readTelegram("liberty", "https://t.me/libertylinesmilazzo"),
+    ]);
+    return { report, openMeteo, eoltravel, liberty };
   },
   head: ({ loaderData }) => ({
     meta: [
@@ -438,19 +446,39 @@ function HomeContent() {
                 </span>
               </p>
 
-              <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                <a href="https://t.me/eoltravel" target="_blank" rel="noreferrer noopener" className="rounded-[24px] border border-border bg-card p-5 transition hover:bg-secondary/50">
-                  <p className="font-display text-xl font-semibold text-foreground">Eoltravel</p>
-                  <p className="mt-2 text-sm text-muted-foreground">Apri il canale degli aggiornamenti e degli avvisi di viaggio</p>
-                  <span className="mt-4 inline-block text-xs font-semibold text-accent">Apri canale ufficiale ↗</span>
-                </a>
-                <a href="https://t.me/libertylinesmilazzo" target="_blank" rel="noreferrer noopener" className="rounded-[24px] border border-border bg-card p-5 transition hover:bg-secondary/50">
-                  <p className="font-display text-xl font-semibold text-foreground">Liberty Lines</p>
-                  <p className="mt-2 text-sm text-muted-foreground">Consulta direttamente gli avvisi della compagnia</p>
-                  <span className="mt-4 inline-block text-xs font-semibold text-accent">Apri canale ufficiale ↗</span>
-                </a>
+              <div className="mt-6 grid gap-5 lg:grid-cols-2">
+                {[
+                  { key: "eoltravel", title: "Eoltravel", data: eoltravel, description: "Avvisi e aggiornamenti sui collegamenti marittimi" },
+                  { key: "liberty", title: "Liberty Lines", data: liberty, description: "Comunicazioni e avvisi della compagnia" },
+                ].map((channel) => (
+                  <div key={channel.key} className="overflow-hidden rounded-[24px] border border-border bg-card">
+                    <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
+                      <div>
+                        <p className="font-display text-xl font-semibold text-foreground">{channel.title}</p>
+                        <p className="mt-1 text-xs text-muted-foreground">{channel.description}</p>
+                      </div>
+                      <a href={channel.data.channelUrl || (channel.key === "eoltravel" ? "https://t.me/eoltravel" : "https://t.me/libertylinesmilazzo")} target="_blank" rel="noreferrer noopener" className="shrink-0 text-xs font-semibold text-accent underline underline-offset-4">Canale ↗</a>
+                    </div>
+                    <div className="divide-y divide-border">
+                      {channel.data.items?.length ? channel.data.items.slice(0, 6).map((post) => (
+                        <article key={post.id || post.url} className="px-5 py-4">
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+                            {post.publishedAt ? new Intl.DateTimeFormat("it-IT", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" }).format(new Date(post.publishedAt)) : ""}
+                          </p>
+                          <p className="mt-1 text-sm font-semibold text-foreground">{post.headline}</p>
+                          {post.text && post.text !== post.headline ? <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{post.text}</p> : null}
+                          {post.url ? <a href={post.url} target="_blank" rel="noreferrer noopener" className="mt-3 inline-block text-xs font-semibold text-accent underline underline-offset-4">Leggi su Telegram ↗</a> : null}
+                        </article>
+                      )) : (
+                        <p className="px-5 py-5 text-sm text-muted-foreground">
+                          {channel.data.failed ? "Avvisi temporaneamente non disponibili. Apri il canale ufficiale per gli aggiornamenti." : "Nessun avviso disponibile al momento."}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                ))}
               </div>
-              <p className="mt-3 text-xs text-muted-foreground">Gli avvisi non vengono acquisiti automaticamente in questa versione: verifica sempre con la compagnia prima di raggiungere il porto.</p>
+              <p className="mt-3 text-xs text-muted-foreground">Gli avvisi sono estratti dai canali pubblici e possono arrivare con qualche minuto di ritardo. Per decisioni di viaggio verifica sempre il messaggio originale e la compagnia.</p>
             </section>
 
             {/* Dati di dettaglio, chiusi di base: interessano a pochi */}
