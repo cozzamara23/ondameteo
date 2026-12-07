@@ -41,3 +41,6 @@ Il prodotto onde usa il dataset orario `cmems_mod_med_wav_anfc_4.2km_PT1H-i`, pr
 ## Pubblicazione e dominio
 
 In **Settings → Pages → Build and deployment**, impostare **Source: GitHub Actions**. Prima di collegare `ondameteo.com`, verificare che il primo aggiornamento dei dati e la pubblicazione siano riusciti. **Non modificare i DNS prima del collaudo.**
+
+
+Verifica automatica credenziali e deploy avviata il 7 dicembre 2026.
