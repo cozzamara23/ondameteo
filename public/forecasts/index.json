@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "status": "pending",
+  "locations": [
+    "lipari",
+    "vulcano",
+    "salina",
+    "panarea",
+    "stromboli",
+    "filicudi",
+    "alicudi",
+    "milazzo"
+  ]
+}

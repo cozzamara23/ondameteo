@@ -1,0 +1,26 @@
+{
+  "place": {
+    "id": "panarea",
+    "name": "Panarea",
+    "admin1": "Isole Eolie",
+    "country": "Italia",
+    "latitude": 38.638,
+    "longitude": 15.076
+  },
+  "fetchedAt": null,
+  "updatedAt": null,
+  "current": {},
+  "hourly": [],
+  "daily": [],
+  "partial": {
+    "marine": true,
+    "weather": true,
+    "weatherStale": false,
+    "marineStale": false,
+    "pending": true
+  },
+  "marineInfo": {
+    "source": "in attesa",
+    "point": "panarea"
+  }
+}

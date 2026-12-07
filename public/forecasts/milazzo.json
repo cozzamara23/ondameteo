@@ -1,0 +1,26 @@
+{
+  "place": {
+    "id": "milazzo",
+    "name": "Milazzo",
+    "admin1": "Sicilia",
+    "country": "Italia",
+    "latitude": 38.2213,
+    "longitude": 15.2414
+  },
+  "fetchedAt": null,
+  "updatedAt": null,
+  "current": {},
+  "hourly": [],
+  "daily": [],
+  "partial": {
+    "marine": true,
+    "weather": true,
+    "weatherStale": false,
+    "marineStale": false,
+    "pending": true
+  },
+  "marineInfo": {
+    "source": "in attesa",
+    "point": "milazzo"
+  }
+}

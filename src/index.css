@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 30% 94%;
+    --foreground: 207 68% 13%;
+    --card: 40 47% 97%;
+    --card-foreground: 207 68% 13%;
+    --popover: 40 47% 97%;
+    --popover-foreground: 207 68% 13%;
+    /* Verde petrolio del logo dell'onda */
+    --primary: 183 37% 35%;
+    --primary-foreground: 40 47% 97%;
+    --secondary: 42 28% 90%;
+    --secondary-foreground: 207 68% 13%;
+    --muted: 42 28% 90%;
+    --muted-foreground: 207 15% 42%;
+    --accent: 195 64% 33%;
+    --accent-foreground: 40 47% 97%;
+    --destructive: 8 62% 47%;
+    --destructive-foreground: 40 47% 97%;
+    --border: 44 18% 83%;
+    --input: 44 18% 83%;
+    --ring: 195 64% 33%;
+    --sea-tint: 190 30% 89%;
+    --chart-1: 195 64% 33%;
+    --chart-2: 194 37% 63%;
+    --chart-3: 154 46% 33%;
+    --chart-4: 36 71% 42%;
+    --chart-5: 183 37% 35%;
+    --radius: 1rem;
+    --font-heading: "Fraunces", ui-serif, Georgia, serif;
+    --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Fraunces", ui-serif, Georgia, serif;
+    --font-mono: "Inter", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sidebar-background: 40 47% 97%;
+    --sidebar-foreground: 207 68% 13%;
+    --sidebar-primary: 183 37% 35%;
+    --sidebar-primary-foreground: 40 47% 97%;
+    --sidebar-accent: 42 28% 90%;
+    --sidebar-accent-foreground: 207 68% 13%;
+    --sidebar-border: 44 18% 83%;
+    --sidebar-ring: 195 64% 33%;
+  }
+
+  .dark {
+    --background: 40 30% 94%;
+    --foreground: 207 68% 13%;
+    --card: 40 47% 97%;
+    --card-foreground: 207 68% 13%;
+    --popover: 40 47% 97%;
+    --popover-foreground: 207 68% 13%;
+    --primary: 183 37% 35%;
+    --primary-foreground: 40 47% 97%;
+    --secondary: 42 28% 90%;
+    --secondary-foreground: 207 68% 13%;
+    --muted: 42 28% 90%;
+    --muted-foreground: 207 15% 42%;
+    --accent: 195 64% 33%;
+    --accent-foreground: 40 47% 97%;
+    --destructive: 8 62% 47%;
+    --destructive-foreground: 40 47% 97%;
+    --border: 44 18% 83%;
+    --input: 44 18% 83%;
+    --ring: 195 64% 33%;
+    --sea-tint: 190 30% 89%;
+    --chart-1: 195 64% 33%;
+    --chart-2: 194 37% 63%;
+    --chart-3: 154 46% 33%;
+    --chart-4: 36 71% 42%;
+    --chart-5: 183 37% 35%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.22);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .soft-shadow {
+    box-shadow: 0 30px 60px -40px rgba(11, 34, 57, 0.4);
+  }
+}
