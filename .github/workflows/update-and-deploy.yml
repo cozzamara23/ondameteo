@@ -69,8 +69,6 @@ jobs:
 
       - name: Build static site
         run: npm run build
-        env:
-          SITE_BASE_PATH: ./
 
       - name: Prepare SPA fallback
         run: cp dist/index.html dist/404.html
