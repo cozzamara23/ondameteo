@@ -8,6 +8,7 @@ import WaveChart from "@/components/sea/WaveChart";
 import ForecastNarrative from "@/components/sea/ForecastNarrative";
 import OceanMetrics from "@/components/sea/OceanMetrics";
 import DailyForecast from "@/components/sea/DailyForecast";
+import OpenMeteoComparison from "@/components/sea/OpenMeteoComparison";
 import PdfExport from "@/components/sea/PdfExport";
 import TravelPlanner from "@/components/sea/TravelPlanner";
 import SiteFooter from "@/components/sea/SiteFooter";
@@ -63,6 +64,13 @@ export const Route = createFileRoute("/")({
     ) || POPULAR_SPOTS[0];
     const url = `${import.meta.env.BASE_URL}forecasts/${spot.id}.json`;
     let report;
+    let openMeteo = null;
+    try {
+      const alternativeResponse = await fetch(import.meta.env.BASE_URL + 'forecasts/open-meteo/' + spot.id + '.json', { cache: 'no-cache' });
+      if (alternativeResponse.ok) openMeteo = await alternativeResponse.json();
+    } catch {
+      // La fonte alternativa è facoltativa: Copernicus resta sempre disponibile.
+    }
     try {
       const response = await fetch(url, { cache: "no-cache" });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -72,6 +80,7 @@ export const Route = createFileRoute("/")({
     }
     return {
       report,
+      openMeteo,
       eoltravel: { items: [], channelUrl: "https://t.me/eoltravel", failed: false },
       liberty: { items: [], channelUrl: "https://t.me/libertylinesmilazzo", failed: false },
     };
@@ -149,7 +158,7 @@ function SectionNav({ items, top, lang }) {
 
 function HomeContent() {
   const { t, lang } = useT();
-  const { report, eoltravel, liberty } = Route.useLoaderData();
+  const { report, openMeteo, eoltravel, liberty } = Route.useLoaderData();
   const navigate = useNavigate();
   const router = useRouter();
   const [refreshing, setRefreshing] = useState(false);
@@ -413,6 +422,8 @@ function HomeContent() {
             <div id="onde" style={anchor} data-pdf-block="grafico">
               <WaveChart hourly={report?.hourly || []} from={startIndex} />
             </div>
+
+            {openMeteo?.hourly?.time?.length ? <OpenMeteoComparison data={openMeteo} /> : null}
 
             <div id="settimana" style={anchor} data-pdf-block="giorni">
               <DailyForecast daily={report?.daily || []} />
