@@ -137,15 +137,16 @@ function SectionNav({ items, top, lang }) {
     <nav
       data-pdf-ignore="true"
       aria-label={tx("nav.aria", null, lang)}
-      className="sticky z-30 -mx-5 mt-8 border-b border-border bg-background/90 px-5 py-2 backdrop-blur-xl sm:-mx-8 sm:px-8 lg:-mx-16 lg:px-16"
-      style={{ top }}
+      className="sticky z-30 -mx-5 mt-8 border-b border-[#0B4F4C] px-5 py-2 sm:-mx-8 sm:px-8 lg:-mx-16 lg:px-16"
+      style={{ top, backgroundColor: "#0B4F4C" }}
     >
       <ul className="flex gap-1.5 overflow-x-auto no-scrollbar">
         {items.map((item) => (
           <li key={item.id} className="shrink-0">
             <a
               href={`#${item.id}`}
-              className="inline-flex h-9 items-center rounded-full bg-secondary px-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground/80 transition hover:bg-foreground hover:text-background"
+              className="inline-flex h-9 items-center rounded-full border border-white/25 px-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-white transition hover:bg-white hover:text-[#0B4F4C]"
+              style={{ backgroundColor: "rgba(255,255,255,0.10)" }}
             >
               {item.label}
             </a>
