@@ -271,7 +271,7 @@ function HomeContent() {
     { id: "previsioni", label: tx("nav.forecast", null, lang) },
     ...(showTravel ? [{ id: "corse", label: tx("nav.trips", null, lang) }] : []),
     { id: "onde", label: tx("nav.chart", null, lang) },
-    { id: "settimana", label: tx("nav.week", null, lang) },
+    { id: "meteo-11-giorni", label: "11 GIORNI" },
     { id: "traghetti", label: tx("nav.ferries", null, lang) },
   ];
   // Quando si salta a una sezione, il titolo non finisce sotto le barre fisse.
@@ -423,7 +423,11 @@ function HomeContent() {
               <WaveChart hourly={report?.hourly || []} from={startIndex} />
             </div>
 
-            {openMeteo?.hourly?.time?.length ? <OpenMeteoComparison data={openMeteo} report={report} /> : null}
+            {openMeteo?.hourly?.time?.length ? (
+              <div id="meteo-11-giorni" style={anchor}>
+                <OpenMeteoComparison data={openMeteo} report={report} />
+              </div>
+            ) : null}
 
             <div id="settimana" style={anchor} data-pdf-block="giorni">
               <DailyForecast daily={report?.daily || []} />
