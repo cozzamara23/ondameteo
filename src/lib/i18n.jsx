@@ -184,13 +184,13 @@ const D = {
   "om.sunset": [`Tramonto`, `Sunset`, `Sonnenuntergang`, `Coucher du soleil`],
   "om.waterAt": [`Acqua a {v} °C`, `Water at {v} °C`, `Wasser bei {v} °C`, `Eau à {v} °C`],
 
-  // 7 giorni
-  "wk.title": [`Prossimi 7 giorni`, `Next 7 days`, `Nächste 7 Tage`, `7 prochains jours`],
+  // Previsioni marine Copernicus
+  "wk.title": [`Previsioni marine Copernicus`, `Copernicus marine forecast`, `Copernicus-Meeresvorhersage`, `Prévisions marines Copernicus`],
   "wk.sub": [
-    `Onda massima · vento · condizioni per viaggiare`,
-    `Max wave · wind · travel conditions`,
-    `Max. Welle · Wind · Reisebedingungen`,
-    `Vague max · vent · conditions de voyage`,
+    `Dati del modello principale`,
+    `Primary model data`,
+    `Daten des Hauptmodells`,
+    `Données du modèle principal`,
   ],
   "wk.travelTitle": [
     `Condizioni per viaggiare in aliscafo o nave`,
