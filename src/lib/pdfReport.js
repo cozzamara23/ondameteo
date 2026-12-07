@@ -56,19 +56,37 @@ const TONE = {
 const LOGO_URL = `${import.meta.env.BASE_URL}images/logo.svg`;
 let logoCache = null;
 
-// Scarica il logo una volta sola; se non arriva il PDF esce comunque, senza logo.
+// Scarica il logo SVG e lo converte in PNG: jsPDF riceve così un'immagine
+// nel formato dichiarato e può inserirla correttamente in ogni pagina.
 async function loadLogo() {
   if (logoCache) return logoCache;
   try {
     const res = await fetch(LOGO_URL, { mode: "cors" });
     if (!res.ok) return null;
     const blob = await res.blob();
-    logoCache = await new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = reject;
-      reader.readAsDataURL(blob);
-    });
+    const objectUrl = URL.createObjectURL(blob);
+    try {
+      logoCache = await new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = 512;
+            canvas.height = 512;
+            const context = canvas.getContext("2d");
+            if (!context) return reject(new Error("Canvas non disponibile"));
+            context.drawImage(img, 0, 0, 512, 512);
+            resolve(canvas.toDataURL("image/png"));
+          } catch (error) {
+            reject(error);
+          }
+        };
+        img.onerror = reject;
+        img.src = objectUrl;
+      });
+    } finally {
+      URL.revokeObjectURL(objectUrl);
+    }
     return logoCache;
   } catch (e) {
     return null;
