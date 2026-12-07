@@ -17,6 +17,12 @@ POINTS = [
     ("alicudi", 38.5390, 14.3610), ("milazzo", 38.2213, 15.2414),
 ]
 URL = "https://marine-api.open-meteo.com/v1/marine"
+WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
+WEATHER_DAILY = ",".join([
+    "weather_code", "precipitation_sum", "precipitation_probability_max",
+    "sunshine_duration", "cloud_cover_mean", "wind_speed_10m_max",
+    "wind_gusts_10m_max", "wind_direction_10m_dominant",
+])
 HOURLY = ",".join([
     "wave_height", "wave_direction", "wave_period",
     "swell_wave_height", "swell_wave_direction", "swell_wave_period",
@@ -44,6 +50,24 @@ def main():
             waves = hourly.get("wave_height") or []
             if len(times) < 24 or len(waves) != len(times) or not any(v is not None for v in waves):
                 raise ValueError("Risposta marina incompleta o senza onde")
+            weather_daily = None
+            try:
+                weather_response = session.get(WEATHER_URL, params={
+                    "latitude": lat, "longitude": lon,
+                    "daily": WEATHER_DAILY, "forecast_days": 11,
+                    "timezone": "Europe/Rome", "wind_speed_unit": "kmh",
+                    "precipitation_unit": "mm",
+                }, timeout=45)
+                weather_response.raise_for_status()
+                weather_payload = weather_response.json()
+                candidate = weather_payload.get("daily") or {}
+                if len(candidate.get("time") or []) >= 7:
+                    weather_daily = candidate
+                else:
+                    print(f"Previsioni meteo giornaliere incomplete per {place_id}")
+            except Exception as weather_exc:
+                print(f"Open-Meteo meteo non disponibile per {place_id}: {weather_exc}")
+
             data = {
                 "placeId": place_id,
                 "source": "Open-Meteo Marine API",
@@ -53,6 +77,8 @@ def main():
                 "latitude": payload.get("latitude"),
                 "longitude": payload.get("longitude"),
                 "hourly": hourly,
+                "weatherDaily": weather_daily,
+                "weatherUnits": {"windSpeed": "km/h", "precipitation": "mm", "sunshine": "h"},
             }
             fd, temp_name = tempfile.mkstemp(prefix=path.name, suffix=".tmp", dir=OUT)
             with os.fdopen(fd, "w", encoding="utf-8") as handle:
