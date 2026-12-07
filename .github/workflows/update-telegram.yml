@@ -1,6 +1,10 @@
 name: Update Telegram notices
 
 on:
+  push:
+    paths:
+      - "scripts/update_telegram.py"
+      - ".github/workflows/update-telegram.yml"
   schedule:
     - cron: '13 * * * *'
   workflow_dispatch:
