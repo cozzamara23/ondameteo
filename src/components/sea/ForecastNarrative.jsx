@@ -11,6 +11,55 @@ function Skeleton() {
   );
 }
 
+// Divide un paragrafo in frasi (punto seguito da maiuscola).
+function sentences(text) {
+  return String(text || "")
+    .split(/(?<=[.!?])\s+(?=[A-ZÀ-ÖØ-Ý])/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+}
+
+// Il testo arriva in 1-3 paragrafi: adesso, prossime 24 ore, prossimi giorni.
+// Lo mostro a blocchi con un titolo, e i prossimi giorni come elenco.
+function NarrativeBlocks({ text, t }) {
+  const paras = String(text || "").split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+  if (paras.length <= 1) {
+    return <p className="text-base leading-relaxed text-foreground/85 sm:text-lg">{paras[0] || ""}</p>;
+  }
+  const titles = paras.length >= 3 ? ["fc.h.now", "fc.h.next", "fc.h.days"] : ["fc.h.now", "fc.h.days"];
+  const lastSentences = sentences(paras[paras.length - 1]);
+  const note = lastSentences.length > 1 ? lastSentences[lastSentences.length - 1] : null;
+  const dayItems = note ? lastSentences.slice(0, -1) : lastSentences;
+
+  return (
+    <div className="space-y-5">
+      {paras.map((p, i) => {
+        const isLast = i === paras.length - 1;
+        return (
+          <div key={i}>
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">{t(titles[i] || "fc.h.days")}</h3>
+            {isLast ? (
+              <ul className="mt-2 space-y-1.5">
+                {dayItems.map((s, k) => (
+                  <li key={k} className="flex gap-2.5 text-base leading-relaxed text-foreground/85 sm:text-lg">
+                    <span className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                    <span>{s}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className={`mt-1.5 leading-relaxed text-foreground/85 ${i === 0 ? "font-display text-[clamp(1.15rem,1.8vw,1.45rem)]" : "text-base sm:text-lg"}`}>
+                {p}
+              </p>
+            )}
+          </div>
+        );
+      })}
+      {note ? <p className="text-sm text-muted-foreground">{note}</p> : null}
+    </div>
+  );
+}
+
 export default function ForecastNarrative({ current, narrative, loading, updatedAt, place }) {
   const { t } = useT();
   const rating = seaRating({ waveHeight: current?.waveHeight, windSpeed: current?.windSpeed });
@@ -45,9 +94,7 @@ export default function ForecastNarrative({ current, narrative, loading, updated
         {loading ? (
           <Skeleton />
         ) : (
-          <p className="whitespace-pre-line font-display text-[clamp(1.15rem,1.8vw,1.6rem)] leading-relaxed text-foreground/85">
-            {narrative}
-          </p>
+          <NarrativeBlocks text={narrative} t={t} />
         )}
         <p className="mt-5 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">
           <span className="font-medium text-foreground">{t("fc.advice")} </span>

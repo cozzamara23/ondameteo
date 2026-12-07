@@ -14,18 +14,31 @@ function outlookText(outlook, t) {
   return outlook?.label;
 }
 
+function OutlookChip({ d, className = "" }) {
+  const { t } = useT();
+  return d.outlook ? (
+    <span
+      className={`inline-flex shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${toneClass(d.outlook.tone)} ${className}`}
+    >
+      {outlookText(d.outlook, t)}
+    </span>
+  ) : (
+    <span className={`shrink-0 text-[10px] text-muted-foreground ${className}`}>{t("tp.na")}</span>
+  );
+}
+
 function DepartureRow({ d }) {
   const { t } = useT();
   const Icon = /nave/i.test(d.means) ? Ship : Sailboat;
   return (
     <li
-      className={`flex items-center gap-3 py-2.5 ${d.best ? "-mx-3 rounded-[14px] bg-[#DDEEE4]/60 px-3 ring-1 ring-[#2E7D5B]/25" : ""}`}
+      className={`flex items-start gap-3 py-2.5 sm:items-center ${d.best ? "-mx-3 rounded-[14px] bg-[#DDEEE4]/60 px-3 ring-1 ring-[#2E7D5B]/25" : ""}`}
     >
       <span className="w-12 shrink-0 font-display text-base font-semibold text-foreground tnum">{d.time}</span>
       <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-1.5 text-sm font-medium text-foreground">
+        <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm font-medium text-foreground">
           <Icon className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
-          <span className="truncate">{meansLabel(d.means)}</span>
+          <span>{meansLabel(d.means)}</span>
           {d.best ? (
             <span className="inline-flex items-center gap-1 rounded-full bg-[#2E7D5B] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-white">
               <ThumbsUp className="h-2.5 w-2.5" aria-hidden="true" />
@@ -38,16 +51,10 @@ function DepartureRow({ d }) {
           {d.waveHeight != null ? ` · ${t("tp.wave", { v: fmt(d.waveHeight, 1) })}` : ""}
           {d.windSpeed != null ? ` · ${t("tp.wind", { v: fmt(kmh(d.windSpeed), 0) })}` : ""}
         </span>
+        {/* Da telefono il giudizio va sotto, così niente esce dal riquadro. */}
+        <OutlookChip d={d} className="mt-1.5 sm:hidden" />
       </span>
-      {d.outlook ? (
-        <span
-          className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${toneClass(d.outlook.tone)}`}
-        >
-          {outlookText(d.outlook, t)}
-        </span>
-      ) : (
-        <span className="shrink-0 text-[10px] text-muted-foreground">{t("tp.na")}</span>
-      )}
+      <OutlookChip d={d} className="hidden sm:inline-flex" />
     </li>
   );
 }

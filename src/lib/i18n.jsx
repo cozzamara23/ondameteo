@@ -164,6 +164,9 @@ const D = {
   ],
   "fc.travel": [`Per viaggiare: {label}`, `For travel: {label}`, `Zum Reisen: {label}`, `Pour voyager : {label}`],
   "fc.advice": [`Consiglio per chi viaggia.`, `Travel advice.`, `Reisetipp.`, `Conseil voyage.`],
+  "fc.h.now": [`Adesso`, `Right now`, `Jetzt`, `En ce moment`],
+  "fc.h.next": [`Prossime 24 ore`, `Next 24 hours`, `Nächste 24 Stunden`, `Prochaines 24 heures`],
+  "fc.h.days": [`Prossimi giorni`, `Coming days`, `Nächste Tage`, `Prochains jours`],
 
   // Condizioni
   "om.title": [`Condizioni`, `Conditions`, `Bedingungen`, `Conditions`],

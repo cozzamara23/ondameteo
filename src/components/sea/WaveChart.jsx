@@ -3,7 +3,6 @@ import {
   Area,
   AreaChart,
   CartesianGrid,
-  Line,
   ReferenceArea,
   ReferenceLine,
   ResponsiveContainer,
@@ -143,13 +142,15 @@ export default function WaveChart({ hourly = [], from = 0 }) {
               fill="url(#waveFill)"
               dot={false}
             />
-            <Line
+            {/* In un AreaChart Recharts non disegna <Line>: lo swell va come Area senza riempimento. */}
+            <Area
               type="monotone"
               dataKey="swell"
               name={t("chart.swell")}
               stroke="hsl(var(--chart-2))"
               strokeWidth={2}
               strokeDasharray="6 6"
+              fill="none"
               dot={false}
             />
           </AreaChart>
