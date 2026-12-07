@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "ready",
-  "updatedAt": "2026-12-07T14:40:52.981602+00:00",
+  "updatedAt": "2026-12-07T14:45:32.043205+00:00",
   "sources": [
     {
       "name": "Copernicus Marine Service Information",
@@ -12,6 +12,12 @@
     {
       "name": "MET Norway Locationforecast 2.0",
       "license": "CC BY 4.0"
+    },
+    {
+      "name": "Copernicus Marine satellite SST analysis",
+      "product": "SST_MED_SST_L4_NRT_OBSERVATIONS_010_004",
+      "dataset": "SST_MED_SST_L4_NRT_OBSERVATIONS_010_004_c_V2",
+      "doi": "10.48670/moi-00172"
     }
   ],
   "locations": [
