@@ -29,6 +29,10 @@ FORECAST_DIR = ROOT / "public" / "forecasts"
 DATASET_ID = "cmems_mod_med_wav_anfc_4.2km_PT1H-i"
 PRODUCT_ID = "MEDSEA_ANALYSISFORECAST_WAV_006_017"
 PRODUCT_DOI = "10.48670/mds-00373"
+SST_DATASET_ID = "SST_MED_SST_L4_NRT_OBSERVATIONS_010_004_c_V2"
+SST_PRODUCT_ID = "SST_MED_SST_L4_NRT_OBSERVATIONS_010_004"
+SST_PRODUCT_DOI = "10.48670/moi-00172"
+SST_VARIABLE = "analysed_sst"
 METNO_URL = "https://api.met.no/weatherapi/locationforecast/2.0/compact"
 LOCAL_TZ = ZoneInfo("Europe/Rome")
 KNOTS_PER_MS = 1.94384
@@ -113,6 +117,71 @@ def download_marine_subset(output_dir: Path) -> Path:
     if not files:
         raise RuntimeError("Copernicus Marine non ha prodotto un file NetCDF")
     return files[0]
+
+
+def download_sst_subset(output_dir: Path) -> Path:
+    """Scarica l'ultima analisi satellitare giornaliera della temperatura superficiale."""
+    now = datetime.now(timezone.utc)
+    start = (now - timedelta(days=5)).date().isoformat()
+    end = now.date().isoformat()
+    min_lat = min(p["lat"] for p in POINTS) - 0.12
+    max_lat = max(p["lat"] for p in POINTS) + 0.12
+    min_lon = min(p["lon"] for p in POINTS) - 0.12
+    max_lon = max(p["lon"] for p in POINTS) + 0.12
+    result = copernicusmarine.subset(
+        dataset_id=SST_DATASET_ID, variables=[SST_VARIABLE],
+        minimum_longitude=min_lon, maximum_longitude=max_lon,
+        minimum_latitude=min_lat, maximum_latitude=max_lat,
+        start_datetime=start, end_datetime=end,
+        coordinates_selection_method="inside",
+        output_directory=str(output_dir), output_filename="aeolie_sst.nc",
+        disable_progress_bar=True,
+    )
+    candidate = getattr(result, "file_path", None)
+    if candidate and Path(candidate).exists():
+        return Path(candidate)
+    candidate = output_dir / "aeolie_sst.nc"
+    if candidate.exists():
+        return candidate
+    raise RuntimeError("Copernicus Marine non ha prodotto il file NetCDF della temperatura del mare")
+
+
+def extract_sst_for_point(dataset, point, lat_name, lon_name):
+    """Estrae l'ultima SST valida dalla cella marina più vicina alla località."""
+    variable = dataset[SST_VARIABLE]
+    time_dim = next((d for d in variable.dims if "time" in d.lower()), None)
+    if time_dim:
+        times = dataset[time_dim].values
+        time_index = len(times) - 1
+        field = variable.isel({time_dim: time_index}).squeeze()
+        observed_at = local_iso(times[time_index])
+    else:
+        field = variable.squeeze()
+        observed_at = None
+    lat_values = np.asarray(dataset[lat_name].values)
+    lon_values = np.asarray(dataset[lon_name].values)
+    values = np.asarray(field.values)
+    if values.ndim != 2:
+        raise RuntimeError(f"Dimensioni griglia SST inattese: {values.shape}")
+    candidates = np.argwhere(np.isfinite(values))
+    if not len(candidates):
+        raise RuntimeError(f"Nessun valore SST valido per {point['id']}")
+    best = None
+    for yi, xi in candidates:
+        distance = distance_km(point["lat"], point["lon"], float(lat_values[yi]), float(lon_values[xi]))
+        if best is None or distance < best[0]:
+            best = (distance, int(yi), int(xi))
+    if best[0] > 40:
+        raise RuntimeError(f"Cella SST troppo distante da {point['id']}: {best[0]:.1f} km")
+    value = as_float(values[best[1], best[2]])
+    if value is None:
+        raise RuntimeError(f"Temperatura SST non valida per {point['id']}")
+    temperature_c = value - 273.15 if value > 150 else value
+    return {
+        "temperature": round(temperature_c, 1),
+        "observedAt": observed_at,
+        "gridPoint": {"latitude": float(lat_values[best[1]]), "longitude": float(lon_values[best[2]]), "distanceKm": round(best[0], 2)},
+    }
 
 
 def select_ocean_cell(dataset, point, lat_name, lon_name):
@@ -302,7 +371,7 @@ def nearest_weather_row(rows, time_value):
     return min(rows, key=lambda row: abs((pd.Timestamp(row["time"]) - target).total_seconds()))
 
 
-def build_report(point, wave_rows, grid_point, weather_rows, source_cache, fetched_at, weather_stale=False):
+def build_report(point, wave_rows, grid_point, weather_rows, source_cache, fetched_at, water_temp=None, weather_stale=False):
     hourly = []
     for wave in wave_rows:
         weather = nearest_weather_row(weather_rows, wave["time"])
@@ -317,7 +386,7 @@ def build_report(point, wave_rows, grid_point, weather_rows, source_cache, fetch
             "swellPeriod": wave.get("VTM01_SW1"),
             "swellDirection": wave.get("VMDR_SW1"),
             "windWaveHeight": wave.get("VHM0_WW"),
-            "waterTemp": None,
+            "waterTemp": water_temp.get("temperature") if water_temp and wave["time"][:10] == (water_temp.get("observedAt") or "")[:10] else None,
             "windSpeed": weather.get("windSpeed") if weather else None,
             "windDirection": weather.get("windDirection") if weather else None,
             "airTemp": weather.get("airTemp") if weather else None,
@@ -347,7 +416,7 @@ def build_report(point, wave_rows, grid_point, weather_rows, source_cache, fetch
             "waveHeightMax": max(heights) if heights else None,
             "waveHeightMin": min(heights) if heights else None,
             "wavePeriodMax": max(periods) if periods else None,
-            "waterMax": None,
+            "waterMax": next((r["waterTemp"] for r in rows if r.get("waterTemp") is not None), None),
             "windMax": max(winds) if winds else None,
             "windDirection": next((r["windDirection"] for r in rows if r["windSpeed"] == max(winds)), None) if winds else None,
             "airMax": max(air) if air else None,
@@ -365,7 +434,8 @@ def build_report(point, wave_rows, grid_point, weather_rows, source_cache, fetch
         "swellPeriod": current_row["swellPeriod"],
         "swellDirection": current_row["swellDirection"],
         "windWaveHeight": current_row["windWaveHeight"],
-        "waterTemp": None,
+        "waterTemp": water_temp.get("temperature") if water_temp else None,
+        "waterTempObservedAt": water_temp.get("observedAt") if water_temp else None,
         "windSpeed": current_weather.get("windSpeed") if current_weather else current_row["windSpeed"],
         "windGusts": current_weather.get("windGusts") if current_weather else None,
         "windDirection": current_weather.get("windDirection") if current_weather else current_row["windDirection"],
@@ -406,6 +476,15 @@ def build_report(point, wave_rows, grid_point, weather_rows, source_cache, fetch
             "source": "MET Norway Locationforecast 2.0" if weather_rows else None,
             "attribution": "MET Norway data under CC BY 4.0" if weather_rows else None,
         },
+        "waterTempInfo": {
+            "source": "Copernicus Marine satellite SST analysis" if water_temp else None,
+            "productId": SST_PRODUCT_ID if water_temp else None,
+            "datasetId": SST_DATASET_ID if water_temp else None,
+            "doi": SST_PRODUCT_DOI if water_temp else None,
+            "observedAt": water_temp.get("observedAt") if water_temp else None,
+            "gridPoint": water_temp.get("gridPoint") if water_temp else None,
+            "kind": "daily_observation" if water_temp else None,
+        },
         "sourceCache": source_cache,
     }
 
@@ -432,7 +511,23 @@ def main():
     session = requests.Session()
 
     with tempfile.TemporaryDirectory(prefix="ondameteo-cmems-") as temp_dir:
-        netcdf_path = download_marine_subset(Path(temp_dir))
+        temp_path = Path(temp_dir)
+        netcdf_path = download_marine_subset(temp_path)
+        sst_by_point = {}
+        try:
+            sst_path = download_sst_subset(temp_path)
+            with xr.open_dataset(sst_path) as sst_dataset:
+                sst_lat = find_coord_name(sst_dataset, ["latitude", "lat"])
+                sst_lon = find_coord_name(sst_dataset, ["longitude", "lon"])
+                for point in POINTS:
+                    try:
+                        sst_by_point[point["id"]] = extract_sst_for_point(sst_dataset, point, sst_lat, sst_lon)
+                        print("OK SST " + point["name"] + ": " + str(sst_by_point[point["id"]]["temperature"]) + " °C")
+                    except Exception as error:
+                        print("SST non disponibile per " + point["id"] + ": " + str(error), file=sys.stderr)
+        except Exception as error:
+            print("Copernicus SST non disponibile: " + str(error), file=sys.stderr)
+
         with xr.open_dataset(netcdf_path) as dataset:
             lat_name = find_coord_name(dataset, ["latitude", "lat"])
             lon_name = find_coord_name(dataset, ["longitude", "lon"])
@@ -458,7 +553,7 @@ def main():
                     weather_rows = old_cache.get("metnoRows", [])
                     source_cache = old_cache
                     weather_stale = bool(weather_rows)
-                report = build_report(point, wave_rows, grid_point, weather_rows, source_cache, fetched_at, weather_stale)
+                report = build_report(point, wave_rows, grid_point, weather_rows, source_cache, fetched_at, sst_by_point.get(point["id"]), weather_stale)
                 validate_report(report, point)
                 reports_to_write.append((output_path, report))
                 print(f"OK {point['name']}: {len(wave_rows)} ore, griglia a {grid_point['distanceKm']} km")
@@ -477,6 +572,7 @@ def main():
         "sources": [
             {"name": "Copernicus Marine Service Information", "product": PRODUCT_ID, "dataset": DATASET_ID, "doi": PRODUCT_DOI},
             {"name": "MET Norway Locationforecast 2.0", "license": "CC BY 4.0"},
+            {"name": "Copernicus Marine satellite SST analysis", "product": SST_PRODUCT_ID, "dataset": SST_DATASET_ID, "doi": SST_PRODUCT_DOI},
         ],
         "locations": [point["id"] for point in POINTS],
     }
