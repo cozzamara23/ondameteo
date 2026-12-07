@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # Copernicus Marine publishes two forecast cycles daily; run after the target delivery windows.
-    - cron: '17 8,22 * * *'
+    # Check every hour; publish only when upstream forecast data actually changes.
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -48,11 +48,14 @@ jobs:
           METNO_CONTACT: ${{ secrets.METNO_CONTACT }}
         run: python scripts/update_forecasts.py
 
+      - name: Download independent Open-Meteo marine comparison
+        run: python scripts/update_open_meteo.py
+
       - name: Commit refreshed public forecast JSON
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/forecasts/*.json
+          git add public/forecasts/
           if ! git diff --cached --quiet; then
             git commit -m "chore: refresh marine forecasts"
             git push origin HEAD:main
