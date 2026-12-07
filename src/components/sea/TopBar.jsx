@@ -38,10 +38,11 @@ export default function TopBar({
           <Link to="/" className="flex min-w-0 items-center gap-2.5">
             <img
               src={LOGO_URL}
-              alt=""
-              width="40"
-              height="40"
-              className="h-9 w-9 shrink-0 rounded-full sm:h-10 sm:w-10"
+              alt="Logo OndaMeteo"
+              width="48"
+              height="48"
+              loading="eager"
+              className="h-11 w-11 shrink-0 rounded-full object-cover sm:h-12 sm:w-12"
             />
             <span className="flex min-w-0 flex-col">
               <span className="font-display text-2xl font-semibold leading-none tracking-tight text-foreground">OndaMeteo</span>
