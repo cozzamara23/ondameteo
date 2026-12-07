@@ -1,8 +1,6 @@
 name: Deploy OndaMeteo to GitHub Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
