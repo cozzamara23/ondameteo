@@ -285,12 +285,14 @@ function HomeContent() {
       <main ref={printRef}>
         <section className="relative">
           <div className="relative h-[300px] w-full overflow-hidden sm:h-[400px] lg:h-[440px]">
-            <div className="absolute inset-0 bg-[linear-gradient(135deg,#0d3942_0%,#176b73_48%,#8cae9c_100%)]" aria-label="Sfondo grafico ispirato al mare delle Isole Eolie" role="img">
-              <svg viewBox="0 0 1600 520" preserveAspectRatio="xMidYMid slice" className="h-full w-full opacity-35" aria-hidden="true">
-                <path d="M0 300 C180 245 300 355 480 300 S780 245 960 300 S1260 355 1440 300 S1560 275 1600 290 V520 H0Z" fill="#d5e6d9" />
-                <path d="M0 365 C220 310 350 420 570 365 S920 310 1140 365 S1420 420 1600 355 V520 H0Z" fill="#e6efe7" />
-              </svg>
-            </div>
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Isole_Eolie_dall%27alto.jpg?width=1920"
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover object-center"
+              loading="eager"
+              fetchPriority="high"
+            />
             <div className="absolute inset-0 bg-gradient-to-b from-foreground/35 via-foreground/45 to-foreground/80" />
 
             <div className="relative mx-auto flex h-full max-w-[120rem] flex-col justify-between px-5 py-5 sm:px-8 lg:px-16">
@@ -329,6 +331,9 @@ function HomeContent() {
                   {info.label}
                   {current?.airTemp != null ? ` · ${t("hero.air")} ${Math.round(current.airTemp)}°C` : ""}
                   {current?.waterTemp != null ? ` · ${t("hero.water")} ${Math.round(current.waterTemp)}°C` : ""}
+                </p>
+                <p className="mt-2 text-[10px] text-background/75">
+                  Foto: <a href="https://commons.wikimedia.org/wiki/File:Isole_Eolie_dall%27alto.jpg" target="_blank" rel="noreferrer" className="underline underline-offset-2">Mariom990 · CC BY-SA 4.0</a>
                 </p>
               </div>
             </div>
