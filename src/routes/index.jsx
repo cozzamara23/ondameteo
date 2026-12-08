@@ -167,7 +167,10 @@ function SectionNav({ items, top, lang }) {
 
 function HomeContent() {
   const { t, lang } = useT();
-  const { report, openMeteo, eoltravel, liberty } = Route.useLoaderData();
+  const { report: loadedReport, openMeteo: loadedOpenMeteo, eoltravel, liberty } = Route.useLoaderData();
+  const [forecastData, setForecastData] = useState({ report: loadedReport, openMeteo: loadedOpenMeteo });
+  const report = forecastData.report;
+  const openMeteo = forecastData.openMeteo;
   const navigate = useNavigate();
   const [showMore, setShowMore] = useState(false);
   const [noticeData, setNoticeData] = useState({ eoltravel, liberty });
@@ -179,6 +182,10 @@ function HomeContent() {
   useEffect(() => {
     setNoticeData({ eoltravel, liberty });
   }, [eoltravel, liberty]);
+
+  useEffect(() => {
+    setForecastData({ report: loadedReport, openMeteo: loadedOpenMeteo });
+  }, [loadedReport, loadedOpenMeteo]);
 
   const refreshNotices = async () => {
     if (refreshingNotices) return;
@@ -193,11 +200,20 @@ function HomeContent() {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         return response.json();
       };
-      const [nextEoltravel, nextLiberty] = await Promise.all([
+      const placeId = report?.place?.id || "lipari";
+      const readJson = async (path) => {
+        const response = await fetch(`${import.meta.env.BASE_URL}${path}?refresh=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      };
+      const [nextEoltravel, nextLiberty, nextReport, nextOpenMeteo] = await Promise.all([
         readFeed("eoltravel"),
         readFeed("liberty"),
+        readJson(`forecasts/${placeId}.json`),
+        readJson(`forecasts/open-meteo/${placeId}.json`).catch(() => openMeteo),
       ]);
       setNoticeData({ eoltravel: nextEoltravel, liberty: nextLiberty });
+      setForecastData({ report: nextReport, openMeteo: nextOpenMeteo });
       setNoticeRefreshTime(new Date());
     } catch {
       setNoticeRefreshError(true);
@@ -478,11 +494,11 @@ function HomeContent() {
                   aria-live="polite"
                 >
                   <RefreshCw className={`h-4 w-4 ${refreshingNotices ? "animate-spin" : ""}`} aria-hidden="true" />
-                  {refreshingNotices ? "Aggiornamento..." : "Aggiorna avvisi"}
+                  {refreshingNotices ? "Aggiornamento..." : "Aggiorna tutti i dati"}
                 </button>
               </div>
               <div className="mt-2 min-h-4 text-[11px] text-muted-foreground" aria-live="polite">
-                {noticeRefreshError ? "Aggiornamento non riuscito. Riprova tra poco." : noticeRefreshTime ? `Avvisi ricontrollati alle ${new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit" }).format(noticeRefreshTime)}.` : ""}
+                {noticeRefreshError ? "Aggiornamento non riuscito. Riprova tra poco." : noticeRefreshTime ? `Meteo, onde e avvisi ricontrollati alle ${new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit" }).format(noticeRefreshTime)}.` : "Ricarica le ultime previsioni e comunicazioni pubblicate."}
               </div>
 
               <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
