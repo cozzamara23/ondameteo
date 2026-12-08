@@ -1,9 +1,7 @@
 name: Deploy OndaMeteo to GitHub Pages
 
 on:
-  push:
-    branches:
-      - main
+  # Deploy automatico gestito da update-and-deploy.yml, per evitare due deploy concorrenti.
   workflow_dispatch:
 
 permissions:
