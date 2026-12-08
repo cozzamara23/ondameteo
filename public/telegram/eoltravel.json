@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-08T06:25:28.866021+00:00",
+  "updatedAt": "2026-12-08T19:28:10.444156+00:00",
   "items": [
+    {
+      "id": "12905",
+      "headline": "ALISCAFI ",
+      "text": "ALISCAFI \n\n13:30 da Milazzo ( 14:45 da Lipari )\n⚠️ con riserva scalo di Filicudi ( 17:15 ) causa scarsa illuminazione\n\nQuindi : \n\n- 16:40 da Alicudi \n- 17:15 da Filicudi ⚠️ \n- 17:45 da Rinella\n- 18:00 da S.M. Salina\n- 18:40 da Lipari\n- 18:55 da Vulcano\nper Milazzo",
+      "publishedAt": "2026-12-08T12:13:37+00:00",
+      "url": "https://t.me/eoltravel/12905"
+    },
     {
       "id": "12904",
       "headline": "⚠️ NAVI",
@@ -79,13 +86,6 @@
       "text": "🟢 AGGIORAMENTO SCIOPERO DOMANI 4/12: COLLEGAMENTI *REGOLARI *\n\nCari passeggeri, viste le numerose richieste che ci state facendo riguardo la giornata di domani, vogliamo rassicurarvi: lo sciopero non coinvolgerà LibertyLines e Siremar , pertanto i collegamenti con le Eolie saranno regolari.\n\n🔷 INFO E PRENOTAZIONI \n\n🛥 Aliscafi LibertyLines e SNAV\n(dalle 6:00 alle 20:30)\n- 0909812448           \n- 3280318861 ( solo telegram o whatsapp )\n\n🚢 Navi (Caronte&Tourist/Siremar)\ndalle 6:00 alle 18:00\n(sabato fino alle 16:45, domenica fino alle 14:30)\n- 3270758966\n\n👉 Orari ALISCAFI LibertyLines \n👉 Orari NAVI Siremar",
       "publishedAt": "2026-12-03T15:58:35+00:00",
       "url": "https://t.me/eoltravel/12893"
-    },
-    {
-      "id": "12892",
-      "headline": "ALISCAFI ",
-      "text": "ALISCAFI \n\n13:30 da Milazzo ( 14:45 da Lipari )\n🟡 con riserva per Filicudi e Alicudi\n\nQuindi:\n\n- 13:30 da Milazzo \n- 14:25 da Vulcano\n- 14:45 da Lipari\n- 15:10 da S.M. Salina\n- 15:25 da Rinella \n- 15:55 da Filicudi 🟡 \nper Alicudi 🟡 \n\n- 16:40 da Alicudi 🟡 \n- 17:15 da Filicudi 🟡 \n- 17:45 da Rinella\n- 18:00 da S.M. Salina\n- 18:40 da Lipari\n- 18:55 da Vulcano\nper Milazzo",
-      "publishedAt": "2026-12-02T12:42:44+00:00",
-      "url": "https://t.me/eoltravel/12892"
     }
   ]
 }
