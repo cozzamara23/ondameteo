@@ -174,6 +174,7 @@ function HomeContent() {
   const navigate = useNavigate();
   const [showMore, setShowMore] = useState(false);
   const [noticeData, setNoticeData] = useState({ eoltravel, liberty });
+  const [expandedTelegramPosts, setExpandedTelegramPosts] = useState({});
   const [refreshingNotices, setRefreshingNotices] = useState(false);
   const [noticeRefreshTime, setNoticeRefreshTime] = useState(null);
   const [noticeRefreshError, setNoticeRefreshError] = useState(false);
@@ -528,16 +529,37 @@ function HomeContent() {
                       <a href={channel.data.channelUrl || (channel.key === "eoltravel" ? "https://t.me/eoltravel" : "https://t.me/libertylinesmilazzo")} target="_blank" rel="noreferrer noopener" className="shrink-0 text-xs font-semibold text-accent underline underline-offset-4">Canale ↗</a>
                     </div>
                     <div className="divide-y divide-border">
-                      {channel.data.items?.length ? channel.data.items.slice(0, 6).map((post) => (
-                        <article key={post.id || post.url} className="px-5 py-4">
-                          <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-                            {post.publishedAt ? new Intl.DateTimeFormat("it-IT", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" }).format(new Date(post.publishedAt)) : ""}
-                          </p>
-                          <p className="mt-1 text-sm font-semibold text-foreground">{post.headline}</p>
-                          {post.text && post.text.split(/\r?\n/).slice(1).join("\n").trim() ? <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{post.text.split(/\r?\n/).slice(1).join("\n").trim()}</p> : null}
-                          {post.url ? <a href={post.url} target="_blank" rel="noreferrer noopener" className="mt-3 inline-block text-xs font-semibold text-accent underline underline-offset-4">Leggi su Telegram ↗</a> : null}
-                        </article>
-                      )) : (
+                      {channel.data.items?.length ? channel.data.items.slice(0, 6).map((post, index) => {
+                        const postKey = post.id || post.url || `${channel.key}-${index}`;
+                        const body = post.text?.split(/\r?\n/).slice(1).join("\n").trim() || "";
+                        const expandable = body.length > 420 || body.split("\n").length > 5;
+                        const expanded = Boolean(expandedTelegramPosts[postKey]);
+                        return (
+                          <article key={postKey} className="px-5 py-4">
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+                              {post.publishedAt ? new Intl.DateTimeFormat("it-IT", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" }).format(new Date(post.publishedAt)) : ""}
+                            </p>
+                            <p className="mt-1 text-sm font-semibold text-foreground">{post.headline}</p>
+                            {body ? (
+                              <>
+                                <p className={`mt-2 whitespace-pre-line text-sm leading-relaxed text-muted-foreground ${expandable && !expanded ? "line-clamp-5" : ""}`}>{body}</p>
+                                {expandable ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => setExpandedTelegramPosts((current) => ({ ...current, [postKey]: !current[postKey] }))}
+                                    aria-expanded={expanded}
+                                    className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-accent underline underline-offset-4"
+                                  >
+                                    {expanded ? "Riduci" : "Leggi tutto"}
+                                    <ChevronDown className={`h-3.5 w-3.5 transition-transform ${expanded ? "rotate-180" : ""}`} aria-hidden="true" />
+                                  </button>
+                                ) : null}
+                              </>
+                            ) : null}
+                            {post.url ? <a href={post.url} target="_blank" rel="noreferrer noopener" className="mt-3 inline-block text-xs font-semibold text-accent underline underline-offset-4">Leggi su Telegram ↗</a> : null}
+                          </article>
+                        );
+                      }) : (
                         <p className="px-5 py-5 text-sm text-muted-foreground">
                           {channel.data.failed ? "Avvisi temporaneamente non disponibili. Apri il canale ufficiale per gli aggiornamenti." : "Nessun avviso disponibile al momento."}
                         </p>
