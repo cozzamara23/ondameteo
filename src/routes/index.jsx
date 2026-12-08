@@ -354,9 +354,11 @@ function HomeContent() {
           <RefreshCw className={`h-4 w-4 ${refreshingNotices ? "animate-spin" : ""}`} aria-hidden="true" />
           {refreshingNotices ? "Aggiornamento..." : "Aggiorna tutti i dati"}
         </button>
-        <span className="rounded-full bg-[#0B4F4C]/90 px-3 py-1 text-right text-[10px] text-white shadow" aria-live="polite">
-          {noticeRefreshError ? "Aggiornamento non riuscito. Riprova tra poco." : noticeRefreshTime ? `Dati ricontrollati alle ${new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit" }).format(noticeRefreshTime)}.` : ""}
-        </span>
+        {noticeRefreshError || noticeRefreshTime ? (
+          <span className="rounded-full bg-[#0B4F4C]/90 px-3 py-1 text-right text-[10px] text-white shadow" aria-live="polite">
+            {noticeRefreshError ? "Aggiornamento non riuscito. Riprova tra poco." : `Dati ricontrollati alle ${new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit" }).format(noticeRefreshTime)}.`}
+          </span>
+        ) : null}
       </div>
 
       <main ref={printRef}>
