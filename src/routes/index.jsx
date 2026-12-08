@@ -359,16 +359,29 @@ function HomeContent() {
                   <span className="font-display text-sm font-semibold tracking-wide">OndaMeteo</span>
                 </div>
                 <div className="flex flex-wrap items-center justify-end gap-2">
-                {fetchedLabel ? (
-                  <span className="rounded-full bg-foreground/35 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.1em] text-background backdrop-blur">
-                    {t("hero.updated")} <span className="font-semibold tnum">{fetchedLabel}</span>
+                  {fetchedLabel ? (
+                    <span className="rounded-full bg-foreground/35 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.1em] text-background backdrop-blur">
+                      {t("hero.updated")} <span className="font-semibold tnum">{fetchedLabel}</span>
+                    </span>
+                  ) : null}
+                  <button
+                    type="button"
+                    onClick={refreshNotices}
+                    disabled={refreshingNotices}
+                    className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/40 bg-foreground/35 px-4 py-2 text-xs font-semibold text-background shadow-sm backdrop-blur transition hover:bg-foreground/50 disabled:cursor-wait disabled:opacity-60"
+                    aria-live="polite"
+                  >
+                    <RefreshCw className={`h-4 w-4 ${refreshingNotices ? "animate-spin" : ""}`} aria-hidden="true" />
+                    {refreshingNotices ? "Aggiornamento..." : "Aggiorna tutti i dati"}
+                  </button>
+                  <PdfExport
+                    place={currentLabel}
+                    blocks={PDF_BLOCKS}
+                    data={{ report, narrative, eoltravel: noticeData.eoltravel, liberty: noticeData.liberty }}
+                  />
+                  <span className="basis-full text-right text-[10px] text-background/80" aria-live="polite">
+                    {noticeRefreshError ? "Aggiornamento non riuscito. Riprova tra poco." : noticeRefreshTime ? `Dati ricontrollati alle ${new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit" }).format(noticeRefreshTime)}.` : ""}
                   </span>
-                ) : null}
-                <PdfExport
-                  place={currentLabel}
-                  blocks={PDF_BLOCKS}
-                  data={{ report, narrative, eoltravel: noticeData.eoltravel, liberty: noticeData.liberty }}
-                />
                 </div>
               </div>
 
@@ -486,19 +499,6 @@ function HomeContent() {
                   </h2>
                   <p className="mt-1 text-xs text-muted-foreground">Canali ufficiali da consultare prima della partenza</p>
                 </div>
-                <button
-                  type="button"
-                  onClick={refreshNotices}
-                  disabled={refreshingNotices}
-                  className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-[#0B4F4C]/25 bg-card px-4 py-2 text-xs font-semibold text-[#0B4F4C] shadow-sm transition hover:bg-[#0B4F4C]/5 disabled:cursor-wait disabled:opacity-60"
-                  aria-live="polite"
-                >
-                  <RefreshCw className={`h-4 w-4 ${refreshingNotices ? "animate-spin" : ""}`} aria-hidden="true" />
-                  {refreshingNotices ? "Aggiornamento..." : "Aggiorna tutti i dati"}
-                </button>
-              </div>
-              <div className="mt-2 min-h-4 text-[11px] text-muted-foreground" aria-live="polite">
-                {noticeRefreshError ? "Aggiornamento non riuscito. Riprova tra poco." : noticeRefreshTime ? `Meteo, onde e avvisi ricontrollati alle ${new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit" }).format(noticeRefreshTime)}.` : "Ricarica le ultime previsioni e comunicazioni pubblicate."}
               </div>
 
               <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
