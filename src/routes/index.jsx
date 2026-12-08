@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { AlertTriangle, ChevronDown, MapPin } from "lucide-react";
+import { AlertTriangle, ChevronDown, MapPin, RefreshCw } from "lucide-react";
 import TopBar from "@/components/sea/TopBar";
 import TodaySummary from "@/components/sea/TodaySummary";
 import HeroWave from "@/components/sea/HeroWave";
@@ -170,7 +170,41 @@ function HomeContent() {
   const { report, openMeteo, eoltravel, liberty } = Route.useLoaderData();
   const navigate = useNavigate();
   const [showMore, setShowMore] = useState(false);
+  const [noticeData, setNoticeData] = useState({ eoltravel, liberty });
+  const [refreshingNotices, setRefreshingNotices] = useState(false);
+  const [noticeRefreshTime, setNoticeRefreshTime] = useState(null);
+  const [noticeRefreshError, setNoticeRefreshError] = useState(false);
   const headerHeight = useHeaderHeight();
+
+  useEffect(() => {
+    setNoticeData({ eoltravel, liberty });
+  }, [eoltravel, liberty]);
+
+  const refreshNotices = async () => {
+    if (refreshingNotices) return;
+    setRefreshingNotices(true);
+    setNoticeRefreshError(false);
+    try {
+      const readFeed = async (key) => {
+        const response = await fetch(
+          `${import.meta.env.BASE_URL}telegram/${key}.json?refresh=${Date.now()}`,
+          { cache: "no-store" },
+        );
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      };
+      const [nextEoltravel, nextLiberty] = await Promise.all([
+        readFeed("eoltravel"),
+        readFeed("liberty"),
+      ]);
+      setNoticeData({ eoltravel: nextEoltravel, liberty: nextLiberty });
+      setNoticeRefreshTime(new Date());
+    } catch {
+      setNoticeRefreshError(true);
+    } finally {
+      setRefreshingNotices(false);
+    }
+  };
 
   const currentLabel = [report?.place?.name, report?.place?.admin1].filter(Boolean).join(", ");
   const [query, setQuery] = useState(currentLabel);
@@ -317,7 +351,7 @@ function HomeContent() {
                 <PdfExport
                   place={currentLabel}
                   blocks={PDF_BLOCKS}
-                  data={{ report, narrative, eoltravel, liberty }}
+                  data={{ report, narrative, eoltravel: noticeData.eoltravel, liberty: noticeData.liberty }}
                 />
                 </div>
               </div>
@@ -429,11 +463,26 @@ function HomeContent() {
             </div>
 
             <section id="traghetti" style={anchor}>
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-tight text-foreground">
-                  {t("tg.title")}
-                </h2>
-                <p className="text-xs text-muted-foreground">Canali ufficiali da consultare prima della partenza</p>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-tight text-foreground">
+                    {t("tg.title")}
+                  </h2>
+                  <p className="mt-1 text-xs text-muted-foreground">Canali ufficiali da consultare prima della partenza</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={refreshNotices}
+                  disabled={refreshingNotices}
+                  className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-[#0B4F4C]/25 bg-card px-4 py-2 text-xs font-semibold text-[#0B4F4C] shadow-sm transition hover:bg-[#0B4F4C]/5 disabled:cursor-wait disabled:opacity-60"
+                  aria-live="polite"
+                >
+                  <RefreshCw className={`h-4 w-4 ${refreshingNotices ? "animate-spin" : ""}`} aria-hidden="true" />
+                  {refreshingNotices ? "Aggiornamento..." : "Aggiorna avvisi"}
+                </button>
+              </div>
+              <div className="mt-2 min-h-4 text-[11px] text-muted-foreground" aria-live="polite">
+                {noticeRefreshError ? "Aggiornamento non riuscito. Riprova tra poco." : noticeRefreshTime ? `Avvisi ricontrollati alle ${new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit" }).format(noticeRefreshTime)}.` : ""}
               </div>
 
               <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
@@ -446,8 +495,8 @@ function HomeContent() {
 
               <div className="mt-6 grid gap-5 lg:grid-cols-2">
                 {[
-                  { key: "eoltravel", title: "Eoltravel", data: eoltravel, description: "Avvisi e aggiornamenti sui collegamenti marittimi" },
-                  { key: "liberty", title: "Liberty Lines", data: liberty, description: "Comunicazioni e avvisi della compagnia" },
+                  { key: "eoltravel", title: "Eoltravel", data: noticeData.eoltravel, description: "Avvisi e aggiornamenti sui collegamenti marittimi" },
+                  { key: "liberty", title: "Liberty Lines", data: noticeData.liberty, description: "Comunicazioni e avvisi della compagnia" },
                 ].map((channel) => (
                   <div key={channel.key} className="overflow-hidden rounded-[24px] border border-border bg-card">
                     <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
