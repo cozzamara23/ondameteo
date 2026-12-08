@@ -464,7 +464,7 @@ function HomeContent() {
                             {post.publishedAt ? new Intl.DateTimeFormat("it-IT", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" }).format(new Date(post.publishedAt)) : ""}
                           </p>
                           <p className="mt-1 text-sm font-semibold text-foreground">{post.headline}</p>
-                          {post.text && post.text.split("\\n").slice(1).join("\\n").trim() ? <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{post.text.split("\\n").slice(1).join("\\n").trim()}</p> : null}
+                          {post.text && post.text.split(/\r?\n/).slice(1).join("\n").trim() ? <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{post.text.split(/\r?\n/).slice(1).join("\n").trim()}</p> : null}
                           {post.url ? <a href={post.url} target="_blank" rel="noreferrer noopener" className="mt-3 inline-block text-xs font-semibold text-accent underline underline-offset-4">Leggi su Telegram ↗</a> : null}
                         </article>
                       )) : (
