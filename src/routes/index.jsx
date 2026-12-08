@@ -339,31 +339,9 @@ function HomeContent() {
         onClearRecents={clearRecents}
       />
 
-      <div
-        data-pdf-ignore="true"
-        className="fixed right-3 z-50 flex max-w-[calc(100vw-1.5rem)] flex-col items-end gap-1 sm:right-6"
-        style={{ top: headerHeight + 10 }}
-      >
-        <button
-          type="button"
-          onClick={refreshNotices}
-          disabled={refreshingNotices}
-          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/50 bg-[#0B4F4C] px-4 py-2 text-xs font-semibold text-white shadow-lg transition hover:bg-[#083D3A] disabled:cursor-wait disabled:opacity-60"
-          aria-live="polite"
-        >
-          <RefreshCw className={`h-4 w-4 ${refreshingNotices ? "animate-spin" : ""}`} aria-hidden="true" />
-          {refreshingNotices ? "Aggiornamento..." : "Aggiorna tutti i dati"}
-        </button>
-        {noticeRefreshError || noticeRefreshTime ? (
-          <span className="rounded-full bg-[#0B4F4C]/90 px-3 py-1 text-right text-[10px] text-white shadow" aria-live="polite">
-            {noticeRefreshError ? "Aggiornamento non riuscito. Riprova tra poco." : `Dati ricontrollati alle ${new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit" }).format(noticeRefreshTime)}.`}
-          </span>
-        ) : null}
-      </div>
-
       <main ref={printRef}>
         <section className="relative">
-          <div className="relative h-[300px] w-full overflow-hidden sm:h-[400px] lg:h-[440px]">
+          <div className="relative h-[350px] w-full overflow-hidden sm:h-[440px] lg:h-[480px]">
             <img
               src="https://commons.wikimedia.org/wiki/Special:FilePath/Isole_Eolie_dall%27alto.jpg?width=1920"
               alt=""
@@ -407,6 +385,24 @@ function HomeContent() {
                   {current?.airTemp != null ? ` · ${t("hero.air")} ${Math.round(current.airTemp)}°C` : ""}
                   {current?.waterTemp != null ? ` · ${t("hero.water")} ${Math.round(current.waterTemp)}°C` : ""}
                 </p>
+                {/* Aggiorna dati: fermo sotto il titolo, così non copre i dati scorrendo. */}
+                <div data-pdf-ignore="true" className="mt-3 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={refreshNotices}
+                    disabled={refreshingNotices}
+                    className="inline-flex min-h-9 items-center justify-center gap-2 rounded-full border border-white/40 bg-[#0B4F4C]/90 px-4 py-1.5 text-xs font-semibold text-white shadow-md backdrop-blur transition hover:bg-[#083D3A] disabled:cursor-wait disabled:opacity-60"
+                    aria-live="polite"
+                  >
+                    <RefreshCw className={`h-4 w-4 ${refreshingNotices ? "animate-spin" : ""}`} aria-hidden="true" />
+                    {refreshingNotices ? "Aggiornamento..." : "Aggiorna tutti i dati"}
+                  </button>
+                  {noticeRefreshError || noticeRefreshTime ? (
+                    <span className="rounded-full bg-foreground/40 px-3 py-1 text-[10px] text-background backdrop-blur" aria-live="polite">
+                      {noticeRefreshError ? "Aggiornamento non riuscito. Riprova tra poco." : `Dati ricontrollati alle ${new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit" }).format(noticeRefreshTime)}.`}
+                    </span>
+                  ) : null}
+                </div>
                 <p className="mt-2 text-[10px] text-background/75">
                   Foto: <a href="https://commons.wikimedia.org/wiki/File:Isole_Eolie_dall%27alto.jpg" target="_blank" rel="noreferrer" className="underline underline-offset-2">Mariom990 · CC BY-SA 4.0</a>
                 </p>
