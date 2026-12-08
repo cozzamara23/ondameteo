@@ -339,6 +339,26 @@ function HomeContent() {
         onClearRecents={clearRecents}
       />
 
+      <div
+        data-pdf-ignore="true"
+        className="fixed right-3 z-50 flex max-w-[calc(100vw-1.5rem)] flex-col items-end gap-1 sm:right-6"
+        style={{ top: headerHeight + 10 }}
+      >
+        <button
+          type="button"
+          onClick={refreshNotices}
+          disabled={refreshingNotices}
+          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/50 bg-[#0B4F4C] px-4 py-2 text-xs font-semibold text-white shadow-lg transition hover:bg-[#083D3A] disabled:cursor-wait disabled:opacity-60"
+          aria-live="polite"
+        >
+          <RefreshCw className={`h-4 w-4 ${refreshingNotices ? "animate-spin" : ""}`} aria-hidden="true" />
+          {refreshingNotices ? "Aggiornamento..." : "Aggiorna tutti i dati"}
+        </button>
+        <span className="rounded-full bg-[#0B4F4C]/90 px-3 py-1 text-right text-[10px] text-white shadow" aria-live="polite">
+          {noticeRefreshError ? "Aggiornamento non riuscito. Riprova tra poco." : noticeRefreshTime ? `Dati ricontrollati alle ${new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit" }).format(noticeRefreshTime)}.` : ""}
+        </span>
+      </div>
+
       <main ref={printRef}>
         <section className="relative">
           <div className="relative h-[300px] w-full overflow-hidden sm:h-[400px] lg:h-[440px]">
@@ -364,24 +384,11 @@ function HomeContent() {
                       {t("hero.updated")} <span className="font-semibold tnum">{fetchedLabel}</span>
                     </span>
                   ) : null}
-                  <button
-                    type="button"
-                    onClick={refreshNotices}
-                    disabled={refreshingNotices}
-                    className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/40 bg-foreground/35 px-4 py-2 text-xs font-semibold text-background shadow-sm backdrop-blur transition hover:bg-foreground/50 disabled:cursor-wait disabled:opacity-60"
-                    aria-live="polite"
-                  >
-                    <RefreshCw className={`h-4 w-4 ${refreshingNotices ? "animate-spin" : ""}`} aria-hidden="true" />
-                    {refreshingNotices ? "Aggiornamento..." : "Aggiorna tutti i dati"}
-                  </button>
                   <PdfExport
                     place={currentLabel}
                     blocks={PDF_BLOCKS}
                     data={{ report, narrative, eoltravel: noticeData.eoltravel, liberty: noticeData.liberty }}
                   />
-                  <span className="basis-full text-right text-[10px] text-background/80" aria-live="polite">
-                    {noticeRefreshError ? "Aggiornamento non riuscito. Riprova tra poco." : noticeRefreshTime ? `Dati ricontrollati alle ${new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit" }).format(noticeRefreshTime)}.` : ""}
-                  </span>
                 </div>
               </div>
 
