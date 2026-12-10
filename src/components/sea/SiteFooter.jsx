@@ -3,6 +3,7 @@ import { ShieldAlert, ChartNoAxesColumnIncreasing } from "lucide-react";
 import { useT } from "@/lib/i18n";
 
 const SOURCES = [
+  { label: "Open-Meteo Marine API", href: "https://open-meteo.com/en/docs/marine-weather-api" },
   { label: "Copernicus Marine Service Information", href: "https://doi.org/10.48670/mds-00373" },
   { label: "MET Norway", href: "https://api.met.no/" },
   { label: "CC BY 4.0", href: "https://creativecommons.org/licenses/by/4.0/" },

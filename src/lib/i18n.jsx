@@ -188,7 +188,7 @@ const D = {
   "om.waterAt": [`Acqua a {v} °C`, `Water at {v} °C`, `Wasser bei {v} °C`, `Eau à {v} °C`],
 
   // Previsioni marine Copernicus
-  "wk.title": [`Previsioni marine Copernicus`, `Copernicus marine forecast`, `Copernicus-Meeresvorhersage`, `Prévisions marines Copernicus`],
+  "wk.title": [`Previsioni marine`, `Marine forecast`, `Meeresvorhersage`, `Prévisions marines`],
   "wk.sub": [
     `Dati del modello principale`,
     `Primary model data`,
@@ -406,10 +406,10 @@ const D = {
   ],
   "ft.data": [`Dati meteo e mare:`, `Weather and sea data:`, `Wetter- und Meeresdaten:`, `Données météo et mer :`],
   "ft.license": [
-    `(Copernicus Marine DOI: 10.48670/mds-00373 · dati MET Norway CC BY 4.0)`,
-    `(Copernicus Marine DOI: 10.48670/mds-00373 · MET Norway data CC BY 4.0)`,
-    `(Copernicus Marine DOI: 10.48670/mds-00373 · MET Norway-Daten CC BY 4.0)`,
-    `(Copernicus Marine DOI : 10.48670/mds-00373 · données MET Norway CC BY 4.0)`,
+    `(Open-Meteo · Copernicus Marine DOI: 10.48670/mds-00373 · dati MET Norway CC BY 4.0)`,
+    `(Open-Meteo · Copernicus Marine DOI: 10.48670/mds-00373 · MET Norway data CC BY 4.0)`,
+    `(Open-Meteo · Copernicus Marine DOI: 10.48670/mds-00373 · MET Norway-Daten CC BY 4.0)`,
+    `(Open-Meteo · Copernicus Marine DOI : 10.48670/mds-00373 · données MET Norway CC BY 4.0)`,
   ],
 
   // PDF
@@ -467,10 +467,10 @@ const D = {
     `Messages repris des chaînes Telegram publiques d'Eoltravel et de Liberty Lines Milazzo, tels que publiés, sans vérification et dans leur langue d'origine (italien) : pour les horaires et les annulations, seules les communications officielles des compagnies font foi.`,
   ],
   "pdf.disclaimer": [
-    `Previsioni indicative e non ufficiali, elaborate automaticamente da Copernicus Marine e MET Norway. Non sostituiscono i bollettini ufficiali né le comunicazioni delle compagnie di navigazione: verifica sempre le fonti ufficiali prima di uscire in mare o di partire.`,
-    `Indicative, unofficial forecasts generated automatically from Copernicus Marine and MET Norway data. They do not replace official bulletins or the shipping companies' communications: always check official sources before going to sea or setting off.`,
-    `Unverbindliche, nicht amtliche Vorhersagen, automatisch aus Daten von Copernicus Marine und MET Norway erstellt. Sie ersetzen weder amtliche Berichte noch die Mitteilungen der Reedereien: Prüfe vor jeder Ausfahrt oder Abreise immer die offiziellen Quellen.`,
-    `Prévisions indicatives et non officielles, générées automatiquement à partir des données de Copernicus Marine et de MET Norway. Elles ne remplacent ni les bulletins officiels ni les communications des compagnies maritimes : vérifiez toujours les sources officielles avant de prendre la mer ou de partir.`,
+    `Previsioni indicative e non ufficiali, elaborate automaticamente da Open-Meteo, Copernicus Marine e MET Norway. Non sostituiscono i bollettini ufficiali né le comunicazioni delle compagnie di navigazione: verifica sempre le fonti ufficiali prima di uscire in mare o di partire.`,
+    `Indicative, unofficial forecasts generated automatically from Open-Meteo, Copernicus Marine and MET Norway data. They do not replace official bulletins or the shipping companies' communications: always check official sources before going to sea or setting off.`,
+    `Unverbindliche, nicht amtliche Vorhersagen, automatisch aus Daten von Open-Meteo, Copernicus Marine und MET Norway erstellt. Sie ersetzen weder amtliche Berichte noch die Mitteilungen der Reedereien: Prüfe vor jeder Ausfahrt oder Abreise immer die offiziellen Quellen.`,
+    `Prévisions indicatives et non officielles, générées automatiquement à partir des données d'Open-Meteo, de Copernicus Marine et de MET Norway. Elles ne remplacent ni les bulletins officiels ni les communications des compagnies maritimes : vérifiez toujours les sources officielles avant de prendre la mer ou de partir.`,
   ],
   "blk.onde": [`Altezza onda`, `Wave height`, `Wellenhöhe`, `Hauteur des vagues`],
   "blk.grafico": [`Grafico onde 24 ore`, `24-hour wave chart`, `Wellendiagramm 24 Stunden`, `Graphique des vagues sur 24 h`],

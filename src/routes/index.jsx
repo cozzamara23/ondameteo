@@ -10,6 +10,7 @@ import OceanMetrics from "@/components/sea/OceanMetrics";
 import DailyForecast from "@/components/sea/DailyForecast";
 import OpenMeteoComparison from "@/components/sea/OpenMeteoComparison";
 import PdfExport from "@/components/sea/PdfExport";
+import { withOpenMeteoWaves } from "@/lib/openMeteoPrimary";
 import TravelPlanner from "@/components/sea/TravelPlanner";
 import SiteFooter from "@/components/sea/SiteFooter";
 import { POPULAR_SPOTS } from "@/lib/seaDefaults";
@@ -171,8 +172,10 @@ function HomeContent() {
   const { t, lang } = useT();
   const { report: loadedReport, openMeteo: loadedOpenMeteo, eoltravel, liberty } = Route.useLoaderData();
   const [forecastData, setForecastData] = useState({ report: loadedReport, openMeteo: loadedOpenMeteo });
-  const report = forecastData.report;
+  const copernicusReport = forecastData.report;
   const openMeteo = forecastData.openMeteo;
+  // Altezza onde principale da Open-Meteo (come su Base44), Copernicus come riserva e confronto.
+  const report = useMemo(() => withOpenMeteoWaves(copernicusReport, openMeteo), [copernicusReport, openMeteo]);
   const navigate = useNavigate();
   const [showMore, setShowMore] = useState(false);
   const [noticeData, setNoticeData] = useState({ eoltravel, liberty });
@@ -485,12 +488,12 @@ function HomeContent() {
             {openMeteo?.hourly?.time?.length ? (
               <section id="meteo-11-giorni" style={anchor} className="scroll-mt-8">
                 <div className="mb-5">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">Fonte di confronto</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">Fonte principale</p>
                   <h2 className="mt-1 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-tight text-foreground">Open-Meteo</h2>
-                  <p className="mt-2 text-sm text-muted-foreground">Previsioni marine e meteo fino a 11 giorni · dati indipendenti da Copernicus</p>
+                  <p className="mt-2 text-sm text-muted-foreground">Previsioni marine e meteo fino a 11 giorni · con il confronto Copernicus</p>
                 </div>
                 <div className="rounded-[24px] border border-border bg-card p-3 sm:p-5">
-                  <OpenMeteoComparison data={openMeteo} report={report} />
+                  <OpenMeteoComparison data={openMeteo} report={copernicusReport} />
                 </div>
               </section>
             ) : null}
