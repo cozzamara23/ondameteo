@@ -159,7 +159,7 @@ function splitPost(post) {
   return { title: lines[0], body: lines.slice(1).join("\n") };
 }
 
-export async function buildReportPdf({ report, narrative, eoltravel, liberty, place, selected = [] }) {
+export async function buildReportPdf({ report, narrative, eoltravel, place, selected = [] }) {
   const { jsPDF } = await import("jspdf");
   const pdf = new jsPDF({ unit: "pt", format: "a4", orientation: "portrait" });
   const logo = await loadLogo();
@@ -647,11 +647,10 @@ export async function buildReportPdf({ report, narrative, eoltravel, liberty, pl
     if (sel.has("dati")) extras();
   }
 
-  if (sel.has("aliscafi") || sel.has("liberty")) {
+  if (sel.has("aliscafi")) {
     startGroup(t("pdf.notices"));
     paragraph(t("pdf.noticesIntro"), { size: 8.5, color: C.muted, gap: 0 });
     if (sel.has("aliscafi")) feed("Eoltravel", eoltravel);
-    if (sel.has("liberty")) feed("Liberty Lines Milazzo", liberty);
   }
 
   if (!started) throw new Error("Nessuna sezione");
