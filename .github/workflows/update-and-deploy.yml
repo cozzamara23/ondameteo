@@ -4,9 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # Ogni 3 ore, a un minuto poco affollato: GitHub ritarda o salta spesso le esecuzioni
-    # programmate, quindi con più tentativi al giorno i dati restano comunque freschi.
-    - cron: '41 */3 * * *'
+    # Controlla e aggiorna le previsioni ogni 2 ore (UTC).
+    - cron: '41 */2 * * *'
   workflow_dispatch:
 
 permissions:
