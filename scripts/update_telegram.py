@@ -14,7 +14,6 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public" / "telegram"
 CHANNELS = {
     "eoltravel": "eoltravel",
-    "liberty": "libertylinesmilazzo",
 }
 MAX_POSTS = 12
 
