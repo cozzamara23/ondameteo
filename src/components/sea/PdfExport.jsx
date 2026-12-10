@@ -4,6 +4,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { buildReportPdf } from "@/lib/pdfReport";
 import { useT } from "@/lib/i18n";
 import { tx } from "@/lib/i18n-extra";
+import { PdfPreview, needsRenderedPages } from "@/components/sea/PdfPreview";
 
 const fileBase = (place) =>
   (place || "report-marino")
@@ -21,6 +22,9 @@ export default function PdfExport({ place, blocks = [], data = {} }) {
   const [busy, setBusy] = useState(false);
   const [url, setUrl] = useState(null);
   const [file, setFile] = useState(null);
+  const [blob, setBlob] = useState(null);
+  // Su Android un PDF aperto in una nuova scheda resta nero: lo apro scaricandolo.
+  const [android] = useState(() => needsRenderedPages());
   const [info, setInfo] = useState(null);
   const [error, setError] = useState(false);
   const urlRef = useRef(null);
@@ -34,6 +38,7 @@ export default function PdfExport({ place, blocks = [], data = {} }) {
 
   const reset = () => {
     setUrl(null);
+    setBlob(null);
     setFile(null);
     setInfo(null);
   };
@@ -62,6 +67,7 @@ export default function PdfExport({ place, blocks = [], data = {} }) {
       const next = URL.createObjectURL(blob);
       urlRef.current = next;
       setUrl(next);
+      setBlob(blob);
       setFile(new File([blob], fileName, { type: "application/pdf" }));
       setInfo({
         pages: pdf.getNumberOfPages(),
@@ -85,7 +91,13 @@ export default function PdfExport({ place, blocks = [], data = {} }) {
         /* condivisione annullata */
       }
     }
-    if (url) window.open(url, "_blank", "noopener");
+    if (!url) return;
+    if (android) {
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      a.click();
+    } else window.open(url, "_blank", "noopener");
   };
 
   return (
@@ -160,10 +172,10 @@ export default function PdfExport({ place, blocks = [], data = {} }) {
               ) : null}
 
               {url ? (
-                <iframe
+                <PdfPreview
                   key={url}
-                  src={url}
-                  title={t("pdf.previewTitle")}
+                  blob={blob}
+                  url={url}
                   className="h-[52vh] w-full rounded-[20px] border border-border bg-background"
                 />
               ) : (
@@ -177,8 +189,7 @@ export default function PdfExport({ place, blocks = [], data = {} }) {
                   <>
                     <a
                       href={url}
-                      target="_blank"
-                      rel="noopener"
+                      {...(android ? { download: fileName } : { target: "_blank", rel: "noopener" })}
                       className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-xs font-semibold uppercase tracking-[0.1em] text-primary-foreground transition hover:brightness-105"
                     >
                       <ExternalLink className="h-4 w-4" aria-hidden="true" />

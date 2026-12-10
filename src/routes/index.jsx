@@ -36,6 +36,8 @@ const PDF_BLOCKS = [
   { id: "giorni", labelKey: "blk.giorni" },
   { id: "partenze", labelKey: "blk.partenze" },
   { id: "dati", labelKey: "blk.dati", defaultOn: false },
+  { id: "aliscafi", labelKey: "blk.aliscafi" },
+  { id: "liberty", labelKey: "blk.liberty" },
 ];
 
 const toNum = (v) => {
