@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ShieldAlert, ChartNoAxesColumnIncreasing } from "lucide-react";
+import { ShieldAlert, ChartNoAxesColumnIncreasing, Mail } from "lucide-react";
 import { useT } from "@/lib/i18n";
 
 const SOURCES = [
@@ -53,6 +53,21 @@ export default function SiteFooter() {
             <p>{t("ft.p3")}</p>
           </div>
         </div>
+
+        <section aria-labelledby="ondameteo-contacts" className="mt-6 rounded-[20px] border border-border bg-card px-5 py-5">
+          <div className="flex items-start gap-3">
+            <Mail className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+            <div className="space-y-2">
+              <h2 id="ondameteo-contacts" className="font-display text-lg font-semibold text-foreground">Contatti</h2>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                Hai un consiglio, hai notato un errore nelle previsioni o vuoi segnalarci un problema? Vuoi proporre una collaborazione o semplicemente condividere un’idea? Scrivici: ogni contributo è prezioso per migliorare OndaMeteo.
+              </p>
+              <a href="mailto:ondameteo@gmail.com" className="inline-flex items-center gap-2 text-sm font-semibold text-accent underline-offset-4 hover:underline">
+                ondameteo@gmail.com
+              </a>
+            </div>
+          </div>
+        </section>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card px-5 py-4">
           <div className="flex items-center gap-3">
