@@ -71,6 +71,14 @@ jobs:
             done
           fi
 
+      # Controllo anti-fallimento: blocca build e deploy se i JSON appena
+      # aggiornati sono vuoti, corrotti, segnaposto o vecchi (> 12 ore).
+      # Senza continue-on-error: il job si ferma qui, il sito resta alla
+      # versione precedente (buona) e non viene pubblicato con dati vecchi.
+      # Non richiede credenziali ne' rete: legge solo i file in locale.
+      - name: Valida previsioni aggiornate
+        run: python scripts/validate_forecasts.py
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -93,9 +101,48 @@ jobs:
         with:
           path: dist
 
+      # Deploy con retry: il run 71 (10 dic 2026, 13:57 UTC) e' fallito qui,
+      # in 1 secondo, con i dati a posto. nick-fields/retry@v3 non puo'
+      # avvolgere uno step `uses:` (esegue solo comandi shell), quindi il
+      # retry e' fatto con step condizionati: fino a 3 tentativi in tutto,
+      # con 60 secondi di attesa tra uno e l'altro, 5 minuti di timeout
+      # per tentativo. Se tutti e 3 falliscono, lo step "Verifica deploy"
+      # qui sotto fa fallire il job.
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        timeout-minutes: 5
+        continue-on-error: true
+
+      - name: Attendi 60 secondi prima del retry del deploy
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy to GitHub Pages (retry 1 di 2)
+        id: deployment-retry-1
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        timeout-minutes: 5
+        continue-on-error: true
+
+      - name: Attendi 60 secondi prima del secondo retry del deploy
+        if: steps.deployment.outcome == 'failure' && steps.deployment-retry-1.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy to GitHub Pages (retry 2 di 2)
+        id: deployment-retry-2
+        if: steps.deployment.outcome == 'failure' && steps.deployment-retry-1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        timeout-minutes: 5
+        continue-on-error: true
+
+      - name: Verifica deploy
+        run: |
+          if [ "${{ steps.deployment.outcome }}" = "failure" ] && [ "${{ steps.deployment-retry-1.outcome }}" = "failure" ] && [ "${{ steps.deployment-retry-2.outcome }}" = "failure" ]; then
+            echo "Deploy fallito dopo 3 tentativi."
+            exit 1
+          fi
+          echo "Deploy riuscito."
 
       - name: Segnala aggiornamento previsioni non riuscito
         if: steps.copernicus.outcome == 'failure' || steps.openmeteo.outcome == 'failure'
