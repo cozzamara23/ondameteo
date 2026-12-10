@@ -582,15 +582,6 @@ function HomeContent() {
               </div>
               <p className="mt-3 text-xs text-muted-foreground">Gli avvisi sono estratti dai canali pubblici e possono arrivare con qualche minuto di ritardo. Per decisioni di viaggio verifica sempre il messaggio originale e la compagnia.</p>
 
-              <div className="mt-6 flex flex-col gap-3 rounded-[24px] border border-[#0B4F4C]/20 bg-[#0B4F4C]/5 p-5 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="font-display text-lg font-semibold text-foreground">Prenotazioni Liberty Lines</p>
-                  <p className="mt-1 text-sm text-muted-foreground">Contatta il servizio prenotazioni direttamente su Telegram.</p>
-                </div>
-                <a href="https://t.me/PrenotazioniLibertyLines" target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[#0B4F4C] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#083D3A]">
-                  Prenota su Telegram ↗
-                </a>
-              </div>
             </section>
 
             {/* Dati di dettaglio, chiusi di base: interessano a pochi */}
