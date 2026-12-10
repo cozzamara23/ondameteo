@@ -6,10 +6,12 @@ on:
       - "scripts/update_telegram.py"
       - ".github/workflows/update-telegram.yml"
   schedule:
-    - cron: '13 * * * *'
+    # Ogni 30 minuti: GitHub salta spesso qualche esecuzione programmata.
+    - cron: '7,37 * * * *'
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
 
 concurrency:
@@ -34,6 +36,7 @@ jobs:
         run: python scripts/update_telegram.py
 
       - name: Commit refreshed Telegram feeds
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -41,4 +44,13 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "chore: refresh Telegram notices"
             git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      # Un push fatto dal bot non avvia altri workflow: senza questo passo i nuovi avvisi
+      # restavano nel repository ma il sito non veniva ripubblicato.
+      - name: Publish site with the new notices
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
