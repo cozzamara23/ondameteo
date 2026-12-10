@@ -178,6 +178,7 @@ function HomeContent() {
   const [expandedTelegramPosts, setExpandedTelegramPosts] = useState({});
   const [refreshingNotices, setRefreshingNotices] = useState(false);
   const [noticeRefreshTime, setNoticeRefreshTime] = useState(null);
+  const [noticeRefreshOutcome, setNoticeRefreshOutcome] = useState(null);
   const [noticeRefreshError, setNoticeRefreshError] = useState(false);
   const headerHeight = useHeaderHeight();
 
@@ -193,6 +194,9 @@ function HomeContent() {
     if (refreshingNotices) return;
     setRefreshingNotices(true);
     setNoticeRefreshError(false);
+    setNoticeRefreshOutcome(null);
+    const previousCopernicusAt = forecastData.report?.fetchedAt || null;
+    const previousOpenMeteoAt = forecastData.openMeteo?.fetchedAt || null;
     try {
       const readFeed = async (key) => {
         const response = await fetch(
@@ -215,6 +219,9 @@ function HomeContent() {
       ]);
       setNoticeData({ eoltravel: nextEoltravel });
       setForecastData({ report: nextReport, openMeteo: nextOpenMeteo });
+      const copernicusNew = Boolean(nextReport?.fetchedAt && nextReport.fetchedAt !== previousCopernicusAt);
+      const openMeteoNew = Boolean(nextOpenMeteo?.fetchedAt && nextOpenMeteo.fetchedAt !== previousOpenMeteoAt);
+      setNoticeRefreshOutcome({ copernicusNew, openMeteoNew });
       setNoticeRefreshTime(new Date());
     } catch {
       setNoticeRefreshError(true);
@@ -396,13 +403,19 @@ function HomeContent() {
                     aria-live="polite"
                   >
                     <RefreshCw className={`h-4 w-4 ${refreshingNotices ? "animate-spin" : ""}`} aria-hidden="true" />
-                    {refreshingNotices ? "Aggiornamento..." : "Aggiorna tutti i dati"}
+                    {refreshingNotices ? "Controllo in corso..." : "Verifica aggiornamenti"}
                   </button>
                   {noticeRefreshError || noticeRefreshTime ? (
                     <span className="rounded-full bg-foreground/40 px-3 py-1 text-[10px] text-background backdrop-blur" aria-live="polite">
-                      {noticeRefreshError ? "Aggiornamento non riuscito. Riprova tra poco." : `Dati ricontrollati alle ${new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit" }).format(noticeRefreshTime)}.`}
+                      {noticeRefreshError
+                        ? "Controllo non riuscito. I dati mostrati restano quelli già pubblicati."
+                        : `Controllo eseguito alle ${new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit" }).format(noticeRefreshTime)}. ${noticeRefreshOutcome?.copernicusNew || noticeRefreshOutcome?.openMeteoNew ? "Rilevati dati più recenti." : "Nessuna nuova previsione: mostro l'ultima versione pubblicata."}`}
                     </span>
                   ) : null}
+                  <span className="rounded-full bg-foreground/30 px-3 py-1 text-[10px] text-background/90 backdrop-blur">
+                    Copernicus: {report?.fetchedAt ? new Intl.DateTimeFormat("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(report.fetchedAt)) : "n.d."}
+                    {" · "}Open-Meteo: {openMeteo?.fetchedAt ? new Intl.DateTimeFormat("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(openMeteo.fetchedAt)) : "n.d."}
+                  </span>
                 </div>
                 <p className="mt-2 text-[10px] text-background/75">
                   Foto: <a href="https://commons.wikimedia.org/wiki/File:Isole_Eolie_dall%27alto.jpg" target="_blank" rel="noreferrer" className="underline underline-offset-2">Mariom990 · CC BY-SA 4.0</a>
