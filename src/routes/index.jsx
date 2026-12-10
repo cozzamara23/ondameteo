@@ -349,7 +349,7 @@ function HomeContent() {
 
       <main ref={printRef}>
         <section className="relative">
-          <div className="relative h-[350px] w-full overflow-hidden sm:h-[440px] lg:h-[480px]">
+          <div className="relative h-[410px] w-full overflow-hidden sm:h-[440px] lg:h-[480px]">
             <img
               src="https://commons.wikimedia.org/wiki/Special:FilePath/Isole_Eolie_dall%27alto.jpg?width=1920"
               alt=""
@@ -394,25 +394,25 @@ function HomeContent() {
                   {current?.waterTemp != null ? ` · ${t("hero.water")} ${Math.round(current.waterTemp)}°C` : ""}
                 </p>
                 {/* Aggiorna dati: fermo sotto il titolo, così non copre i dati scorrendo. */}
-                <div data-pdf-ignore="true" className="mt-3 flex flex-wrap items-center gap-2">
+                <div data-pdf-ignore="true" className="mt-3 flex flex-col items-stretch gap-2 sm:flex-row sm:flex-wrap sm:items-center">
                   <button
                     type="button"
                     onClick={refreshNotices}
                     disabled={refreshingNotices}
-                    className="inline-flex min-h-9 items-center justify-center gap-2 rounded-full border border-white/40 bg-[#0B4F4C]/90 px-4 py-1.5 text-xs font-semibold text-white shadow-md backdrop-blur transition hover:bg-[#083D3A] disabled:cursor-wait disabled:opacity-60"
+                    className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full border border-white/50 bg-[#0B4F4C] px-4 py-2 text-sm font-semibold text-white shadow-md transition hover:bg-[#083D3A] disabled:cursor-wait disabled:opacity-60 sm:w-auto"
                     aria-live="polite"
                   >
                     <RefreshCw className={`h-4 w-4 ${refreshingNotices ? "animate-spin" : ""}`} aria-hidden="true" />
                     {refreshingNotices ? "Controllo in corso..." : "Verifica aggiornamenti"}
                   </button>
                   {noticeRefreshError || noticeRefreshTime ? (
-                    <span className="rounded-full bg-foreground/40 px-3 py-1 text-[10px] text-background backdrop-blur" aria-live="polite">
+                    <span className="block w-full rounded-xl border border-white/25 bg-black/55 px-3 py-2 text-xs leading-snug text-white shadow-sm sm:w-auto sm:max-w-[32rem]" aria-live="polite">
                       {noticeRefreshError
                         ? "Controllo non riuscito. I dati mostrati restano quelli già pubblicati."
                         : `Controllo eseguito alle ${new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit" }).format(noticeRefreshTime)}. ${noticeRefreshOutcome?.copernicusNew || noticeRefreshOutcome?.openMeteoNew ? "Rilevati dati più recenti." : "Nessuna nuova previsione: mostro l'ultima versione pubblicata."}`}
                     </span>
                   ) : null}
-                  <span className="rounded-full bg-foreground/30 px-3 py-1 text-[10px] text-background/90 backdrop-blur">
+                  <span className="block w-full rounded-xl bg-black/35 px-3 py-2 text-[11px] leading-snug text-white sm:w-auto">
                     Copernicus: {report?.fetchedAt ? new Intl.DateTimeFormat("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(report.fetchedAt)) : "n.d."}
                     {" · "}Open-Meteo: {openMeteo?.fetchedAt ? new Intl.DateTimeFormat("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(openMeteo.fetchedAt)) : "n.d."}
                   </span>
