@@ -1,8 +1,22 @@
 {
   "channel": "libertylinesmilazzo",
   "channelUrl": "https://t.me/libertylinesmilazzo",
-  "updatedAt": "2026-12-09T18:52:05.377152+00:00",
+  "updatedAt": "2026-12-10T08:14:54.297589+00:00",
   "items": [
+    {
+      "id": "8012",
+      "headline": "✅ CONFERMATA CORSA  ore 06:45 da Milazzo per",
+      "text": "✅ CONFERMATA CORSA  ore 06:45 da Milazzo per\nVulcano\nLipari\nSalina\nRinella\n⚠ Filicudi (riserva)\n⚠️ Alicudi (riserva)\n⚠ Filicudi (riserva)\nRinella\nLipari\nVulcano\nMila",
+      "publishedAt": "2026-12-10T05:12:13+00:00",
+      "url": "https://t.me/libertylinesmilazzo/8012"
+    },
+    {
+      "id": "8011",
+      "headline": "❌ SOSPESA CORSA ore 05:00 da Lipari per",
+      "text": "❌ SOSPESA CORSA ore 05:00 da Lipari per\nAlicudi\nFilicudi\nRinella\nLipari",
+      "publishedAt": "2026-12-10T04:38:31+00:00",
+      "url": "https://t.me/libertylinesmilazzo/8011"
+    },
     {
       "id": "8010",
       "headline": "✅ CONFERMATA CORSA ore 14.00 da Milazzo per",
@@ -72,20 +86,6 @@
       "text": "✅ CONFERMATA CORSA ore 13.30 da Milazzo per\nVulcano\nLipari\nSM Salina\nRinella\n⚠️ Filicudi (riserva)\n⚠️ Alicudi (riserva)\nRinella \nSalina\nLipari\nVulcano",
       "publishedAt": "2026-12-02T11:54:54+00:00",
       "url": "https://t.me/libertylinesmilazzo/8000"
-    },
-    {
-      "id": "7999",
-      "headline": "✅ CONFERMATA CORSA da Milazzo 07:30 per",
-      "text": "✅ CONFERMATA CORSA da Milazzo 07:30 per\nVulcano\nLipari\nSalina\n⚠️ Panarea (riserva)\nGinostra\n⚠️ Stromboli (riserva)\nGinostra\n⚠️ Panarea (riserva)\nSalina\nLipari\nVulcano\nMilazzo",
-      "publishedAt": "2026-12-02T05:55:57+00:00",
-      "url": "https://t.me/libertylinesmilazzo/7999"
-    },
-    {
-      "id": "7998",
-      "headline": "✅ CONFERMATA CORSA ore 06:45 da Milazzo per",
-      "text": "✅ CONFERMATA CORSA ore 06:45 da Milazzo per\nVulcano\nLipari\nSalina\nRinella\n⚠ Filicudi (riserva)\n⚠️ Alicudi (riserva)\n⚠ Filicudi (riserva)\nRinella\nLipari\nVulcano\nMila",
-      "publishedAt": "2026-12-02T05:25:57+00:00",
-      "url": "https://t.me/libertylinesmilazzo/7998"
     }
   ]
 }
