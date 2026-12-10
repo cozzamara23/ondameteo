@@ -1,8 +1,29 @@
 {
   "channel": "libertylinesmilazzo",
   "channelUrl": "https://t.me/libertylinesmilazzo",
-  "updatedAt": "2026-12-10T08:14:54.297589+00:00",
+  "updatedAt": "2026-12-10T12:33:11.266544+00:00",
   "items": [
+    {
+      "id": "8015",
+      "headline": "✅ CONFERMATA CORSA ore 13.30 da Milazzo per",
+      "text": "✅ CONFERMATA CORSA ore 13.30 da Milazzo per\nVulcano\nLipari\nSalina SM\nRinella\nFilicudi\n❌ Alicudi (omesso )\nFilicudi\nRinella\nSalina SM\nLipari\nVulcano\nMilazzo",
+      "publishedAt": "2026-12-10T11:46:57+00:00",
+      "url": "https://t.me/libertylinesmilazzo/8015"
+    },
+    {
+      "id": "8014",
+      "headline": "CONFERMATA CORSA ore 14.00 da Milazzo per",
+      "text": "CONFERMATA CORSA ore 14.00 da Milazzo per\nLipari\nPanarea\n❌ Ginostra (omessa)\n⚠ Stromboli( RISERVA) anticipo partenza ore 16:20\nPanarea ore 16:55\nLipari ore 17:30\nVulcano ore 17:45\nMilazzo",
+      "publishedAt": "2026-12-10T11:39:53+00:00",
+      "url": "https://t.me/libertylinesmilazzo/8014"
+    },
+    {
+      "id": "8013",
+      "headline": "✅ CONFERMATA CORSA  ore 06:45 da Milazzo per Vulcano Lipari Salina Rinella ⚠ Filicudi (riserva) ⚠️ Alicudi (riserva) ⚠ Filicudi (riserva) Rinella Lipari Vulcano Mila",
+      "text": "✅ CONFERMATA CORSA  ore 06:45 da Milazzo per Vulcano Lipari Salina Rinella ⚠ Filicudi (riserva) ⚠️ Alicudi (riserva) ⚠ Filicudi (riserva) Rinella Lipari Vulcano Mila",
+      "publishedAt": "2026-12-10T08:31:18+00:00",
+      "url": "https://t.me/libertylinesmilazzo/8013"
+    },
     {
       "id": "8012",
       "headline": "✅ CONFERMATA CORSA  ore 06:45 da Milazzo per",
@@ -65,27 +86,6 @@
       "text": "✅ CONFERMATA CORSA DOMANI 07/12/2026 ore 05:45 da Milazzo per\n⚠ ⚠️ Stromboli ( estrema riserva)\nGinostra\n⚠ ⚠ Panarea (estrema riserva)\nLipari\nVulcano\nMilazzo",
       "publishedAt": "2026-12-06T15:57:39+00:00",
       "url": "https://t.me/libertylinesmilazzo/8003"
-    },
-    {
-      "id": "8002",
-      "headline": "⚠ ⚠ SCALO DI FILICUDI ORE 17:10/17:15 CON RISERVA CAUSA SCARSA ILLUMINAZIONE ⚠ ⚠",
-      "text": "⚠ ⚠ SCALO DI FILICUDI ORE 17:10/17:15 CON RISERVA CAUSA SCARSA ILLUMINAZIONE ⚠ ⚠",
-      "publishedAt": "2026-12-06T11:54:50+00:00",
-      "url": "https://t.me/libertylinesmilazzo/8002"
-    },
-    {
-      "id": "8001",
-      "headline": "⚠ ⚠ SCALO DI FILICUDI ORE 17:10/17:15 CON RISERVA CAUSA SCARSA ILLUMINAZIONE ⚠ ⚠",
-      "text": "⚠ ⚠ SCALO DI FILICUDI ORE 17:10/17:15 CON RISERVA CAUSA SCARSA ILLUMINAZIONE ⚠ ⚠",
-      "publishedAt": "2026-12-05T15:06:22+00:00",
-      "url": "https://t.me/libertylinesmilazzo/8001"
-    },
-    {
-      "id": "8000",
-      "headline": "✅ CONFERMATA CORSA ore 13.30 da Milazzo per",
-      "text": "✅ CONFERMATA CORSA ore 13.30 da Milazzo per\nVulcano\nLipari\nSM Salina\nRinella\n⚠️ Filicudi (riserva)\n⚠️ Alicudi (riserva)\nRinella \nSalina\nLipari\nVulcano",
-      "publishedAt": "2026-12-02T11:54:54+00:00",
-      "url": "https://t.me/libertylinesmilazzo/8000"
     }
   ]
 }
