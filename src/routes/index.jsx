@@ -38,7 +38,6 @@ const PDF_BLOCKS = [
   { id: "partenze", labelKey: "blk.partenze" },
   { id: "dati", labelKey: "blk.dati", defaultOn: false },
   { id: "aliscafi", labelKey: "blk.aliscafi" },
-  { id: "liberty", labelKey: "blk.liberty" },
 ];
 
 const toNum = (v) => {
@@ -90,11 +89,8 @@ export const Route = createFileRoute("/")({
         return { items: [], channelUrl, failed: true };
       }
     };
-    const [eoltravel, liberty] = await Promise.all([
-      readTelegram("eoltravel", "https://t.me/eoltravel"),
-      readTelegram("liberty", "https://t.me/libertylinesmilazzo"),
-    ]);
-    return { report, openMeteo, eoltravel, liberty };
+    const eoltravel = await readTelegram("eoltravel", "https://t.me/eoltravel");
+    return { report, openMeteo, eoltravel };
   },
   head: ({ loaderData }) => ({
     meta: [
@@ -170,7 +166,7 @@ function SectionNav({ items, top, lang }) {
 
 function HomeContent() {
   const { t, lang } = useT();
-  const { report: loadedReport, openMeteo: loadedOpenMeteo, eoltravel, liberty } = Route.useLoaderData();
+  const { report: loadedReport, openMeteo: loadedOpenMeteo, eoltravel } = Route.useLoaderData();
   const [forecastData, setForecastData] = useState({ report: loadedReport, openMeteo: loadedOpenMeteo });
   const copernicusReport = forecastData.report;
   const openMeteo = forecastData.openMeteo;
@@ -178,7 +174,7 @@ function HomeContent() {
   const report = useMemo(() => withOpenMeteoWaves(copernicusReport, openMeteo), [copernicusReport, openMeteo]);
   const navigate = useNavigate();
   const [showMore, setShowMore] = useState(false);
-  const [noticeData, setNoticeData] = useState({ eoltravel, liberty });
+  const [noticeData, setNoticeData] = useState({ eoltravel });
   const [expandedTelegramPosts, setExpandedTelegramPosts] = useState({});
   const [refreshingNotices, setRefreshingNotices] = useState(false);
   const [noticeRefreshTime, setNoticeRefreshTime] = useState(null);
@@ -186,8 +182,8 @@ function HomeContent() {
   const headerHeight = useHeaderHeight();
 
   useEffect(() => {
-    setNoticeData({ eoltravel, liberty });
-  }, [eoltravel, liberty]);
+    setNoticeData({ eoltravel });
+  }, [eoltravel]);
 
   useEffect(() => {
     setForecastData({ report: loadedReport, openMeteo: loadedOpenMeteo });
@@ -212,13 +208,12 @@ function HomeContent() {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         return response.json();
       };
-      const [nextEoltravel, nextLiberty, nextReport, nextOpenMeteo] = await Promise.all([
+      const [nextEoltravel, nextReport, nextOpenMeteo] = await Promise.all([
         readFeed("eoltravel"),
-        readFeed("liberty"),
         readJson(`forecasts/${placeId}.json`),
         readJson(`forecasts/open-meteo/${placeId}.json`).catch(() => openMeteo),
       ]);
-      setNoticeData({ eoltravel: nextEoltravel, liberty: nextLiberty });
+      setNoticeData({ eoltravel: nextEoltravel });
       setForecastData({ report: nextReport, openMeteo: nextOpenMeteo });
       setNoticeRefreshTime(new Date());
     } catch {
@@ -373,7 +368,7 @@ function HomeContent() {
                   <PdfExport
                     place={currentLabel}
                     blocks={PDF_BLOCKS}
-                    data={{ report, narrative, eoltravel: noticeData.eoltravel, liberty: noticeData.liberty }}
+                    data={{ report, narrative, eoltravel: noticeData.eoltravel }}
                   />
                 </div>
               </div>
@@ -520,10 +515,9 @@ function HomeContent() {
                 </span>
               </p>
 
-              <div className="mt-6 grid gap-5 lg:grid-cols-2">
+              <div className="mt-6 grid gap-5">
                 {[
                   { key: "eoltravel", title: "Eoltravel", data: noticeData.eoltravel, description: "Avvisi e aggiornamenti sui collegamenti marittimi" },
-                  { key: "liberty", title: "Liberty Lines", data: noticeData.liberty, description: "Comunicazioni e avvisi della compagnia" },
                 ].map((channel) => (
                   <div key={channel.key} className="overflow-hidden rounded-[24px] border border-border bg-card">
                     <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
@@ -531,7 +525,7 @@ function HomeContent() {
                         <p className="font-display text-xl font-semibold text-foreground">{channel.title}</p>
                         <p className="mt-1 text-xs text-muted-foreground">{channel.description}</p>
                       </div>
-                      <a href={channel.data.channelUrl || (channel.key === "eoltravel" ? "https://t.me/eoltravel" : "https://t.me/libertylinesmilazzo")} target="_blank" rel="noreferrer noopener" className="shrink-0 text-xs font-semibold text-accent underline underline-offset-4">Canale ↗</a>
+                      <a href={channel.data.channelUrl || "https://t.me/eoltravel"} target="_blank" rel="noreferrer noopener" className="shrink-0 text-xs font-semibold text-accent underline underline-offset-4">Canale ↗</a>
                     </div>
                     <div className="divide-y divide-border">
                       {channel.data.items?.length ? channel.data.items.slice(0, 6).map((post, index) => {
