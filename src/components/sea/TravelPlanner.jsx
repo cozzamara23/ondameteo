@@ -117,15 +117,25 @@ export default function TravelPlanner({ report }) {
           {t("tp.title")}
         </h2>
         <p className="mt-1 max-w-xl text-sm text-muted-foreground">{t("tp.desc")}</p>
-        <a
-          href="https://wa.me/393280318861"
-          target="_blank"
-          rel="noreferrer noopener"
-          className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#168A58] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#116F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168A58] focus-visible:ring-offset-2"
-        >
-          <MessageCircle className="h-4 w-4" aria-hidden="true" />
-          Prenota il tuo biglietto
-        </a>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <a
+            href="https://wa.me/393280318861"
+            target="_blank"
+            rel="noreferrer noopener"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#168A58] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#116F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168A58] focus-visible:ring-offset-2"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            Prenota il tuo biglietto
+          </a>
+          <a
+            href="https://t.me/PrenotazioniLibertyLines"
+            target="_blank"
+            rel="noreferrer noopener"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#0B4F4C] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#083D3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B4F4C] focus-visible:ring-offset-2"
+          >
+            Prenota su Telegram
+          </a>
+        </div>
       </div>
 
       <TravelSearch
