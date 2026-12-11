@@ -544,14 +544,14 @@ function HomeContent() {
                   onClick={() => setWeekOpen((v) => !v)}
                   aria-expanded={weekOpen}
                   aria-controls="meteo-7-giorni-contenuto"
-                  className="flex w-full items-center justify-between gap-4 rounded-[24px] border border-border bg-card px-4 py-4 text-left transition-colors hover:bg-muted/50 sm:px-5"
+                  className="flex w-full items-center justify-between gap-4 rounded-[24px] border border-[#0b4f53] bg-[#0e5e63] px-4 py-4 text-left text-white shadow-sm transition-colors hover:bg-[#0b4f53] sm:px-5"
                 >
                   <span>
-                    <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">Open-Meteo</span>
-                    <span className="mt-1 block font-display text-[clamp(1.35rem,2.4vw,1.9rem)] font-semibold tracking-tight text-foreground">Previsioni della settimana</span>
-                    <span className="mt-1 block text-sm text-muted-foreground">Mare e meteo fino a 7 giorni · con il confronto Copernicus</span>
+                    <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-white/75">Open-Meteo</span>
+                    <span className="mt-1 block font-display text-[clamp(1.35rem,2.4vw,1.9rem)] font-semibold tracking-tight text-white">Previsioni della settimana</span>
+                    <span className="mt-1 block text-sm text-white/80">Mare e meteo fino a 7 giorni · con il confronto Copernicus</span>
                   </span>
-                  <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-foreground">
+                  <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#0e5e63]">
                     {weekOpen ? "Nascondi" : "Mostra"}
                     <ChevronDown className={`h-4 w-4 transition-transform ${weekOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                   </span>
