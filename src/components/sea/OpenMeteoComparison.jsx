@@ -21,7 +21,7 @@ export default function OpenMeteoComparison({ data, report }) {
 
   const weather = data?.weatherDaily || {};
   const copernicus = new Map((report?.daily || []).map((day) => [day.date, day]));
-  const days = (weather.time || []).slice(0, 11).map((date, index) => {
+  const days = (weather.time || []).slice(0, 7).map((date, index) => {
     const wave = waveDays.get(date) || {};
     return {
       date,
@@ -53,7 +53,7 @@ export default function OpenMeteoComparison({ data, report }) {
             Meteo e mare · aggiornamento indipendente
           </div>
           <h2 className="mt-4 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-tight text-foreground">
-            Previsioni prossimi 11 giorni
+            Previsioni prossimi 7 giorni
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             Tutto quello che serve per leggere il tempo e il mare: pioggia, ore di sole, vento, raffiche e altezza delle onde, giorno per giorno.

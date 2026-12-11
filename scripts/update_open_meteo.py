@@ -39,7 +39,7 @@ def main():
         try:
             response = session.get(URL, params={
                 "latitude": lat, "longitude": lon,
-                "hourly": HOURLY, "forecast_days": 11,
+                "hourly": HOURLY, "forecast_days": 7,
                 "timezone": "Europe/Rome", "length_unit": "metric",
                 "cell_selection": "sea",
             }, timeout=45)
@@ -54,14 +54,14 @@ def main():
             try:
                 weather_response = session.get(WEATHER_URL, params={
                     "latitude": lat, "longitude": lon,
-                    "daily": WEATHER_DAILY, "forecast_days": 11,
+                    "daily": WEATHER_DAILY, "forecast_days": 7,
                     "timezone": "Europe/Rome", "wind_speed_unit": "kmh",
                     "precipitation_unit": "mm",
                 }, timeout=45)
                 weather_response.raise_for_status()
                 weather_payload = weather_response.json()
                 candidate = weather_payload.get("daily") or {}
-                if len(candidate.get("time") or []) >= 7:
+                if len(candidate.get("time") or []) >= 5:
                     weather_daily = candidate
                 else:
                     print(f"Previsioni meteo giornaliere incomplete per {place_id}")

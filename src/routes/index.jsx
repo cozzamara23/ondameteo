@@ -523,7 +523,7 @@ function HomeContent() {
                 <div className="mb-5">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">Fonte principale</p>
                   <h2 className="mt-1 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-tight text-foreground">Open-Meteo</h2>
-                  <p className="mt-2 text-sm text-muted-foreground">Previsioni marine e meteo fino a 11 giorni · con il confronto Copernicus</p>
+                  <p className="mt-2 text-sm text-muted-foreground">Previsioni marine e meteo fino a 7 giorni · con il confronto Copernicus</p>
                 </div>
                 <div className="rounded-[24px] border border-border bg-card p-3 sm:p-5">
                   <OpenMeteoComparison data={openMeteo} report={copernicusReport} />

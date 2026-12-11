@@ -1,6 +1,6 @@
 // Le onde principali vengono da Open-Meteo (come nella versione Base44).
 // Copernicus resta come riserva per le ore che Open-Meteo non copre
-// e come confronto nella sezione "Previsioni prossimi 11 giorni".
+// e come confronto nella sezione "Previsioni prossimi 7 giorni".
 
 const num = (v) => {
   if (v == null || v === "") return null;
@@ -151,14 +151,14 @@ async function getJson(url, params, signal) {
 
 export async function fetchOpenMeteoLive({ latitude, longitude, placeId }, previous = null, signal) {
   if (latitude == null || longitude == null) throw new Error("Coordinate mancanti");
-  const base = { latitude, longitude, forecast_days: 11, timezone: "Europe/Rome" };
+  const base = { latitude, longitude, forecast_days: 7, timezone: "Europe/Rome" };
   const [marine, weather] = await Promise.all([
     getJson(MARINE_URL, { ...base, hourly: MARINE_HOURLY, length_unit: "metric", cell_selection: "sea" }, signal),
     getJson(WEATHER_URL, { ...base, hourly: WEATHER_HOURLY, daily: WEATHER_DAILY, wind_speed_unit: "kn", precipitation_unit: "mm" }, signal).catch(() => null),
   ]);
   const waves = marine?.hourly?.wave_height || [];
   if ((marine?.hourly?.time || []).length < 24 || !waves.some((v) => v != null)) throw new Error("Onde non disponibili");
-  // Le raffiche/vento giornalieri della sezione 11 giorni sono in km/h: li converto da nodi.
+  // Le raffiche/vento giornalieri della sezione 7 giorni sono in km/h: li converto da nodi.
   const daily = weather?.daily ? { ...weather.daily } : null;
   if (daily) {
     ["wind_speed_10m_max", "wind_gusts_10m_max"].forEach((k) => {
