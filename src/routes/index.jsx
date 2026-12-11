@@ -536,6 +536,10 @@ function HomeContent() {
               <WaveChart hourly={report?.hourly || []} from={startIndex} />
             </div>
 
+            <div id="settimana" style={anchor} data-pdf-block="giorni">
+              <WindfinderForecast />
+            </div>
+
             {openMeteo?.hourly?.time?.length ? (
               <section id="meteo-11-giorni" style={anchor} className="scroll-mt-8">
                 {/* Chiusa di default per non appesantire la pagina: si apre col tasto o dal menu OPEN-METEO. */}
@@ -563,10 +567,6 @@ function HomeContent() {
                 ) : null}
               </section>
             ) : null}
-
-            <div id="settimana" style={anchor} data-pdf-block="giorni">
-              <WindfinderForecast />
-            </div>
 
             <section id="traghetti" style={anchor}>
               <div className="flex flex-wrap items-center justify-between gap-3">
