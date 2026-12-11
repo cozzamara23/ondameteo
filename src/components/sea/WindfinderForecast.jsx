@@ -1,20 +1,21 @@
 import { useEffect, useRef, useState } from "react";
-import { useT } from "@/lib/i18n";
+import { ChevronDown } from "lucide-react";
 
-// Widget Windfinder (Pianoconte, 3 giorni). Lo script scrive la tabella con document.write,
+// Widget Windfinder (3 giorni). Lo script scrive la tabella con document.write,
 // che in una pagina già caricata non funziona: per questo vive in un iframe tutto suo.
-const WIDGET_SRC =
-  "https://it.windfinder.com/widget/forecast/js/pianoconte_sicily_italy?unit_wave=m&unit_rain=mm&unit_temperature=c&unit_wind=kmh&unit_pressure=hPa&days=3&show_day=0";
+const PARAMS = "unit_wave=m&unit_rain=mm&unit_temperature=c&unit_wind=kmh&unit_pressure=hPa&days=3&show_day=0";
 
-const SRC_DOC = `<!doctype html><html><head><meta charset="utf-8"><base target="_blank">
+function srcDoc({ host, spot, name }) {
+  const utm = "utm_source=forecast&utm_medium=web&utm_campaign=homepageweather";
+  return `<!doctype html><html><head><meta charset="utf-8"><base target="_blank">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>html,body{margin:0;padding:0;background:transparent;font-family:system-ui,sans-serif}body{overflow-x:auto}</style>
 </head><body>
-<script src="${WIDGET_SRC}"></script><noscript><a rel="nofollow" href="https://www.windfinder.com/forecast/pianoconte_sicily_italy?utm_source=forecast&utm_medium=web&utm_campaign=homepageweather&utm_content=noscript-Pianoconte">Wind forecast for Pianoconte</a> provided by <a rel="nofollow" href="https://www.windfinder.com?utm_source=forecast&utm_medium=web&utm_campaign=homepageweather&utm_content=noscript-logo">windfinder.com</a></noscript>
+<script src="https://${host}/widget/forecast/js/${spot}?${PARAMS}"></script><noscript><a rel="nofollow" href="https://www.windfinder.com/forecast/${spot}?${utm}&utm_content=noscript-${name}">Wind forecast for ${name}</a> provided by <a rel="nofollow" href="https://www.windfinder.com?${utm}&utm_content=noscript-logo">windfinder.com</a></noscript>
 </body></html>`;
+}
 
-export default function WindfinderForecast() {
-  const { t } = useT();
+function WidgetFrame({ host, spot, name }) {
   const frame = useRef(null);
   const [height, setHeight] = useState(520);
 
@@ -41,23 +42,45 @@ export default function WindfinderForecast() {
   }, []);
 
   return (
+    <iframe
+      ref={frame}
+      title={`Previsioni Windfinder per ${name}`}
+      srcDoc={srcDoc({ host, spot, name })}
+      className="block w-full border-0"
+      style={{ height }}
+    />
+  );
+}
+
+// Sezione a scomparsa, chiusa di default: il widget si carica solo quando la si apre.
+export default function WindfinderForecast({ title, name, spot, host = "www.windfinder.com", id }) {
+  const [open, setOpen] = useState(false);
+  const contentId = `${id || spot}-contenuto`;
+
+  return (
     <section>
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-tight text-foreground">
-          {t("wk.title")}
-        </h2>
-        <p className="text-xs text-muted-foreground">Pianoconte · Windfinder · 3 giorni</p>
-      </div>
-      <div className="mt-6 overflow-hidden rounded-[24px] border border-border bg-card p-2 sm:p-4">
-        <iframe
-          ref={frame}
-          title="Previsioni Windfinder per Pianoconte"
-          srcDoc={SRC_DOC}
-          loading="lazy"
-          className="block w-full border-0"
-          style={{ height }}
-        />
-      </div>
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-controls={contentId}
+        className="flex w-full items-center justify-between gap-4 rounded-[24px] border border-[#0b4f53] bg-[#0e5e63] px-4 py-4 text-left text-white shadow-sm transition-colors hover:bg-[#0b4f53] sm:px-5"
+      >
+        <span>
+          <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-white/75">Windfinder</span>
+          <span className="mt-1 block font-display text-[clamp(1.35rem,2.4vw,1.9rem)] font-semibold tracking-tight text-white">{title}</span>
+          <span className="mt-1 block text-sm text-white/80">{name} · vento, onde e meteo per 3 giorni</span>
+        </span>
+        <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#0e5e63]">
+          {open ? "Nascondi" : "Mostra"}
+          <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+        </span>
+      </button>
+      {open ? (
+        <div id={contentId} className="mt-3 overflow-hidden rounded-[24px] border border-border bg-card p-2 sm:p-4">
+          <WidgetFrame host={host} spot={spot} name={name} />
+        </div>
+      ) : null}
     </section>
   );
 }
