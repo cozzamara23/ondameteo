@@ -7,7 +7,7 @@ import HeroWave from "@/components/sea/HeroWave";
 import WaveChart from "@/components/sea/WaveChart";
 import ForecastNarrative from "@/components/sea/ForecastNarrative";
 import OceanMetrics from "@/components/sea/OceanMetrics";
-import DailyForecast from "@/components/sea/DailyForecast";
+import WindfinderForecast from "@/components/sea/WindfinderForecast";
 import OpenMeteoComparison from "@/components/sea/OpenMeteoComparison";
 import PdfExport from "@/components/sea/PdfExport";
 import { fetchOpenMeteoLive, withOpenMeteoWaves } from "@/lib/openMeteoPrimary";
@@ -532,7 +532,7 @@ function HomeContent() {
             ) : null}
 
             <div id="settimana" style={anchor} data-pdf-block="giorni">
-              <DailyForecast daily={report?.daily || []} />
+              <WindfinderForecast />
             </div>
 
             <section id="traghetti" style={anchor}>
