@@ -393,10 +393,10 @@ const D = {
     `Les prévisions et informations d'OndaMeteo sont indicatives : elles sont générées automatiquement à partir de modèles météorologiques et peuvent être inexactes ou dépassées. Elles ne remplacent ni les bulletins météo marine officiels ni les consignes des autorités maritimes.`,
   ],
   "ft.p2": [
-    `I collegamenti ai canali di Eoltravel e Liberty Lines sono forniti solo come riferimento: gli avvisi non vengono acquisiti automaticamente. OndaMeteo non è affiliata ai canali né alle compagnie; verifica sempre le comunicazioni ufficiali.`,
-    `Links to Eoltravel and Liberty Lines channels are provided for reference only: notices are not fetched automatically. OndaMeteo is not affiliated with the channels or operators; always verify official communications.`,
-    `Links zu den Kanälen von Eoltravel und Liberty Lines dienen nur als Hinweis: Meldungen werden nicht automatisch abgerufen. OndaMeteo ist weder mit den Kanälen noch den Betreibern verbunden; prüfe immer die offiziellen Mitteilungen.`,
-    `Les liens vers les canaux d'Eoltravel et de Liberty Lines sont fournis à titre indicatif : les avis ne sont pas récupérés automatiquement. OndaMeteo n'est affilié ni aux canaux ni aux compagnies ; vérifiez toujours les communications officielles.`,
+    `I collegamenti ai canali di Eoltravel e Liberty Lines sono forniti solo come riferimento: gli avvisi non vengono acquisiti automaticamente. OndaMeteo non è affiliata ai canali né alle compagnie; verifica sempre le comunicazioni ufficiali. Le previsioni per Pianoconte sono un widget di Windfinder (windfinder.com), mostrato così come fornito: OndaMeteo non ne controlla i dati e non è affiliata a Windfinder.`,
+    `Links to Eoltravel and Liberty Lines channels are provided for reference only: notices are not fetched automatically. OndaMeteo is not affiliated with the channels or operators; always verify official communications. The Pianoconte forecast is a Windfinder widget (windfinder.com), shown as provided: OndaMeteo does not control its data and is not affiliated with Windfinder.`,
+    `Links zu den Kanälen von Eoltravel und Liberty Lines dienen nur als Hinweis: Meldungen werden nicht automatisch abgerufen. OndaMeteo ist weder mit den Kanälen noch den Betreibern verbunden; prüfe immer die offiziellen Mitteilungen. Die Vorhersage für Pianoconte ist ein Widget von Windfinder (windfinder.com) und wird unverändert angezeigt: OndaMeteo kontrolliert diese Daten nicht und ist nicht mit Windfinder verbunden.`,
+    `Les liens vers les canaux d'Eoltravel et de Liberty Lines sont fournis à titre indicatif : les avis ne sont pas récupérés automatiquement. OndaMeteo n'est affilié ni aux canaux ni aux compagnies ; vérifiez toujours les communications officielles. Les prévisions pour Pianoconte sont un widget de Windfinder (windfinder.com), affiché tel quel : OndaMeteo n'en contrôle pas les données et n'est pas affilié à Windfinder.`,
   ],
   "ft.p3": [
     `Prima di uscire in mare o di mettersi in viaggio verifica sempre le fonti ufficiali. Chi usa queste informazioni lo fa sotto la propria responsabilità.`,
@@ -406,10 +406,10 @@ const D = {
   ],
   "ft.data": [`Dati meteo e mare:`, `Weather and sea data:`, `Wetter- und Meeresdaten:`, `Données météo et mer :`],
   "ft.license": [
-    `(Open-Meteo · Copernicus Marine DOI: 10.48670/mds-00373 · dati MET Norway CC BY 4.0)`,
-    `(Open-Meteo · Copernicus Marine DOI: 10.48670/mds-00373 · MET Norway data CC BY 4.0)`,
-    `(Open-Meteo · Copernicus Marine DOI: 10.48670/mds-00373 · MET Norway-Daten CC BY 4.0)`,
-    `(Open-Meteo · Copernicus Marine DOI : 10.48670/mds-00373 · données MET Norway CC BY 4.0)`,
+    `(Open-Meteo · Windfinder · Copernicus Marine DOI: 10.48670/mds-00373 · dati MET Norway CC BY 4.0)`,
+    `(Open-Meteo · Windfinder · Copernicus Marine DOI: 10.48670/mds-00373 · MET Norway data CC BY 4.0)`,
+    `(Open-Meteo · Windfinder · Copernicus Marine DOI: 10.48670/mds-00373 · MET Norway-Daten CC BY 4.0)`,
+    `(Open-Meteo · Windfinder · Copernicus Marine DOI : 10.48670/mds-00373 · données MET Norway CC BY 4.0)`,
   ],
 
   // PDF
@@ -467,10 +467,10 @@ const D = {
     `Messages repris des chaînes Telegram publiques d'Eoltravel et de Liberty Lines Milazzo, tels que publiés, sans vérification et dans leur langue d'origine (italien) : pour les horaires et les annulations, seules les communications officielles des compagnies font foi.`,
   ],
   "pdf.disclaimer": [
-    `Previsioni indicative e non ufficiali, elaborate automaticamente da Open-Meteo, Copernicus Marine e MET Norway. Non sostituiscono i bollettini ufficiali né le comunicazioni delle compagnie di navigazione: verifica sempre le fonti ufficiali prima di uscire in mare o di partire.`,
-    `Indicative, unofficial forecasts generated automatically from Open-Meteo, Copernicus Marine and MET Norway data. They do not replace official bulletins or the shipping companies' communications: always check official sources before going to sea or setting off.`,
-    `Unverbindliche, nicht amtliche Vorhersagen, automatisch aus Daten von Open-Meteo, Copernicus Marine und MET Norway erstellt. Sie ersetzen weder amtliche Berichte noch die Mitteilungen der Reedereien: Prüfe vor jeder Ausfahrt oder Abreise immer die offiziellen Quellen.`,
-    `Prévisions indicatives et non officielles, générées automatiquement à partir des données d'Open-Meteo, de Copernicus Marine et de MET Norway. Elles ne remplacent ni les bulletins officiels ni les communications des compagnies maritimes : vérifiez toujours les sources officielles avant de prendre la mer ou de partir.`,
+    `Previsioni indicative e non ufficiali, elaborate automaticamente da Open-Meteo, Copernicus Marine, MET Norway e Windfinder. Non sostituiscono i bollettini ufficiali né le comunicazioni delle compagnie di navigazione: verifica sempre le fonti ufficiali prima di uscire in mare o di partire.`,
+    `Indicative, unofficial forecasts generated automatically from Open-Meteo, Copernicus Marine, MET Norway and Windfinder data. They do not replace official bulletins or the shipping companies' communications: always check official sources before going to sea or setting off.`,
+    `Unverbindliche, nicht amtliche Vorhersagen, automatisch aus Daten von Open-Meteo, Copernicus Marine, MET Norway und Windfinder erstellt. Sie ersetzen weder amtliche Berichte noch die Mitteilungen der Reedereien: Prüfe vor jeder Ausfahrt oder Abreise immer die offiziellen Quellen.`,
+    `Prévisions indicatives et non officielles, générées automatiquement à partir des données d'Open-Meteo, de Copernicus Marine, de MET Norway et de Windfinder. Elles ne remplacent ni les bulletins officiels ni les communications des compagnies maritimes : vérifiez toujours les sources officielles avant de prendre la mer ou de partir.`,
   ],
   "blk.onde": [`Altezza onda`, `Wave height`, `Wellenhöhe`, `Hauteur des vagues`],
   "blk.grafico": [`Grafico onde 24 ore`, `24-hour wave chart`, `Wellendiagramm 24 Stunden`, `Graphique des vagues sur 24 h`],
