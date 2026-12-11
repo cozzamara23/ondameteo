@@ -10,7 +10,7 @@ import OceanMetrics from "@/components/sea/OceanMetrics";
 import DailyForecast from "@/components/sea/DailyForecast";
 import OpenMeteoComparison from "@/components/sea/OpenMeteoComparison";
 import PdfExport from "@/components/sea/PdfExport";
-import { withOpenMeteoWaves } from "@/lib/openMeteoPrimary";
+import { fetchOpenMeteoLive, withOpenMeteoWaves } from "@/lib/openMeteoPrimary";
 import TravelPlanner from "@/components/sea/TravelPlanner";
 import SiteFooter from "@/components/sea/SiteFooter";
 import { POPULAR_SPOTS } from "@/lib/seaDefaults";
@@ -190,6 +190,29 @@ function HomeContent() {
     setForecastData({ report: loadedReport, openMeteo: loadedOpenMeteo });
   }, [loadedReport, loadedOpenMeteo]);
 
+  // Dati Open-Meteo freschi direttamente dal browser, all'apertura e ogni 30 minuti.
+  const livePlace = loadedReport?.place;
+  useEffect(() => {
+    if (!livePlace?.latitude) return undefined;
+    let stop = false;
+    const ctrl = new AbortController();
+    const load = async () => {
+      try {
+        const live = await fetchOpenMeteoLive({ ...livePlace, placeId: livePlace.id }, loadedOpenMeteo, ctrl.signal);
+        if (!stop) setForecastData((prev) => ({ ...prev, openMeteo: live }));
+      } catch {
+        // Restano i dati pubblicati da GitHub.
+      }
+    };
+    load();
+    const timer = setInterval(load, 30 * 60 * 1000);
+    return () => {
+      stop = true;
+      ctrl.abort();
+      clearInterval(timer);
+    };
+  }, [livePlace?.id, livePlace?.latitude, livePlace?.longitude]);
+
   const refreshNotices = async () => {
     if (refreshingNotices) return;
     setRefreshingNotices(true);
@@ -215,7 +238,9 @@ function HomeContent() {
       const [nextEoltravel, nextReport, nextOpenMeteo] = await Promise.all([
         readFeed("eoltravel"),
         readJson(`forecasts/${placeId}.json`),
-        readJson(`forecasts/open-meteo/${placeId}.json`).catch(() => openMeteo),
+        fetchOpenMeteoLive({ ...(report?.place || {}), placeId }, openMeteo)
+          .catch(() => readJson(`forecasts/open-meteo/${placeId}.json`))
+          .catch(() => openMeteo),
       ]);
       setNoticeData({ eoltravel: nextEoltravel });
       setForecastData({ report: nextReport, openMeteo: nextOpenMeteo });
