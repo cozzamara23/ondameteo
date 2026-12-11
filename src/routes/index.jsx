@@ -536,8 +536,20 @@ function HomeContent() {
               <WaveChart hourly={report?.hourly || []} from={startIndex} />
             </div>
 
-            <div id="settimana" style={anchor} data-pdf-block="giorni">
-              <WindfinderForecast />
+            <div id="settimana" style={anchor} data-pdf-block="giorni" className="space-y-4">
+              <WindfinderForecast
+                id="windfinder-lipari"
+                title="Previsioni Marine Lipari"
+                name="Pianoconte"
+                spot="pianoconte_sicily_italy"
+                host="it.windfinder.com"
+              />
+              <WindfinderForecast
+                id="windfinder-milazzo"
+                title="Previsioni Marine Milazzo"
+                name="Milazzo"
+                spot="milazzo_sicily_italy"
+              />
             </div>
 
             {openMeteo?.hourly?.time?.length ? (

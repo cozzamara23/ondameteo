@@ -4,7 +4,8 @@ import { useT } from "@/lib/i18n";
 
 const SOURCES = [
   { label: "Open-Meteo Marine API", href: "https://open-meteo.com/en/docs/marine-weather-api" },
-  { label: "Windfinder (widget previsioni Pianoconte)", href: "https://www.windfinder.com/forecast/pianoconte_sicily_italy" },
+  { label: "Windfinder (previsioni Lipari - Pianoconte)", href: "https://www.windfinder.com/forecast/pianoconte_sicily_italy" },
+  { label: "Windfinder (previsioni Milazzo)", href: "https://www.windfinder.com/forecast/milazzo_sicily_italy" },
   { label: "Copernicus Marine Service Information", href: "https://doi.org/10.48670/mds-00373" },
   { label: "MET Norway", href: "https://api.met.no/" },
   { label: "CC BY 4.0", href: "https://creativecommons.org/licenses/by/4.0/" },
