@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ExternalLink, Loader2 } from "lucide-react";
+import { useT } from "@/lib/i18n";
+import { tx } from "@/lib/i18n-extra";
 
 // Lettore PDF (pdf.js, licenza Apache 2.0) caricato solo quando serve.
 const PDFJS_VERSION = "4.10.38";
@@ -32,6 +34,7 @@ export function needsRenderedPages() {
 // altrimenti disegna le pagine come immagini una sotto l'altra.
 export function PdfPreview({ blob, url, className = "" }) {
   const [mode] = useState(() => (needsRenderedPages() ? "pages" : "frame"));
+  const { lang } = useT();
   const [state, setState] = useState("loading"); // loading | ready | error
   const boxRef = useRef(null);
 
@@ -78,7 +81,7 @@ export function PdfPreview({ blob, url, className = "" }) {
   }, [mode, blob]);
 
   if (mode === "frame") {
-    return <iframe title="Anteprima PDF" src={url} className={className} />;
+    return <iframe title={tx("pdfv.title", null, lang)} src={url} className={className} />;
   }
 
   return (
@@ -86,14 +89,14 @@ export function PdfPreview({ blob, url, className = "" }) {
       <div ref={boxRef} />
       {state === "loading" && (
         <div className="flex h-40 items-center justify-center gap-2 text-sm text-muted-foreground">
-          <Loader2 className="h-4 w-4 animate-spin" /> Preparo l’anteprima…
+          <Loader2 className="h-4 w-4 animate-spin" /> {tx("pdfv.loading", null, lang)}
         </div>
       )}
       {state === "error" && (
         <div className="flex h-40 flex-col items-center justify-center gap-3 text-center text-sm text-muted-foreground">
-          <p>Anteprima non disponibile su questo dispositivo.</p>
+          <p>{tx("pdfv.none", null, lang)}</p>
           <a href={url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 font-medium text-primary underline-offset-2 hover:underline">
-            <ExternalLink className="h-4 w-4" /> Apri il PDF
+            <ExternalLink className="h-4 w-4" /> {tx("pdfv.open", null, lang)}
           </a>
         </div>
       )}

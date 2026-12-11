@@ -1,7 +1,11 @@
 import WeatherIcon from "@/components/sea/WeatherIcon";
 import { dateLabel, dayLabel, dirLabel, fmt, weatherInfo } from "@/lib/seaFormat";
+import { localeOf, useT } from "@/lib/i18n";
+import { tx } from "@/lib/i18n-extra";
 
 export default function OpenMeteoComparison({ data, report }) {
+  const { lang } = useT();
+  const x = (k, v) => tx(k, v, lang);
   const hourly = data?.hourly || {};
   const times = hourly.time || [];
   const waves = hourly.wave_height || [];
@@ -40,7 +44,7 @@ export default function OpenMeteoComparison({ data, report }) {
   });
 
   const updated = data?.fetchedAt
-    ? new Date(data.fetchedAt).toLocaleString("it-IT", { dateStyle: "short", timeStyle: "short" })
+    ? new Date(data.fetchedAt).toLocaleString(localeOf(lang), { dateStyle: "short", timeStyle: "short" })
     : null;
   const maxWave = Math.max(...days.map((day) => Number(day.wave) || 0), 0.5);
 
@@ -50,13 +54,13 @@ export default function OpenMeteoComparison({ data, report }) {
         <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            Meteo e mare · aggiornamento indipendente
+            {x("om.kicker")}
           </div>
           <h2 className="mt-4 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-tight text-foreground">
-            Previsioni prossimi 7 giorni
+            {x("om.title")}
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Tutto quello che serve per leggere il tempo e il mare: pioggia, ore di sole, vento, raffiche e altezza delle onde, giorno per giorno.
+            {x("om.intro")}
           </p>
         </div>
       </div>
@@ -69,7 +73,7 @@ export default function OpenMeteoComparison({ data, report }) {
                 <div>
                   <p className="font-display text-xl font-semibold tracking-tight text-foreground">{dayLabel(day.date)}</p>
                   <p className="mt-0.5 text-xs text-muted-foreground">{dateLabel(day.date)}</p>
-                  {index === 0 ? <span className="mt-2 inline-flex rounded-full bg-accent px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-accent-foreground">Oggi</span> : null}
+                  {index === 0 ? <span className="mt-2 inline-flex rounded-full bg-accent px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-accent-foreground">{x("om.today")}</span> : null}
                 </div>
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-secondary text-accent">
                   <WeatherIcon icon={day.info.icon} className="h-8 w-8" />
@@ -78,20 +82,20 @@ export default function OpenMeteoComparison({ data, report }) {
               <p className="mt-2 min-h-5 text-sm font-medium text-foreground/80">{day.info.label}</p>
 
               <div className="mt-4 grid grid-cols-2 gap-2">
-                <Stat label="Pioggia" value={fmt(day.rain, 1)} unit="mm" note={`${fmt(day.probability, 0)}% probabilità`} />
-                <Stat label="Sole" value={day.sunshine == null ? "—" : fmt(day.sunshine / 3600, 1)} unit="ore" note={`${fmt(day.clouds, 0)}% nuvole`} />
-                <Stat label="Vento max" value={fmt(day.wind, 0)} unit="km/h" note={day.direction == null ? "Direzione n.d." : dirLabel(day.direction)} />
-                <Stat label="Raffiche" value={fmt(day.gusts, 0)} unit="km/h" note="Valore massimo" />
+                <Stat label={x("om.rain")} value={fmt(day.rain, 1)} unit="mm" note={x("om.prob", { n: fmt(day.probability, 0) })} />
+                <Stat label={x("om.sun")} value={day.sunshine == null ? "—" : fmt(day.sunshine / 3600, 1)} unit={x("om.hours")} note={x("om.clouds", { n: fmt(day.clouds, 0) })} />
+                <Stat label={x("om.wind")} value={fmt(day.wind, 0)} unit="km/h" note={day.direction == null ? x("om.noDir") : dirLabel(day.direction)} />
+                <Stat label={x("om.gusts")} value={fmt(day.gusts, 0)} unit="km/h" note={x("om.maxVal")} />
               </div>
 
               <div className="mt-3 rounded-2xl bg-foreground p-4 text-background">
                 <div className="flex items-end justify-between gap-2">
                   <div>
-                    <p className="text-[9px] font-semibold uppercase tracking-[0.15em] text-background/70">Altezza onde · Open-Meteo</p>
+                    <p className="text-[9px] font-semibold uppercase tracking-[0.15em] text-background/70">{x("om.wave")}</p>
                     <p className="mt-1 font-display text-4xl font-semibold leading-none tracking-tight tabular-nums">{fmt(day.wave, 1)}<span className="ml-1 text-base font-medium text-background/70">m</span></p>
                   </div>
                   <div className="text-right">
-                    <p className="text-[9px] uppercase tracking-wider text-background/70">Periodo</p>
+                    <p className="text-[9px] uppercase tracking-wider text-background/70">{x("om.period")}</p>
                     <p className="mt-1 text-lg font-semibold tabular-nums">{fmt(day.period, 1)} <span className="text-xs font-medium text-background/70">s</span></p>
                   </div>
                 </div>
@@ -99,7 +103,7 @@ export default function OpenMeteoComparison({ data, report }) {
                   <div className="h-full rounded-full bg-accent" style={{ width: `${Math.max(4, Math.min(100, ((Number(day.wave) || 0) / maxWave) * 100))}%` }} />
                 </div>
                 <div className="mt-3 flex items-center justify-between gap-2 border-t border-background/15 pt-2.5 text-[10px]">
-                  <span className="text-background/70">Confronto Copernicus</span>
+                  <span className="text-background/70">{x("om.compare")}</span>
                   <span className="font-semibold tabular-nums">{fmt(day.copernicus, 1)} m</span>
                 </div>
               </div>
@@ -107,15 +111,15 @@ export default function OpenMeteoComparison({ data, report }) {
           ))}
         </div>
       ) : (
-        <p className="mt-6 rounded-2xl bg-secondary p-5 text-sm text-muted-foreground">I dati meteo alternativi non sono momentaneamente disponibili.</p>
+        <p className="mt-6 rounded-2xl bg-secondary p-5 text-sm text-muted-foreground">{x("om.none")}</p>
       )}
 
       <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
         <p className="max-w-3xl text-[10px] leading-relaxed text-muted-foreground">
-          Fonte: Open-Meteo Weather Forecast e Marine API; modelli aggregati tra cui ECMWF, NOAA/NCEP, DWD e Meteo-France. {updated ? "Ultimo scaricamento: " + updated + "." : ""} Dati indicativi: per la sicurezza in mare fanno fede gli avvisi ufficiali e le comunicazioni delle compagnie.
+          {x("om.source")} {updated ? x("om.last", { t: updated }) : ""} {x("om.note")}
         </p>
         <a href="https://open-meteo.com/en/docs" target="_blank" rel="noreferrer" className="shrink-0 rounded-full border border-border px-4 py-2 text-[10px] font-semibold text-accent transition hover:bg-secondary">
-          Fonti e documentazione ↗
+          {x("om.docs")}
         </a>
       </div>
     </section>

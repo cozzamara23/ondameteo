@@ -1,18 +1,19 @@
 import { useEffect, useState } from "react";
 import { ShieldAlert, ChartNoAxesColumnIncreasing, Mail } from "lucide-react";
 import { useT } from "@/lib/i18n";
+import { tx } from "@/lib/i18n-extra";
 
 const SOURCES = [
   { label: "Open-Meteo Marine API", href: "https://open-meteo.com/en/docs/marine-weather-api" },
-  { label: "Windfinder (previsioni Lipari - Pianoconte)", href: "https://www.windfinder.com/forecast/pianoconte_sicily_italy" },
-  { label: "Windfinder (previsioni Milazzo)", href: "https://www.windfinder.com/forecast/milazzo_sicily_italy" },
+  { labelKey: "ft.wfLipari", label: "Windfinder (previsioni Lipari - Pianoconte)", href: "https://www.windfinder.com/forecast/pianoconte_sicily_italy" },
+  { labelKey: "ft.wfMilazzo", label: "Windfinder (previsioni Milazzo)", href: "https://www.windfinder.com/forecast/milazzo_sicily_italy" },
   { label: "Copernicus Marine Service Information", href: "https://doi.org/10.48670/mds-00373" },
   { label: "MET Norway", href: "https://api.met.no/" },
   { label: "CC BY 4.0", href: "https://creativecommons.org/licenses/by/4.0/" },
 ];
 
 export default function SiteFooter() {
-  const { t } = useT();
+  const { t, lang } = useT();
 
   const [visits, setVisits] = useState(null);
 
@@ -60,9 +61,9 @@ export default function SiteFooter() {
           <div className="flex items-start gap-3">
             <Mail className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
             <div className="space-y-2">
-              <h2 id="ondameteo-contacts" className="font-display text-lg font-semibold text-foreground">Contatti</h2>
+              <h2 id="ondameteo-contacts" className="font-display text-lg font-semibold text-foreground">{tx("ft.contacts", null, lang)}</h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                Hai un consiglio, hai notato un errore nelle previsioni o vuoi segnalarci un problema? Vuoi proporre una collaborazione o semplicemente condividere un’idea? Scrivici: ogni contributo è prezioso per migliorare OndaMeteo.
+                {tx("ft.contactsText", null, lang)}
               </p>
               <a href="mailto:ondameteo@gmail.com" className="inline-flex items-center gap-2 text-sm font-semibold text-accent underline-offset-4 hover:underline">
                 ondameteo@gmail.com
@@ -75,14 +76,14 @@ export default function SiteFooter() {
           <div className="flex items-center gap-3">
             <ChartNoAxesColumnIncreasing className="h-5 w-5 text-accent" aria-hidden="true" />
             <div>
-              <p className="text-sm font-semibold text-foreground">Visite totali al sito</p>
-              <p className="text-xs text-muted-foreground">Conteggio aggiornato da GoatCounter</p>
+              <p className="text-sm font-semibold text-foreground">{tx("ft.visits", null, lang)}</p>
+              <p className="text-xs text-muted-foreground">{tx("ft.counter", null, lang)}</p>
             </div>
           </div>
           <div id="ondameteo-visit-count" className="min-w-[150px] text-2xl font-semibold tabular-nums text-foreground" aria-live="polite">
-            {visits ?? <span className="text-sm font-normal text-muted-foreground">Conteggio in caricamento…</span>}
+            {visits ?? <span className="text-sm font-normal text-muted-foreground">{tx("ft.counting", null, lang)}</span>}
           </div>
-          <a href="https://ondameteo.goatcounter.com/" target="_blank" rel="noreferrer noopener" className="text-xs font-medium text-accent underline-offset-2 hover:underline">Statistiche ↗</a>
+          <a href="https://ondameteo.goatcounter.com/" target="_blank" rel="noreferrer noopener" className="text-xs font-medium text-accent underline-offset-2 hover:underline">{tx("ft.stats", null, lang)}</a>
         </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground">
@@ -91,7 +92,7 @@ export default function SiteFooter() {
             {SOURCES.map((s, i) => (
               <span key={s.href}>
                 <a href={s.href} target="_blank" rel="noreferrer noopener" className="underline-offset-2 hover:underline">
-                  {s.label}
+                  {s.labelKey ? tx(s.labelKey, null, lang) : s.label}
                 </a>
                 {i < SOURCES.length - 1 ? " · " : ""}
               </span>

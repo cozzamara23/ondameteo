@@ -7,6 +7,7 @@ import { portById } from "@/lib/tripPlanner";
 import { localizeItDate, meansLabel, tr, useT } from "@/lib/i18n";
 import TravelSearch from "@/components/sea/TravelSearch";
 import DestinationRow from "@/components/sea/DestinationRow";
+import { tx } from "@/lib/i18n-extra";
 
 // Il giudizio arriva con l'etichetta italiana: lo riporto alla lingua scelta.
 function outlookText(outlook, t) {
@@ -125,7 +126,7 @@ export default function TravelPlanner({ report }) {
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#168A58] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#116F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168A58] focus-visible:ring-offset-2"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
-            Prenota il tuo biglietto
+            {tx("book.ticket", null, lang)}
           </a>
           <a
             href="https://t.me/PrenotazioniLibertyLines"
@@ -133,7 +134,7 @@ export default function TravelPlanner({ report }) {
             rel="noreferrer noopener"
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#0B4F4C] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#083D3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B4F4C] focus-visible:ring-offset-2"
           >
-            Prenota su Telegram
+            {tx("book.telegram", null, lang)}
           </a>
         </div>
       </div>

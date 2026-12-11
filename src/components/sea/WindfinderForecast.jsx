@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { useT } from "@/lib/i18n";
+import { tx } from "@/lib/i18n-extra";
 
 // Widget Windfinder (3 giorni). Lo script scrive la tabella con document.write,
 // che in una pagina già caricata non funziona: per questo vive in un iframe tutto suo.
@@ -16,6 +18,7 @@ function srcDoc({ host, spot, name }) {
 }
 
 function WidgetFrame({ host, spot, name }) {
+  const { lang } = useT();
   const frame = useRef(null);
   const [height, setHeight] = useState(520);
 
@@ -44,7 +47,7 @@ function WidgetFrame({ host, spot, name }) {
   return (
     <iframe
       ref={frame}
-      title={`Previsioni Windfinder per ${name}`}
+      title={tx("wf.frame", { name }, lang)}
       srcDoc={srcDoc({ host, spot, name })}
       className="block w-full border-0"
       style={{ height }}
@@ -53,7 +56,8 @@ function WidgetFrame({ host, spot, name }) {
 }
 
 // Sezione a scomparsa, chiusa di default: il widget si carica solo quando la si apre.
-export default function WindfinderForecast({ title, name, spot, host = "www.windfinder.com", id, anchorStyle }) {
+export default function WindfinderForecast({ titleKey, name, spot, host = "www.windfinder.com", id, anchorStyle }) {
+  const { lang } = useT();
   const [open, setOpen] = useState(false);
   // Dal menu in alto la sezione si apre da sola.
   useEffect(() => {
@@ -85,11 +89,11 @@ export default function WindfinderForecast({ title, name, spot, host = "www.wind
       >
         <span>
           <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-white/75">Windfinder</span>
-          <span className="mt-1 block font-display text-[clamp(1.35rem,2.4vw,1.9rem)] font-semibold tracking-tight text-white">{title}</span>
-          <span className="mt-1 block text-sm text-white/80">{name} · vento, onde e meteo per 3 giorni</span>
+          <span className="mt-1 block font-display text-[clamp(1.35rem,2.4vw,1.9rem)] font-semibold tracking-tight text-white">{tx(titleKey, null, lang)}</span>
+          <span className="mt-1 block text-sm text-white/80">{tx("wf.sub", { name }, lang)}</span>
         </span>
         <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#0e5e63]">
-          {open ? "Nascondi" : "Mostra"}
+          {tx(open ? "ui.hide" : "ui.show", null, lang)}
           <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
         </span>
       </button>

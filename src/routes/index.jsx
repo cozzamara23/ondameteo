@@ -448,22 +448,22 @@ function HomeContent() {
                     aria-live="polite"
                   >
                     <RefreshCw className={`h-4 w-4 ${refreshingNotices ? "animate-spin" : ""}`} aria-hidden="true" />
-                    {refreshingNotices ? "Controllo in corso..." : "Verifica aggiornamenti"}
+                    {tx(refreshingNotices ? "hero.checking" : "hero.check", null, lang)}
                   </button>
                   {noticeRefreshError || noticeRefreshTime ? (
                     <span className="block w-full rounded-xl border border-white/25 bg-black/55 px-3 py-2 text-xs leading-snug text-white shadow-sm sm:w-auto sm:max-w-[32rem]" aria-live="polite">
                       {noticeRefreshError
-                        ? "Controllo non riuscito. I dati mostrati restano quelli già pubblicati."
-                        : `Controllo eseguito alle ${new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit" }).format(noticeRefreshTime)}. ${noticeRefreshOutcome?.copernicusNew || noticeRefreshOutcome?.openMeteoNew ? "Rilevati dati più recenti." : "Nessuna nuova previsione: mostro l'ultima versione pubblicata."}`}
+                        ? tx("hero.checkFail", null, lang)
+                        : `${tx("hero.checkDone", { t: new Intl.DateTimeFormat(localeOf(lang), { hour: "2-digit", minute: "2-digit" }).format(noticeRefreshTime) }, lang)} ${tx(noticeRefreshOutcome?.copernicusNew || noticeRefreshOutcome?.openMeteoNew ? "hero.newData" : "hero.noNew", null, lang)}`}
                     </span>
                   ) : null}
                   <span className="block w-full rounded-xl bg-black/35 px-3 py-2 text-[11px] leading-snug text-white sm:w-auto">
-                    Copernicus: {report?.fetchedAt ? new Intl.DateTimeFormat("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(report.fetchedAt)) : "n.d."}
-                    {" · "}Open-Meteo: {openMeteo?.fetchedAt ? new Intl.DateTimeFormat("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(openMeteo.fetchedAt)) : "n.d."}
+                    Copernicus: {report?.fetchedAt ? new Intl.DateTimeFormat(localeOf(lang), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(report.fetchedAt)) : tx("hero.nd", null, lang)}
+                    {" · "}Open-Meteo: {openMeteo?.fetchedAt ? new Intl.DateTimeFormat(localeOf(lang), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(openMeteo.fetchedAt)) : tx("hero.nd", null, lang)}
                   </span>
                 </div>
                 <p className="mt-2 text-[10px] text-background/75">
-                  Foto: <a href="https://commons.wikimedia.org/wiki/File:Isole_Eolie_dall%27alto.jpg" target="_blank" rel="noreferrer" className="underline underline-offset-2">Mariom990 · CC BY-SA 4.0</a>
+                  {tx("hero.photo", null, lang)}: <a href="https://commons.wikimedia.org/wiki/File:Isole_Eolie_dall%27alto.jpg" target="_blank" rel="noreferrer" className="underline underline-offset-2">Mariom990 · CC BY-SA 4.0</a>
                 </p>
               </div>
             </div>
@@ -490,7 +490,7 @@ function HomeContent() {
           {report?.partial?.pending ? (
             <div className="mt-6 flex items-start gap-3 rounded-[20px] bg-secondary/70 px-5 py-4 text-sm text-muted-foreground">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-              <p>La struttura del sito è pronta. Il flusso automatico dei dati marini è in configurazione: non mostriamo valori finché non sono disponibili dati verificati.</p>
+              <p>{tx("hero.pending", null, lang)}</p>
             </div>
           ) : null}
 
@@ -543,7 +543,7 @@ function HomeContent() {
               <WindfinderForecast
                 anchorStyle={anchor}
                 id="windfinder-lipari"
-                title="Previsioni Marine Lipari"
+                titleKey="wf.liparTitle"
                 name="Pianoconte"
                 spot="pianoconte_sicily_italy"
                 host="it.windfinder.com"
@@ -551,7 +551,7 @@ function HomeContent() {
               <WindfinderForecast
                 anchorStyle={anchor}
                 id="windfinder-milazzo"
-                title="Previsioni Marine Milazzo"
+                titleKey="wf.milazzoTitle"
                 name="Milazzo"
                 spot="milazzo_sicily_italy"
               />
@@ -568,11 +568,11 @@ function HomeContent() {
                 >
                   <span>
                     <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-white/75">Open-Meteo</span>
-                    <span className="mt-1 block font-display text-[clamp(1.35rem,2.4vw,1.9rem)] font-semibold tracking-tight text-white">Previsioni della settimana</span>
-                    <span className="mt-1 block text-sm text-white/80">Mare e meteo fino a 7 giorni · con il confronto Copernicus</span>
+                    <span className="mt-1 block font-display text-[clamp(1.35rem,2.4vw,1.9rem)] font-semibold tracking-tight text-white">{tx("week.title", null, lang)}</span>
+                    <span className="mt-1 block text-sm text-white/80">{tx("week.sub", null, lang)}</span>
                   </span>
                   <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#0e5e63]">
-                    {weekOpen ? "Nascondi" : "Mostra"}
+                    {tx(weekOpen ? "ui.hide" : "ui.show", null, lang)}
                     <ChevronDown className={`h-4 w-4 transition-transform ${weekOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                   </span>
                 </button>
@@ -591,7 +591,7 @@ function HomeContent() {
                   <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-tight text-foreground">
                     {t("tg.title")}
                   </h2>
-                  <p className="mt-1 text-xs text-muted-foreground">Canali ufficiali da consultare prima della partenza</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{tx("tg.channelsSub", null, lang)}</p>
                 </div>
               </div>
 
@@ -605,7 +605,7 @@ function HomeContent() {
 
               <div className="mt-6 grid gap-5">
                 {[
-                  { key: "eoltravel", title: "Eoltravel", data: noticeData.eoltravel, description: "Avvisi e aggiornamenti sui collegamenti marittimi" },
+                  { key: "eoltravel", title: "Eoltravel", data: noticeData.eoltravel, description: tx("tg.eolDesc", null, lang) },
                 ].map((channel) => (
                   <div key={channel.key} className="overflow-hidden rounded-[24px] border border-border bg-card">
                     <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
@@ -624,7 +624,7 @@ function HomeContent() {
                         return (
                           <article key={postKey} className="px-5 py-4">
                             <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-                              {post.publishedAt ? new Intl.DateTimeFormat("it-IT", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" }).format(new Date(post.publishedAt)) : ""}
+                              {post.publishedAt ? new Intl.DateTimeFormat(localeOf(lang), { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" }).format(new Date(post.publishedAt)) : ""}
                             </p>
                             <p className="mt-1 text-sm font-semibold text-foreground">{post.headline}</p>
                             {body ? (
@@ -643,19 +643,19 @@ function HomeContent() {
                                 ) : null}
                               </>
                             ) : null}
-                            {post.url ? <a href={post.url} target="_blank" rel="noreferrer noopener" className="mt-3 inline-block text-xs font-semibold text-accent underline underline-offset-4">Leggi su Telegram ↗</a> : null}
+                            {post.url ? <a href={post.url} target="_blank" rel="noreferrer noopener" className="mt-3 inline-block text-xs font-semibold text-accent underline underline-offset-4">{tx("tg.readOn", null, lang)}</a> : null}
                           </article>
                         );
                       }) : (
                         <p className="px-5 py-5 text-sm text-muted-foreground">
-                          {channel.data.failed ? "Avvisi temporaneamente non disponibili. Apri il canale ufficiale per gli aggiornamenti." : "Nessun avviso disponibile al momento."}
+                          {tx(channel.data.failed ? "tg.failed" : "tg.empty", null, lang)}
                         </p>
                       )}
                     </div>
                   </div>
                 ))}
               </div>
-              <p className="mt-3 text-xs text-muted-foreground">Gli avvisi sono estratti dai canali pubblici e possono arrivare con qualche minuto di ritardo. Per decisioni di viaggio verifica sempre il messaggio originale e la compagnia.</p>
+              <p className="mt-3 text-xs text-muted-foreground">{tx("tg.foot", null, lang)}</p>
 
             </section>
 
