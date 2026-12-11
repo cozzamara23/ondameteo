@@ -370,6 +370,8 @@ function HomeContent() {
     { id: "previsioni", label: tx("nav.forecast", null, lang) },
     ...(showTravel ? [{ id: "corse", label: tx("nav.trips", null, lang) }] : []),
     { id: "onde", label: tx("nav.chart", null, lang) },
+    { id: "windfinder-lipari", label: "LIPARI" },
+    { id: "windfinder-milazzo", label: "MILAZZO" },
     { id: "meteo-11-giorni", label: "OPEN-METEO" },
     { id: "traghetti", label: tx("nav.ferries", null, lang) },
   ];
@@ -536,8 +538,10 @@ function HomeContent() {
               <WaveChart hourly={report?.hourly || []} from={startIndex} />
             </div>
 
-            <div id="settimana" style={anchor} data-pdf-block="giorni" className="space-y-4">
+            {/* I tre menu a scomparsa, con la stessa distanza tra uno e l'altro. */}
+            <div id="settimana" data-pdf-block="giorni" className="space-y-4">
               <WindfinderForecast
+                anchorStyle={anchor}
                 id="windfinder-lipari"
                 title="Previsioni Marine Lipari"
                 name="Pianoconte"
@@ -545,12 +549,12 @@ function HomeContent() {
                 host="it.windfinder.com"
               />
               <WindfinderForecast
+                anchorStyle={anchor}
                 id="windfinder-milazzo"
                 title="Previsioni Marine Milazzo"
                 name="Milazzo"
                 spot="milazzo_sicily_italy"
               />
-            </div>
 
             {openMeteo?.hourly?.time?.length ? (
               <section id="meteo-11-giorni" style={anchor} className="scroll-mt-8">
@@ -579,6 +583,7 @@ function HomeContent() {
                 ) : null}
               </section>
             ) : null}
+            </div>
 
             <section id="traghetti" style={anchor}>
               <div className="flex flex-wrap items-center justify-between gap-3">

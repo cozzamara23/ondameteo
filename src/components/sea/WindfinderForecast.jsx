@@ -53,12 +53,29 @@ function WidgetFrame({ host, spot, name }) {
 }
 
 // Sezione a scomparsa, chiusa di default: il widget si carica solo quando la si apre.
-export default function WindfinderForecast({ title, name, spot, host = "www.windfinder.com", id }) {
+export default function WindfinderForecast({ title, name, spot, host = "www.windfinder.com", id, anchorStyle }) {
   const [open, setOpen] = useState(false);
+  // Dal menu in alto la sezione si apre da sola.
+  useEffect(() => {
+    if (!id) return undefined;
+    const check = () => {
+      if (window.location.hash === `#${id}`) setOpen(true);
+    };
+    const onClick = (e) => {
+      if (e.target?.closest?.(`a[href="#${id}"]`)) setOpen(true);
+    };
+    check();
+    window.addEventListener("hashchange", check);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("hashchange", check);
+      document.removeEventListener("click", onClick);
+    };
+  }, [id]);
   const contentId = `${id || spot}-contenuto`;
 
   return (
-    <section>
+    <section id={id} style={anchorStyle}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
