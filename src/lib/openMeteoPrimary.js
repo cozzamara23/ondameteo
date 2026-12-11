@@ -9,6 +9,18 @@ const num = (v) => {
 };
 
 export function withOpenMeteoWaves(report, openMeteo) {
+  return dropPastDays(mergeOpenMeteo(report, openMeteo));
+}
+
+// Il file Copernicus comincia dal giorno prima: i giorni passati non vanno mostrati.
+function dropPastDays(report) {
+  if (!report || !Array.isArray(report.daily)) return report;
+  const today = romeHourKey().slice(0, 10);
+  const daily = report.daily.filter((day) => !day?.date || day.date >= today);
+  return daily.length ? { ...report, daily } : report;
+}
+
+function mergeOpenMeteo(report, openMeteo) {
   const om = openMeteo?.hourly;
   if (!report || !Array.isArray(report.hourly) || !om?.time?.length) return report;
 
