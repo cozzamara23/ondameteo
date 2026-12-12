@@ -1,8 +1,29 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-11T23:54:14.021545+00:00",
+  "updatedAt": "2026-12-12T06:19:10.064167+00:00",
   "items": [
+    {
+      "id": "12947",
+      "headline": "ALISCAFI ",
+      "text": "ALISCAFI \n\n7:30 da Milazzo ( 8:45 da Lipari )\n🟡 con riserva per Panarea, Ginostra e Stromboli\n\nQuindi:\n\n- 7:30 da Milazzo \n- 8:25 da Vulcano\n- 8:45 da Lipari \n- 9:15 da S.M. Salina\n- 9:50 da Panarea 🟡 \n-10:20 da Ginostra 🟡 \nper Stromboli 🟡 \n\n- 11:00 da Stromboli 🟡 \n- 11:15 da Ginostra 🟡 \n- 11:45 da Panarea 🟡 \n- 12:20 da S.M. Salina \n- 12:55 da Lipari \n- 13:10 da Vulcano\nper Milazzo",
+      "publishedAt": "2026-12-12T05:52:57+00:00",
+      "url": "https://t.me/eoltravel/12947"
+    },
+    {
+      "id": "12946",
+      "headline": "ALISCAFI ",
+      "text": "ALISCAFI \n\n6:45 da Milazzo ( 8:00 da Lipari )\n❌ omette Rinella, Filicudi e Alicudi\n\n- 6:45 da Milazzo \n- 7:45 da Vulcano\n- 8:00 da Lipari \n- 8:35 da S.M. Salina\n- 8:50 da Rinella ❌ \n- 9:25 da Filicudi ❌ \nper Alicudi ❌ \n\n- 10:05 da Alicudi ❌ \n- 10:40 da Filicudi ❌ \n- 11:15 da Rinella ❌ \n- 11:50 da Lipari \n- 12:05 da da Vulcano\nper Milazzo \n\n✅ Ricordiamo che è confermata la Nerea per Filicudi e Alicudi (7:00 da Milazzo, 9:15 da Lipari)",
+      "publishedAt": "2026-12-12T05:18:03+00:00",
+      "url": "https://t.me/eoltravel/12946"
+    },
+    {
+      "id": "12945",
+      "headline": "ALISCAFI ",
+      "text": "ALISCAFI \n\n5:45 da Milazzo\n❌ omette Ginostra\n\n✅ Confermata terza partenza per Milazzo (8:35 da Lipari)\n\nQuindi:\n\n- 5:45 da Milazzo \nper Stromboli, Ginostra ❌ e Panarea\n\n- 7:15 da Stromboli\n- 7:30 da Ginostra ❌ \n- 8:00 da Panarea\n- 8:35 da Lipari \n- 8:50 da Vulcano\nper Milazzo",
+      "publishedAt": "2026-12-12T04:42:20+00:00",
+      "url": "https://t.me/eoltravel/12945"
+    },
     {
       "id": "12944",
       "headline": "ℹ️ RIEPILOGO PARTENZE PER DOMANI , SABATO 12 DICEMBRE",
@@ -65,27 +86,6 @@
       "text": "🟢 ALISCAFI: CONFERMATA 15:30 DA MILAZZO \n\n✅ Regolare fino a S.M. Salina \n❌ Omesso il rientro per Milazzo \n\nQuindi:\n\n- 15:30 da Milazzo \n- 16:25 da Vulcano \n- 16:45 da Lipari \nper S.M. Salina\n\n- 17:15 da S.M. Salina \nper Lipari, Vulcano ❌ e Milazzo ❌ \n\n- 17:55 da Lipari ❌ \n- 18:10 da Vulcano ❌ \nper Milazzo \n\n⚠️ ULTIMA PARTENZA DI OGGI DA MILAZZO",
       "publishedAt": "2026-12-11T12:58:09+00:00",
       "url": "https://t.me/eoltravel/12936"
-    },
-    {
-      "id": "12935",
-      "headline": "🔴 ALISCAFI: SOSPESA 15:00 DA MILAZZO ",
-      "text": "🔴 ALISCAFI: SOSPESA 15:00 DA MILAZZO \n\n❌ Sospese quindi:\n\n- 15:00 da Milazzo \n- 15.55 da Vulcano\n- 16:15 da Lipari\nper S.M. Salina e Rinella\n\n- 16:45 da S.M. Salina\n- 17:00 da Rinella\nper Lipari, Vulcano e Milazzo",
-      "publishedAt": "2026-12-11T12:33:38+00:00",
-      "url": "https://t.me/eoltravel/12935"
-    },
-    {
-      "id": "12934",
-      "headline": "🔴 ALISCAFI : SOSPESA 14:30 DA MILAZZO ",
-      "text": "🔴 ALISCAFI : SOSPESA 14:30 DA MILAZZO \n\n❌ Sospese quindi:\n\n- 14:30 da Milazzo \n- 15:30 da Vulcano\n- 15:50 da Lipari \n- 16:20 da S.M.Salina\n- 16:55 da Panarea \nper Stromboli \n\n- 17:40 da Stromboli \n- 18:10 da Panarea \n- 18:45 da S.M.Salina\n- 19:10 da Lipari \n- 19:25 da Vulcano\nper Milazzo",
-      "publishedAt": "2026-12-11T12:33:16+00:00",
-      "url": "https://t.me/eoltravel/12934"
-    },
-    {
-      "id": "12933",
-      "headline": "⚠️ ALISCAFI: ANTICIPO PARTENZA PER MILAZZO ",
-      "text": "⚠️ ALISCAFI: ANTICIPO PARTENZA PER MILAZZO \n\n- 13:45 da Lipari (invece che 15:10)\n- 14:10 da Vulcano (invece che 15:25)\nper Milazzo",
-      "publishedAt": "2026-12-11T11:51:04+00:00",
-      "url": "https://t.me/eoltravel/12933"
     }
   ]
 }
