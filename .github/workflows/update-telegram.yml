@@ -21,6 +21,8 @@ concurrency:
 
 jobs:
   update-telegram:
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout main
