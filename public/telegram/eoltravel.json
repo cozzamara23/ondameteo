@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-13T21:22:15.231343+00:00",
+  "updatedAt": "2026-12-14T09:00:02.666822+00:00",
   "items": [
+    {
+      "id": "12961",
+      "headline": "ℹ️ IL NOSTRO NUMERO WHATSAPP E' FUORI SERVIZIO CONTATTATECI AL NUMERO 0909812448 O SCRIVETE LE VOSTRE RICHIESTE SU TELEGRAM",
+      "text": "ℹ️ IL NOSTRO NUMERO WHATSAPP E' FUORI SERVIZIO CONTATTATECI AL NUMERO 0909812448 O SCRIVETE LE VOSTRE RICHIESTE SU TELEGRAM",
+      "publishedAt": "2026-12-14T05:29:00+00:00",
+      "url": "https://t.me/eoltravel/12961"
+    },
     {
       "id": "12960",
       "headline": "ALISCAFI ",
@@ -79,13 +86,6 @@
       "text": "🔴 ALISCAFI: SOSPESA QUARTA PARTENZA PER MILAZZO (9:20 DA LIPARI)\n\nRicordiamo, come già comunicato ieri, che la seguente linea è ❌ sospesa:\n\n- 7:55 da Lipari\nper Rinella e S.M. Salina\n\n- 8:20 da Rinella\n- 8:45 da S.M.Salina\n- 9:20 da Lipari \n- 9.35 da Vulcano\nper Milazzo \n\n✅ Le restanti partenze stanno viaggiando regolarmente (da Lipari: 8:10 e 11:05)",
       "publishedAt": "2026-12-12T06:57:19+00:00",
       "url": "https://t.me/eoltravel/12949"
-    },
-    {
-      "id": "12948",
-      "headline": "ALISCAFI ",
-      "text": "ALISCAFI \n\n8:30 da Milazzo (9:45 da Lipari) \n🟡 con riserva per Rinella\n\nQuindi:\n\n- 8:30 da Milazzo \n- 9:25 da Vulcano\n- 9:45 da Lipari\nper S.M. Salina e Rinella 🟡 \n\n- 10:15 da S.M. Salina\n- 10:30 da Rinella 🟡 \n- 11:05 da Lipari \n- 11:20 da Vulcano\nper Milazzo",
-      "publishedAt": "2026-12-12T06:39:54+00:00",
-      "url": "https://t.me/eoltravel/12948"
     }
   ]
 }
