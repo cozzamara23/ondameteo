@@ -1,0 +1,77 @@
+name: Telegram notices every 15 minutes
+
+# GitHub fa partire gli orari programmati con ore di ritardo (o li salta).
+# Questo lavoro invece resta acceso per circa 5 ore e mezza, controlla Telegram
+# ogni 15 minuti e, prima di chiudersi, si riavvia da solo.
+# L'orario programmato qui sotto serve solo a farlo ripartire se la catena si interrompe.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */3 * * *'
+
+permissions:
+  actions: write
+  contents: write
+
+# Al massimo un giro attivo alla volta (più uno in attesa).
+concurrency:
+  group: telegram-loop
+  cancel-in-progress: false
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      INTERVAL_SECONDS: 900
+      RUN_FOR_SECONDS: 19800
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check Telegram every 15 minutes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          start=$(date +%s)
+          while true; do
+            echo "::group::Controllo $(date -u +%H:%M) UTC"
+            git pull -q --rebase origin main || git reset -q --hard origin/main
+            if python scripts/update_telegram.py; then
+              git add public/telegram/
+              if ! git diff --cached --quiet; then
+                git commit -q -m "chore: refresh Telegram notices"
+                pushed=false
+                for i in 1 2 3 4 5; do
+                  if git pull -q --rebase origin main && git push -q origin HEAD:main; then pushed=true; break; fi
+                  echo "Push non riuscito, nuovo tentativo ($i)"; sleep $((i*5))
+                done
+                if $pushed; then
+                  echo "Nuovi avvisi: ripubblico il sito"
+                  gh workflow run deploy.yml --ref main || echo "Ripubblicazione non avviata"
+                fi
+              else
+                echo "Nessun avviso nuovo"
+              fi
+            else
+              echo "Lettura del canale non riuscita: riprovo al prossimo giro"
+              git checkout -- public/telegram/ 2>/dev/null || true
+            fi
+            echo "::endgroup::"
+            elapsed=$(( $(date +%s) - start ))
+            if [ $(( elapsed + INTERVAL_SECONDS )) -ge "$RUN_FOR_SECONDS" ]; then break; fi
+            sleep "$INTERVAL_SECONDS"
+          done
+
+      - name: Restart the loop
+        # Non riparte se il giro viene annullato a mano (così si può fermare).
+        if: success() || failure()
+        run: gh workflow run telegram-loop.yml --ref main
