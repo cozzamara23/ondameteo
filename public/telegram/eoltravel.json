@@ -1,8 +1,22 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-15T11:11:54.421735+00:00",
+  "updatedAt": "2026-12-15T11:27:01.285280+00:00",
   "items": [
+    {
+      "id": "12968",
+      "headline": "⚠️ NAVI: HELGA OMETTE S.M. SALINA 13:30 ",
+      "text": "⚠️ NAVI: HELGA OMETTE S.M. SALINA 13:30 \n\nLa nave Helga omette lo scalo di S.M. Salina.\n\nQuindi:\n\n- 9:30 da Milazzo\n- 11:35 da Vulcano 🟡 \n- 12:10 da Lipari 🟡 \nper S.M. Salina ❌ \n\n- 13:30 da S.M. Salina ❌ \n- 14:30 da Lipari 🟡 \n- 15:05 da Vulcano 🟡 \nper Milazzo\n\n👉 Ricordiamo che tutti gli scali vengono effettuati con riserva.",
+      "publishedAt": "2026-12-15T11:22:41+00:00",
+      "url": "https://t.me/eoltravel/12968"
+    },
+    {
+      "id": "12967",
+      "headline": "🎁 FATTI UN REGALO: UNISCITI A SATISPAY E OTTIENI 5€! ",
+      "text": "🎁 FATTI UN REGALO: UNISCITI A SATISPAY E OTTIENI 5€! \n💪 Un nuovo modo per sostenere il canale Eoltravel \n👉 Codice promo: HAL2TB \n\nIl canale Eoltravel è rimarrà sempre gratuito, ma - oltre ad acquistare i tuoi biglietti e abbonamenti con noi - c'è un altro modo per sostenerci: iscriversi a Satispay col nostro codice promo!\n\n💡 Acquistare i tuoi biglietti LibertyLines con Satispay è una scelta furba perché:\n\n💰 Risparmi: ogni acquisto genera punti cashback che potrai scontato dagli acquisti successivi\n🎉 Niente più coupon: i rimborsi sono immediati e arrivano direttamente nell'app: niente più codici coupon da ricordare\n⚡️ Facile e veloce : per pagare, clicchi sulla notifica che t'arriva nell'app ed è fatta\n🎁 Bonus: inoltre, se ti iscrivi col nostro codice e completi tutti i passaggi, sia tu che noi otteniamo un bonus benvenuto di 5€\n\nProvalo!\nL'iscrizione è gratuita e se non ti piace puoi ritirare i soldi in qualsiasi momento.\n\n👉 Cicca su QUESTO LINK e inserisci il tuo numero!",
+      "publishedAt": "2026-12-15T11:14:24+00:00",
+      "url": "https://t.me/eoltravel/12967"
+    },
     {
       "id": "12965",
       "headline": "NAVI ",
@@ -72,20 +86,6 @@
       "text": "⚠️ ALISCAFI: ANTICIPO PARTENZA PER MILAZZO \n\nIl mezzo che proviene da Stromboli oggi pomeriggio anticipa tutta la linea di rientro per Milazzo di 20 minuti: \n\n- 16:20 da Stromboli\n- 17:20 da Lipari (invece che 17:40) \n- 17:35 da Vulcano (invece che 17:55)\nper Milazzo",
       "publishedAt": "2026-12-12T12:02:39+00:00",
       "url": "https://t.me/eoltravel/12955"
-    },
-    {
-      "id": "12953",
-      "headline": "ALISCAFI ",
-      "text": "ALISCAFI \n\n13:30 da Milazzo ( 14:45 da Lipari )\n❌ omette Alicudi\n⚠️ anticipa tutta la linea di ritorno per Milazzo di 1 ora a partire da Filicudi\n\nQuindi:\n\n- 13:30 da Milazzo \n- 14:25 da Vulcano\n- 14:45 da Lipari\n- 15:10 da S.M. Salina\n- 15:25 da Rinella \n- 15:55 da Filicudi \nper Alicudi ❌ \n\n- 16:40 da Alicudi ❌ \n- 16:15 da Filicudi (invece che 17:15) \n- 16:45 da Rinella (invece che 17:45)\n- 17:00 da S.M. Salina (invece che 18:00)\n- 17:40 da Lipari (invece che 18:40)\n- 17:55 da Vulcano (invece che 18:55)\nper Milazzo",
-      "publishedAt": "2026-12-12T11:50:27+00:00",
-      "url": "https://t.me/eoltravel/12953"
-    },
-    {
-      "id": "12952",
-      "headline": "ALISCAFI ",
-      "text": "ALISCAFI \n\n14:00 da Milazzo (15:05 da Lipari) \n❌ omette Ginostra\n⚠️ passa da Panarea solo all'andata, quindi omette Panarea al ritorno (17:05)\n\nQuindi:\n\n- 14:00 da Milazzo \n- 15:05 da Lipari \n- 15:40 da Panarea \nper Ginostra ❌ e Stromboli \n\n- 16:10 da Ginostra ❌ \n- 16:20 da Stromboli\n- 17:05 da Panarea ❌ \n- 17:40 da Lipari \n- 17:55 da Vulcano\nper Milazzo",
-      "publishedAt": "2026-12-12T10:27:42+00:00",
-      "url": "https://t.me/eoltravel/12952"
     }
   ]
 }
