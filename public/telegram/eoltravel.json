@@ -1,12 +1,26 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-15T12:12:34.014192+00:00",
+  "updatedAt": "2026-12-15T12:27:39.847999+00:00",
   "items": [
     {
+      "id": "12974",
+      "headline": "ALISCAFI ",
+      "text": "ALISCAFI \n\n14:00 da Milazzo ( 15:05 da Lipari )\n🟡 con riserva per Panarea, Ginostra e Stromboli\n\nQuindi:\n\n- 14:00 da Milazzo \n- 15:05 da Lipari\n- 15:40 da Panarea 🟡 \nper Ginostra 🟡 e Stromboli 🟡 \n\n- 16:10 da Ginostra 🟡 \n- 16:30 da Stromboli 🟡 \n- 17:05 da Panarea 🟡 \n- 17:40 da Lipari\n- 17:55 da Vulcano\nper Milazzo",
+      "publishedAt": "2026-12-15T12:21:22+00:00",
+      "url": "https://t.me/eoltravel/12974"
+    },
+    {
+      "id": "12973",
+      "headline": "✅ ALISCAFI, RETTIFICA: *ULTIMA* PARTENZA PER MILAZZO REGOLARE ",
+      "text": "✅ ALISCAFI, RETTIFICA: *ULTIMA* PARTENZA PER MILAZZO REGOLARE \n\nIl mezzo che avrebbe dovuto raggiungere Alicudi attende il suo orario di linea a Rinella e mantiene gli orari di partenza come da programma.",
+      "publishedAt": "2026-12-15T12:20:00+00:00",
+      "url": "https://t.me/eoltravel/12973"
+    },
+    {
       "id": "12972",
-      "headline": "✅ ALISCAFI ",
-      "text": "✅ ALISCAFI \n\n13:30 da Milazzo ( 14:45 da Lipari )\n❌ omette scali di Filicudi e Alicudi e attendera' il suo orario di linea in sosta a Rinella \n\nQuindi:\n\n- 13:30 da Milazzo \n- 14:25 da Vulcano\n- 14:45 da Lipari\n- 15:10 da S.M. Salina\n- 15:25 da Rinella \n- 15:55 da Filicudi ❌ \nper Alicudi ❌ \n\n- 16:40 da Alicudi ❌ \n- 17:15 da Filicudi ❌ \n- 17:45 da Rinella\n- 18:00 da S.M. Salina\n- 18:40 da Lipari\n- 18:55 da Vulcano\nper Milazzo",
+      "headline": "ALISCAFI ",
+      "text": "ALISCAFI \n\n13:30 da Milazzo ( 14:45 da Lipari )\n❌ omette scali di Filicudi e Alicudi e \n✅ attenderà il suo orario di linea in sosta a Rinella, quindi manterrà gli orari di ritorno come da programma \n\nQuindi:\n\n- 13:30 da Milazzo \n- 14:25 da Vulcano\n- 14:45 da Lipari\n- 15:10 da S.M. Salina\n- 15:25 da Rinella \n- 15:55 da Filicudi ❌ \nper Alicudi ❌ \n\n- 16:40 da Alicudi ❌ \n- 17:15 da Filicudi ❌ \n- 17:45 da Rinella\n- 18:00 da S.M. Salina\n- 18:40 da Lipari\n- 18:55 da Vulcano\nper Milazzo",
       "publishedAt": "2026-12-15T11:47:32+00:00",
       "url": "https://t.me/eoltravel/12972"
     },
@@ -72,20 +86,6 @@
       "text": "ALISCAFI \n\n6:45 da Milazzo ( 8:00 da Lipari )\n🟡 riserva scalo di Alicudi\n\n- 6:45 da Milazzo \n- 7:45 da Vulcano\n- 8:00 da Lipari \n- 8:35 da S.M. Salina\n- 8:50 da Rinella \n- 9:25 da Filicudi \nper Alicudi 🟡 \n\n- 10:05 da Alicudi 🟡 \n- 10:40 da Filicudi \n- 11:15 da Rinella \n- 11:50 da Lipari \n- 12:05 da da Vulcano\nper Milazzo",
       "publishedAt": "2026-12-13T05:29:20+00:00",
       "url": "https://t.me/eoltravel/12959"
-    },
-    {
-      "id": "12958",
-      "headline": "ALISCAFI ",
-      "text": "ALISCAFI \n\n5:45 da Milazzo \n🟡 riserva per Ginostra\n\nQuindi:\n\n- 5:45 da Milazzo \nper Stromboli, Ginostra 🟡  e Panarea\n\n- 7:15 da Stromboli \n- 7:30 da Ginostra 🟡 \n- 8:00 da Panarea\n- 8:35 da Lipari \n- 8:50 da Vulcano\nper Milazzo",
-      "publishedAt": "2026-12-13T04:57:30+00:00",
-      "url": "https://t.me/eoltravel/12958"
-    },
-    {
-      "id": "12957",
-      "headline": "⚠️ V ULCANO, SOLO ALISCAFO MIRELLA MORACE OPERA AL VECCHIO SCALO (15:25 E 18:10) ",
-      "text": "⚠️ V ULCANO, SOLO ALISCAFO MIRELLA MORACE OPERA AL VECCHIO SCALO (15:25 E 18:10) \n\nLe partenze delle 15:25 da Vulcano per Milazzo e delle 18:10 da Vulcano per Lipari verranno effettuate dal vecchio molo.",
-      "publishedAt": "2026-12-12T13:42:24+00:00",
-      "url": "https://t.me/eoltravel/12957"
     }
   ]
 }
