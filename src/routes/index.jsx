@@ -675,7 +675,7 @@ function HomeContent() {
               </button>
               {showMore ? (
                 <div className="mt-8">
-                  <OceanMetrics current={current} sunset={report?.daily?.[0]?.sunset} />
+                  <OceanMetrics current={current} sunset={report?.daily?.[0]?.sunset} placeId={report?.place?.id} />
                 </div>
               ) : null}
             </div>

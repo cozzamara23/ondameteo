@@ -1,9 +1,10 @@
 import { Cloud, Gauge, Sunset, Thermometer, Waves, Wind } from "lucide-react";
 import MetricCard from "@/components/sea/MetricCard";
+import HydrofoilSeas from "@/components/sea/HydrofoilSeas";
 import { dirLabel, fmt, kmh } from "@/lib/seaFormat";
 import { useT } from "@/lib/i18n";
 
-export default function OceanMetrics({ current, sunset }) {
+export default function OceanMetrics({ current, sunset, placeId }) {
   const { t } = useT();
   const gusts = current?.windGusts != null ? ` · ${t("om.gusts", { v: fmt(kmh(current.windGusts), 0) })}` : "";
 
@@ -71,6 +72,7 @@ export default function OceanMetrics({ current, sunset }) {
           <p className="text-sm text-muted-foreground">{t("om.waterAt", { v: fmt(current?.waterTemp, 1) })}</p>
         </div>
       ) : null}
+      <HydrofoilSeas placeId={placeId} current={current} />
     </section>
   );
 }

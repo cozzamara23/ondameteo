@@ -120,6 +120,19 @@ const D = {
   "pdfv.open": ["Apri il PDF", "Open the PDF", "PDF öffnen", "Ouvrir le PDF"],
   "om.waveFrom": ["Onde da {d}", "Waves from {d}", "Wellen aus {d}", "Vagues de {d}"],
   "chart.waveDir": ["Direzione delle onde", "Wave direction", "Wellenrichtung", "Direction des vagues"],
+  "hs.title": ["Onde rispetto all'aliscafo", "Waves relative to the hydrofoil", "Wellen zum Tragflügelboot", "Vagues par rapport à l'hydroglisseur"],
+  "hs.now": ["Onde da {d} · {h} m adesso", "Waves from {d} · {h} m now", "Wellen aus {d} · jetzt {h} m", "Vagues de {d} · {h} m maintenant"],
+  "hs.route": ["Rotta", "Route", "Strecke", "Trajet"],
+  "hs.go": ["Da {a} verso", "From {a} to", "Von {a} nach", "De {a} vers"],
+  "hs.back": ["Verso {a}", "Back to {a}", "Zurück nach {a}", "Retour vers {a}"],
+  "hs.bow": ["Di prua", "Head seas", "Von vorn", "De face"],
+  "hs.bowQuarter": ["Al mascone", "On the bow", "Schräg von vorn", "Par l'avant"],
+  "hs.beam": ["Al traverso", "On the beam", "Von der Seite", "Par le travers"],
+  "hs.sternQuarter": ["Al giardinetto", "On the quarter", "Schräg von achtern", "Par la hanche"],
+  "hs.stern": ["Di poppa", "Following seas", "Von achtern", "De l'arrière"],
+  "hs.side.right": ["(dritta)", "(starboard)", "(Steuerbord)", "(tribord)"],
+  "hs.side.left": ["(sinistra)", "(port)", "(Backbord)", "(bâbord)"],
+  "hs.note": ["Calcolo indicativo sulla rotta in linea retta tra i porti e sulla direzione delle onde di adesso: i percorsi reali girano attorno alle isole. Di prua l'aliscafo sbatte di più, di poppa la corsa è in genere più tranquilla.", "Indicative estimate based on a straight line between ports and the current wave direction: real routes go around the islands. Head seas make the hydrofoil pound more; following seas are usually smoother.", "Ungefähre Berechnung auf der geraden Linie zwischen den Häfen und mit der aktuellen Wellenrichtung: Die echten Strecken führen um die Inseln herum. Bei Wellen von vorn schlägt das Boot stärker, von achtern ist die Fahrt meist ruhiger.", "Estimation indicative sur la ligne droite entre les ports et la direction actuelle des vagues : les trajets réels contournent les îles. De face, l'hydroglisseur tape davantage ; de l'arrière, la traversée est en général plus calme."],
 };
 
 export function tx(key, vars, lang = "it") {
