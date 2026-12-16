@@ -118,6 +118,8 @@ const D = {
   "pdfv.none": ["Anteprima non disponibile su questo dispositivo.", "Preview not available on this device.", "Vorschau auf diesem Gerät nicht verfügbar.", "Aperçu non disponible sur cet appareil."],
   "pdfv.loading": ["Caricamento dell'anteprima…", "Loading preview…", "Vorschau wird geladen…", "Chargement de l'aperçu…"],
   "pdfv.open": ["Apri il PDF", "Open the PDF", "PDF öffnen", "Ouvrir le PDF"],
+  "om.waveFrom": ["Onde da {d}", "Waves from {d}", "Wellen aus {d}", "Vagues de {d}"],
+  "chart.waveDir": ["Direzione delle onde", "Wave direction", "Wellenrichtung", "Direction des vagues"],
 };
 
 export function tx(key, vars, lang = "it") {

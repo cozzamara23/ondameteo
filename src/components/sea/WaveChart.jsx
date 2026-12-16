@@ -10,7 +10,8 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { hourLabel, dateLabel, fmt } from "@/lib/seaFormat";
+import { hourLabel, dateLabel, dirLabel, fmt } from "@/lib/seaFormat";
+import WaveArrow from "@/components/sea/WaveArrow";
 import { useT } from "@/lib/i18n";
 import { tx } from "@/lib/i18n-extra";
 
@@ -35,6 +36,12 @@ function ChartTip({ active, payload, label }) {
           <span className="ml-auto font-display font-semibold tnum">{fmt(p.value, 1)} m</span>
         </p>
       ))}
+      {payload[0]?.payload?.dir != null ? (
+        <p className="mt-1 flex items-center gap-1.5 text-background/80">
+          <WaveArrow direction={payload[0].payload.dir} size={13} />
+          {dirLabel(payload[0].payload.dir)}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -54,6 +61,9 @@ export default function WaveChart({ hourly = [], from = 0 }) {
       label: range === "24h" ? hourLabel(h.time) : `${dateLabel(h.time)} ${hourLabel(h.time)}`,
       wave: h.waveHeight,
       swell: h.swellHeight,
+      dir: h.waveDirection,
+      day: dateLabel(h.time),
+      hour: hourLabel(h.time),
     }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hourly, range, from, lang]);
@@ -64,6 +74,10 @@ export default function WaveChart({ hourly = [], from = 0 }) {
   const showRisk = peak >= RISK_WAVE * 0.6;
   const top = Math.max(peak, RISK_WAVE) + 0.5;
   const nowLabel = data[0]?.label;
+  const step = range === "24h" ? 3 : 12;
+  const arrows = data
+    .filter((d, i) => i % step === 0 && d.dir != null)
+    .map((d) => ({ dir: d.dir, top: range === "24h" ? d.hour : `${d.day} ${d.hour}` }));
 
   return (
     <section>
@@ -156,6 +170,22 @@ export default function WaveChart({ hourly = [], from = 0 }) {
           </AreaChart>
         </ResponsiveContainer>
       </div>
+
+      {/* Direzione delle onde: una freccia ogni 3 ore (24 h) o ogni 12 ore (7 giorni). */}
+      {arrows.length ? (
+        <div className="mt-3">
+          <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">{tx("chart.waveDir", null, lang)}</p>
+          <div className="mt-2 grid gap-1" style={{ gridTemplateColumns: `repeat(${arrows.length}, minmax(0, 1fr))` }}>
+            {arrows.map((a, i) => (
+              <div key={i} className="flex flex-col items-center gap-0.5 text-center">
+                <span className="text-[10px] leading-tight text-muted-foreground">{a.top}</span>
+                <WaveArrow direction={a.dir} size={18} className="text-[hsl(var(--chart-1))]" />
+                <span className="text-[11px] font-semibold text-foreground">{dirLabel(a.dir)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       <div className="mt-4 flex flex-wrap gap-5 text-xs text-muted-foreground">
         <span className="flex items-center gap-2">

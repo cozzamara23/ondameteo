@@ -1,4 +1,5 @@
 import WeatherIcon from "@/components/sea/WeatherIcon";
+import WaveArrow, { meanDirection } from "@/components/sea/WaveArrow";
 import { dateLabel, dayLabel, dirLabel, fmt, weatherInfo } from "@/lib/seaFormat";
 import { localeOf, useT } from "@/lib/i18n";
 import { tx } from "@/lib/i18n-extra";
@@ -10,12 +11,14 @@ export default function OpenMeteoComparison({ data, report }) {
   const times = hourly.time || [];
   const waves = hourly.wave_height || [];
   const periods = hourly.wave_period || [];
+  const directions = hourly.wave_direction || [];
   const waveDays = new Map();
 
   times.forEach((time, index) => {
     const date = String(time).slice(0, 10);
-    if (!waveDays.has(date)) waveDays.set(date, { max: null, period: null });
+    if (!waveDays.has(date)) waveDays.set(date, { max: null, period: null, dirs: [] });
     const day = waveDays.get(date);
+    day.dirs.push(directions[index]);
     const height = waves[index];
     if (height != null && Number.isFinite(Number(height)) && (day.max == null || Number(height) > day.max)) {
       day.max = Number(height);
@@ -39,6 +42,7 @@ export default function OpenMeteoComparison({ data, report }) {
       direction: weather.wind_direction_10m_dominant?.[index],
       wave: wave.max,
       period: wave.period,
+      waveDir: wave.dirs ? meanDirection(wave.dirs) : null,
       copernicus: copernicus.get(date)?.waveHeightMax,
     };
   });
@@ -99,6 +103,12 @@ export default function OpenMeteoComparison({ data, report }) {
                     <p className="mt-1 text-lg font-semibold tabular-nums">{fmt(day.period, 1)} <span className="text-xs font-medium text-background/70">s</span></p>
                   </div>
                 </div>
+                {day.waveDir != null ? (
+                  <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold">
+                    <WaveArrow direction={day.waveDir} size={16} />
+                    {x("om.waveFrom", { d: dirLabel(day.waveDir) })}
+                  </p>
+                ) : null}
                 <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-background/20">
                   <div className="h-full rounded-full bg-accent" style={{ width: `${Math.max(4, Math.min(100, ((Number(day.wave) || 0) / maxWave) * 100))}%` }} />
                 </div>
