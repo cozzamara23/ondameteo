@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-16T14:55:00.701552+00:00",
+  "updatedAt": "2026-12-16T15:10:07.465946+00:00",
   "items": [
+    {
+      "id": "12980",
+      "headline": "⚠️ 🟢 NAVI: CONFERMATA STASERA 21:00 DA NAPOLI ",
+      "text": "⚠️ 🟢 NAVI: CONFERMATA STASERA 21:00 DA NAPOLI \n\nLa nave P. Novelli recupererà stasera il viaggio omesso ieri.\nAll'arrivo alle Eolie, domani giovedì 17, effettuerà l'itinerario originariamente previsto per oggi.\n\n✅ Confermate quindi * domani *:\n\n- 6:45 da Stromboli\n- 7:20 da Ginostra\n- 8:15 da Panarea\n- 9:25 da S.M. Salina\n- 10:45 da Lipari \n- 11:20 da Vulcano\nper Milazzo \n\n🚢 INFO E PRENOTAZIONI NAVI \n👉 3270758966",
+      "publishedAt": "2026-12-16T14:55:37+00:00",
+      "url": "https://t.me/eoltravel/12980"
+    },
     {
       "id": "12979",
       "headline": "🔴 NAVI: SOSPESA 20:00 DA NAPOLI ",
@@ -79,13 +86,6 @@
       "text": "🔴 ALISCAFI: SOSPESA 5:00 DA LIPARI PER ALICUDI (E RITORNO PER LIPARI) \n\n❌ Sospese quindi:\n\n- 5:00 da Lipari \nper Alicudi e Filicudi\n\n- 6:15 da Alicudi\n- 6:50 da Filicudi\n- 7:20 da Rinella\nper Lipari, Vulcano e Milazzo",
       "publishedAt": "2026-12-15T04:30:26+00:00",
       "url": "https://t.me/eoltravel/12963"
-    },
-    {
-      "id": "12962",
-      "headline": "ALISCAFI ",
-      "text": "ALISCAFI \n\n13:30 da Milazzo ( 14:45 da Lipari )\n🟡 con riserva per Alicudi\n\nQuindi:\n\n- 13:30 da Milazzo \n- 14:25 da Vulcano\n- 14:45 da Lipari\n- 15:10 da S.M. Salina\n- 15:25 da Rinella \n- 15:55 da Filicudi \nper Alicudi 🟡 \n\n- 16:40 da Alicudi 🟡 \n- 17:15 da Filicudi \n- 17:45 da Rinella\n- 18:00 da S.M. Salina\n- 18:40 da Lipari\n- 18:55 da Vulcano\nper Milazzo",
-      "publishedAt": "2026-12-14T11:39:02+00:00",
-      "url": "https://t.me/eoltravel/12962"
     }
   ]
 }
