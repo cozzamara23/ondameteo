@@ -1,6 +1,7 @@
+import { useState } from "react";
 import { Ship } from "lucide-react";
 import WaveArrow from "@/components/sea/WaveArrow";
-import { dirLabel, fmt } from "@/lib/seaFormat";
+import { dateLabel, dayLabel, dirLabel, fmt, hourLabel } from "@/lib/seaFormat";
 import { useT } from "@/lib/i18n";
 import { tx } from "@/lib/i18n-extra";
 import { hydrofoilRoutes, seaSide } from "@/lib/hydrofoilSeas";
@@ -25,10 +26,14 @@ function Badge({ res, lang }) {
 }
 
 // Sotto le indicazioni del vento: per ogni rotta dell'aliscafo, le onde arrivano di prua o di poppa?
-export default function HydrofoilSeas({ placeId, current }) {
+export default function HydrofoilSeas({ placeId, current, hourly = [] }) {
   const { lang } = useT();
+  // Orario della corsa: "adesso" oppure una delle prossime 48 ore.
+  const [when, setWhen] = useState("now");
+  const hours = hourly.filter((h) => h?.time && h.waveDirection != null);
+  const row = when === "now" ? current : hours.find((h) => h.time === when) || current;
   const routes = hydrofoilRoutes(placeId);
-  const waveFrom = current?.waveDirection;
+  const waveFrom = row?.waveDirection;
   if (!routes.length || waveFrom == null) return null;
   const here = routes[0].from.name;
 
@@ -39,11 +44,26 @@ export default function HydrofoilSeas({ placeId, current }) {
           <Ship className="h-4 w-4 text-accent" aria-hidden="true" />
           {tx("hs.title", null, lang)}
         </p>
-        <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <WaveArrow direction={waveFrom} size={14} />
-          {tx("hs.now", { d: dirLabel(waveFrom), h: fmt(current?.waveHeight, 1) }, lang)}
-        </p>
+        <label className="flex items-center gap-2 text-xs text-muted-foreground">
+          {tx("hs.when", null, lang)}
+          <select
+            value={when}
+            onChange={(e) => setWhen(e.target.value)}
+            className="h-9 rounded-full border border-border bg-background px-3 text-xs font-semibold text-foreground"
+          >
+            <option value="now">{tx("hs.nowOpt", null, lang)}</option>
+            {hours.map((h) => (
+              <option key={h.time} value={h.time}>
+                {`${dayLabel(h.time)} ${dateLabel(h.time)} · ${hourLabel(h.time)}`}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
+      <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
+        <WaveArrow direction={waveFrom} size={14} />
+        {tx(when === "now" ? "hs.now" : "hs.at", { d: dirLabel(waveFrom), h: fmt(row?.waveHeight, 1) }, lang)}
+      </p>
       <div className="mt-3 overflow-x-auto">
         <table className="w-full min-w-[20rem] text-sm">
           <thead>
