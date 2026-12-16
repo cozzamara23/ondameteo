@@ -11,7 +11,7 @@ import {
   YAxis,
 } from "recharts";
 import { hourLabel, dateLabel, dirLabel, fmt } from "@/lib/seaFormat";
-import WaveArrow from "@/components/sea/WaveArrow";
+import WaveArrow, { meanDirection } from "@/components/sea/WaveArrow";
 import { useT } from "@/lib/i18n";
 import { tx } from "@/lib/i18n-extra";
 
@@ -74,10 +74,21 @@ export default function WaveChart({ hourly = [], from = 0 }) {
   const showRisk = peak >= RISK_WAVE * 0.6;
   const top = Math.max(peak, RISK_WAVE) + 0.5;
   const nowLabel = data[0]?.label;
-  const step = range === "24h" ? 3 : 12;
-  const arrows = data
-    .filter((d, i) => i % step === 0 && d.dir != null)
-    .map((d) => ({ dir: d.dir, top: range === "24h" ? d.hour : `${d.day} ${d.hour}` }));
+  // 24 h: una freccia ogni 3 ore. 7 giorni: una sola freccia per giorno (direzione media).
+  const arrows = useMemo(() => {
+    if (range === "24h") {
+      return data.filter((d, i) => i % 3 === 0 && d.dir != null).map((d) => ({ dir: d.dir, top: d.hour }));
+    }
+    const days = new Map();
+    data.forEach((d) => {
+      if (!days.has(d.day)) days.set(d.day, []);
+      days.get(d.day).push(d.dir);
+    });
+    return [...days.entries()]
+      .map(([day, dirs]) => ({ dir: meanDirection(dirs), top: day }))
+      .filter((a) => a.dir != null)
+      .slice(0, 7);
+  }, [data, range]);
 
   return (
     <section>
@@ -171,7 +182,7 @@ export default function WaveChart({ hourly = [], from = 0 }) {
         </ResponsiveContainer>
       </div>
 
-      {/* Direzione delle onde: una freccia ogni 3 ore (24 h) o ogni 12 ore (7 giorni). */}
+      {/* Direzione delle onde: una freccia ogni 3 ore (24 h) o una al giorno (7 giorni). */}
       {arrows.length ? (
         <div className="mt-3">
           <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">{tx("chart.waveDir", null, lang)}</p>
