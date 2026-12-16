@@ -12,6 +12,7 @@ import OpenMeteoComparison from "@/components/sea/OpenMeteoComparison";
 import PdfExport from "@/components/sea/PdfExport";
 import { fetchOpenMeteoLive, withOpenMeteoWaves } from "@/lib/openMeteoPrimary";
 import TravelPlanner from "@/components/sea/TravelPlanner";
+import HydrofoilSeas from "@/components/sea/HydrofoilSeas";
 import SiteFooter from "@/components/sea/SiteFooter";
 import { POPULAR_SPOTS } from "@/lib/seaDefaults";
 import {
@@ -534,6 +535,9 @@ function HomeContent() {
               </div>
             ) : null}
 
+            {/* Onde di prua o di poppa sulle rotte degli aliscafi, subito sotto "Quando partire". */}
+            <HydrofoilSeas placeId={report?.place?.id} current={current} hourly={(report?.hourly || []).slice(startIndex, startIndex + 48)} />
+
             <div id="onde" style={anchor} data-pdf-block="grafico">
               <WaveChart hourly={report?.hourly || []} from={startIndex} />
             </div>
@@ -675,7 +679,7 @@ function HomeContent() {
               </button>
               {showMore ? (
                 <div className="mt-8">
-                  <OceanMetrics current={current} sunset={report?.daily?.[0]?.sunset} placeId={report?.place?.id} hourly={(report?.hourly || []).slice(startIndex, startIndex + 48)} />
+                  <OceanMetrics current={current} sunset={report?.daily?.[0]?.sunset} />
                 </div>
               ) : null}
             </div>

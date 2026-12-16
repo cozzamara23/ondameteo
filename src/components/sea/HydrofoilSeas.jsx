@@ -38,7 +38,7 @@ export default function HydrofoilSeas({ placeId, current, hourly = [] }) {
   const here = routes[0].from.name;
 
   return (
-    <div className="mt-4 rounded-[24px] border border-border bg-card p-4 sm:p-5">
+    <div className="rounded-[24px] border border-border bg-card p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
           <Ship className="h-4 w-4 text-accent" aria-hidden="true" />
