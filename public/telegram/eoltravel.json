@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-18T11:01:58.578228+00:00",
+  "updatedAt": "2026-12-18T11:17:04.863342+00:00",
   "items": [
+    {
+      "id": "12983",
+      "headline": "ALISCAFI ",
+      "text": "ALISCAFI \n\n14:00 da Milazzo ( 15:05 da Lipari )\n🟡 con riserva per Panarea, Ginostra e Stromboli\n⚠️ lo scalo di Panarea verrà effettuato solo all'andata\n\nQuindi:\n\n- 14:00 da Milazzo \n- 15:05 da Lipari\n- 15:40 da Panarea 🟡 \nper Ginostra 🟡 e Stromboli 🟡 \n\n- 16:10 da Ginostra 🟡 \n- 16:30 da Stromboli 🟡 \n- 17:05 da Panarea 🟡 \n- 17:40 da Lipari\n- 17:55 da Vulcano\nper Milazzo",
+      "publishedAt": "2026-12-18T11:16:52+00:00",
+      "url": "https://t.me/eoltravel/12983"
+    },
     {
       "id": "12982",
       "headline": "⚠️ ALISCAFI: *ANTICIPO* PARTENZA DA STROMBOLI, GINOSTRA E PANAREA ",
@@ -79,13 +86,6 @@
       "text": "🎁 FATTI UN REGALO: UNISCITI A SATISPAY E OTTIENI 5€! \n💪 Un nuovo modo per sostenere il canale Eoltravel \n👉 Codice promo: HAL2TB \n\nIl canale Eoltravel è rimarrà sempre gratuito, ma - oltre ad acquistare i tuoi biglietti e abbonamenti con noi - c'è un altro modo per sostenerci: iscriversi a Satispay col nostro codice promo!\n\n💡 Acquistare i tuoi biglietti LibertyLines con Satispay è una scelta furba perché:\n\n💰 Risparmi: ogni acquisto genera punti cashback che potrai scontato dagli acquisti successivi\n🎉 Niente più coupon: i rimborsi sono immediati e arrivano direttamente nell'app: niente più codici coupon da ricordare\n⚡️ Facile e veloce : per pagare, clicchi sulla notifica che t'arriva nell'app ed è fatta\n🎁 Bonus: inoltre, se ti iscrivi col nostro codice e completi tutti i passaggi, sia tu che noi otteniamo un bonus benvenuto di 5€\n\nProvalo!\nL'iscrizione è gratuita e se non ti piace puoi ritirare i soldi in qualsiasi momento.\n\n👉 Cicca su QUESTO LINK e inserisci il tuo numero!",
       "publishedAt": "2026-12-15T11:14:24+00:00",
       "url": "https://t.me/eoltravel/12967"
-    },
-    {
-      "id": "12965",
-      "headline": "NAVI ",
-      "text": "NAVI \n\nNave Helga 9:30 da Milazzo ( 12:10 da Lipari ) \n🟡 con riserva per tutti gli scali\n\nQuindi:\n\n- 9:30 da Milazzo\n- 11:35 da Vulcano 🟡 \n- 12:10 da Lipari 🟡 \nper S.M. Salina 🟡 \n\n- 13:30 da S.M. Salina 🟡 \n- 14:30 da Lipari 🟡 \n- 15:05 da Vulcano 🟡 \nper Milazzo",
-      "publishedAt": "2026-12-15T08:04:23+00:00",
-      "url": "https://t.me/eoltravel/12965"
     }
   ]
 }
