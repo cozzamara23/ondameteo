@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-18T12:47:44.336618+00:00",
+  "updatedAt": "2026-12-18T13:02:50.625140+00:00",
   "items": [
+    {
+      "id": "12985",
+      "headline": "ALISCAFI ",
+      "text": "ALISCAFI \n\n14:30 da Milazzo\n✅ Regolare fino a Stromboli\n\n⚠️ *Anticipa* ritorno da Stromboli , Ginostra e Panarea di 25 minuti e attendera' l'orario di linea a S.M. Salina\n\nQuindi:\n\n- 14:30 da Milazzo \n- 15:30 da Vulcano\n- 15:50 da Lipari \n- 16:20 da S.M.Salina\n- 16:55 da Panarea \nper Stromboli \n\n- 16:50 da Stromboli (invece che 17:15)\n- 17:05 da Ginostra ( invece che 17:30 ) \n- 17:35 da Panarea (invece che 18:00)\n- 18:45 da S.M.Salina \n- 19:10 da Lipari \n- 19:25 da Vulcano \nper Milazzo",
+      "publishedAt": "2026-12-18T13:00:11+00:00",
+      "url": "https://t.me/eoltravel/12985"
+    },
     {
       "id": "12984",
       "headline": "ALISCAFI ",
@@ -79,13 +86,6 @@
       "text": "⚠️ VULCANO, SOLO ALISCAFO MIRELLA MORACE OPERA AL VECCHIO SCALO (13:25 E 15:25) \n\nPer le seguenti partenze:\n- 13:25 da Vulcano per Lipari\n- 15:25 da Vulcano per Milazzo \n\nQuindi:\n\n- 12:30 da Milazzo \n- 13:25 da Vulcano ⚠️ ormeggio vecchio pontile \n- 13:45 da Lipari \nper S.M. Salina e Rinella \n\n- 14:20 da S.M. Salina \n- 14:35 da Rinella \n- 15:10 da Lipari \n- 15:25 da Vulcano ⚠️ ormeggio vecchio pontile \nper Milazzo",
       "publishedAt": "2026-12-15T11:37:47+00:00",
       "url": "https://t.me/eoltravel/12969"
-    },
-    {
-      "id": "12968",
-      "headline": "⚠️ NAVI: HELGA OMETTE S.M. SALINA 13:30 ",
-      "text": "⚠️ NAVI: HELGA OMETTE S.M. SALINA 13:30 \n\nLa nave Helga omette lo scalo di S.M. Salina.\n\nQuindi:\n\n- 9:30 da Milazzo\n- 11:35 da Vulcano 🟡 \n- 12:10 da Lipari 🟡 \nper S.M. Salina ❌ \n\n- 13:30 da S.M. Salina ❌ \n- 14:30 da Lipari 🟡 \n- 15:05 da Vulcano 🟡 \nper Milazzo\n\n👉 Ricordiamo che tutti gli scali vengono effettuati con riserva.",
-      "publishedAt": "2026-12-15T11:22:41+00:00",
-      "url": "https://t.me/eoltravel/12968"
     }
   ]
 }
