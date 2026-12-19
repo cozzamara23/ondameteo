@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-19T12:00:17.698419+00:00",
+  "updatedAt": "2026-12-19T12:15:23.293930+00:00",
   "items": [
+    {
+      "id": "12988",
+      "headline": "ALISCAFI ",
+      "text": "ALISCAFI \n\n14:00 da Milazzo (15:05 da Lipari) \n🟡 con riserva per Ginostra e Stromboli\n\nQuindi:\n\n- 14:00 da Milazzo\n- 15:05 da Lipari\n- 15:40 da Panarea \nper Ginostra 🟡 e Stromboli 🟡 \n\n- 16:10 da Ginostra 🟡 \n- 16:30 da Stromboli 🟡 \n- 17:05 da Panarea \n- 17:40 da Lipari \n- 17:55 da Vulcano\nper Milazzo",
+      "publishedAt": "2026-12-19T12:12:08+00:00",
+      "url": "https://t.me/eoltravel/12988"
+    },
     {
       "id": "12987",
       "headline": "⚠️ ALISCAFI: *ANTICIPO* PARTENZA DA STROMBOLI E GINOSTRA ",
@@ -79,13 +86,6 @@
       "text": "ALISCAFI \n\n14:00 da Milazzo ( 15:05 da Lipari )\n🟡 con riserva per Panarea, Ginostra e Stromboli\n⚠️ lo scalo di Panarea verrà effettuato solo all'andata\n\nQuindi:\n\n- 14:00 da Milazzo \n- 15:05 da Lipari\n- 15:40 da Panarea 🟡 \nper Ginostra 🟡 e Stromboli 🟡 \n\n- 16:10 da Ginostra 🟡 \n- 16:30 da Stromboli 🟡 \n- 17:05 da Panarea ❌ \n- 17:40 da Lipari\n- 17:55 da Vulcano\nper Milazzo",
       "publishedAt": "2026-12-15T12:21:22+00:00",
       "url": "https://t.me/eoltravel/12974"
-    },
-    {
-      "id": "12973",
-      "headline": "✅ ALISCAFI, RETTIFICA: *ULTIMA* PARTENZA PER MILAZZO REGOLARE ",
-      "text": "✅ ALISCAFI, RETTIFICA: *ULTIMA* PARTENZA PER MILAZZO REGOLARE \n\nIl mezzo che avrebbe dovuto raggiungere Alicudi attende il suo orario di linea a Rinella e mantiene gli orari di partenza come da programma.",
-      "publishedAt": "2026-12-15T12:20:00+00:00",
-      "url": "https://t.me/eoltravel/12973"
     }
   ]
 }
