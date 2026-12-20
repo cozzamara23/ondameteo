@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-20T05:53:58.350556+00:00",
+  "updatedAt": "2026-12-20T06:09:04.597357+00:00",
   "items": [
+    {
+      "id": "12993",
+      "headline": "ALISCAFI ",
+      "text": "ALISCAFI \n\n8:30 da Milazzo (9:45 da Lipari) \n❌ omette Rinella\n\nQuindi:\n\n- 8:30 da Milazzo \n- 9:25 da Vulcano\n- 9:45 da Lipari\nper S.M. Salina e\nRinella ❌ \n\n- 10:15 da S.M. Salina\n- 10:30 da Rinella ❌ \n- 11:05 da Lipari \n- 11:20 da Vulcano\nper Milazzo",
+      "publishedAt": "2026-12-20T06:04:13+00:00",
+      "url": "https://t.me/eoltravel/12993"
+    },
     {
       "id": "12992",
       "headline": "🔴 ALISCAFI SOSPESA 7:30 DA MILAZZO ",
@@ -79,13 +86,6 @@
       "text": "⚠️ ALISCAFI: *ANTICIPO* PARTENZA DA STROMBOLI, GINOSTRA E PANAREA \n\nAnticipo di 20 minuti. \n\nQuindi:\n\n- 10:40 da Stromboli (invece che 11:00) ⚠️ \n- 10:55 da Ginostra (invece che 11:15) ⚠️ \n- 11:25 da Panarea (invece che 11:45) ⚠️ \n- 12:20 da S.M. Salina \n- 12:55 da Lipari \n- 13:10 da Vulcano\nper Milazzo",
       "publishedAt": "2026-12-18T06:37:10+00:00",
       "url": "https://t.me/eoltravel/12982"
-    },
-    {
-      "id": "12981",
-      "headline": "⚠️ ALISCAFI, AVVISO DISPONIBILITA' PRIMA PARTENZA PER MILAZZO DI DOMANI 17/12 ",
-      "text": "⚠️ ALISCAFI, AVVISO DISPONIBILITA' PRIMA PARTENZA PER MILAZZO DI DOMANI 17/12 \n\nCari passeggeri, segnaliamo che sulla prima partenza di domani per Milazzo sono rimasti pochissimi posti , ovvero sulla seguente linea:\n\n- 6:00 da Rinella\n- 6:15 da S.M. Salina\n- 6:50 da Lipari\n- 7:05 da Vulcano\nper Milazzo \n\n👉 Vi invitiamo pertanto a contattarci il prima possibile per prenotare.\n\n🔷 INFO E PRENOTAZIONI \n\n🛥 Aliscafi LibertyLines e SNAV\n(dalle 6:00 alle 20:30)\n- 0909812448           \n- 3280318861 ( solo telegram o whatsapp )",
-      "publishedAt": "2026-12-16T15:56:05+00:00",
-      "url": "https://t.me/eoltravel/12981"
     }
   ]
 }
