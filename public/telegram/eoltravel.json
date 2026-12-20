@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-20T06:24:10.650116+00:00",
+  "updatedAt": "2026-12-20T06:39:16.679987+00:00",
   "items": [
+    {
+      "id": "12994",
+      "headline": "⚠️ LIPARI,CONFERMATO ATTRACCO A PUNTA SCALIDDI FINO A NUOVA COMICAZIONE",
+      "text": "⚠️ LIPARI,CONFERMATO ATTRACCO A PUNTA SCALIDDI FINO A NUOVA COMICAZIONE",
+      "publishedAt": "2026-12-20T06:35:13+00:00",
+      "url": "https://t.me/eoltravel/12994"
+    },
     {
       "id": "12993",
       "headline": "ALISCAFI ",
@@ -79,13 +86,6 @@
       "text": "ALISCAFI \n\n14:00 da Milazzo ( 15:05 da Lipari )\n🟡 con riserva per Panarea, Ginostra e Stromboli \n\nQuindi:\n\n- 14:00 da Milazzo \n- 15:05 da Lipari\n- 15:40 da Panarea 🟡 \nper Ginostra 🟡 e Stromboli 🟡 \n\n- 16:10 da Ginostra 🟡 \n- 16:30 da Stromboli 🟡 \n- 17:05 da Panarea 🟡 \n- 17:40 da Lipari\n- 17:55 da Vulcano\nper Milazzo",
       "publishedAt": "2026-12-18T11:16:52+00:00",
       "url": "https://t.me/eoltravel/12983"
-    },
-    {
-      "id": "12982",
-      "headline": "⚠️ ALISCAFI: *ANTICIPO* PARTENZA DA STROMBOLI, GINOSTRA E PANAREA ",
-      "text": "⚠️ ALISCAFI: *ANTICIPO* PARTENZA DA STROMBOLI, GINOSTRA E PANAREA \n\nAnticipo di 20 minuti. \n\nQuindi:\n\n- 10:40 da Stromboli (invece che 11:00) ⚠️ \n- 10:55 da Ginostra (invece che 11:15) ⚠️ \n- 11:25 da Panarea (invece che 11:45) ⚠️ \n- 12:20 da S.M. Salina \n- 12:55 da Lipari \n- 13:10 da Vulcano\nper Milazzo",
-      "publishedAt": "2026-12-18T06:37:10+00:00",
-      "url": "https://t.me/eoltravel/12982"
     }
   ]
 }
