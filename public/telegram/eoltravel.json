@@ -1,12 +1,26 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-20T21:01:17.994677+00:00",
+  "updatedAt": "2026-12-20T21:16:23.865913+00:00",
   "items": [
     {
+      "id": "13013",
+      "headline": "📌 Nota: ricordiamo che le comunicazioni relative al meteo non hanno carattere di ufficialità, ma hanno il solo fine di darvi qualche suggerimento fondato sull'esperienza per aiutar",
+      "text": "📌 Nota: ricordiamo che le comunicazioni relative al meteo non hanno carattere di ufficialità, ma hanno il solo fine di darvi qualche suggerimento fondato sull'esperienza per aiutarvi ad organizzare i vostri viaggi. \nLa situazione effettiva potrà comunque essere migliore o peggiore delle previsioni.",
+      "publishedAt": "2026-12-20T21:14:53+00:00",
+      "url": "https://t.me/eoltravel/13013"
+    },
+    {
+      "id": "13012",
+      "headline": "ℹ️ AGGIORNAMENTO METEO PER I PROSSIMI GIORNI ",
+      "text": "ℹ️ AGGIORNAMENTO METEO PER I PROSSIMI GIORNI \n\nCari passeggeri, pare ci attenda una settimana piuttosto problematica.\n\nDomani, lunedì 21 , potrebbero esserci problemi fin dalla mattina, in particolare per le isole più distanti e le tratte più lunghe. Non ci aspettiamo un blocco dei collegamenti con Milazzo, ma sarà comunque possibile qualche sospensione, in particolare in serata\n\nMartedì 22 potrebbero esserci significative difficoltà in mattinata, anche da e per Milazzo. In serata sembrerebbe migliorare, ma al contempo il vento gira a levante, vento che come sapete può comportare difficoltà di attracco nella maggior parte dei porti eoliani\n\nE' presto per dare indicazioni previse nei giorni a venire, ma mercoledì e forse in parte anche giovedì sembra permanere questo vento di levante potenzialmente molto problematico.\n\nDi seguito un riepilogo specifico sui collegamenti per la giornata di domani.\n\nContinueremo come sempre ad aggiornare il canale appena avremo ulteriori info: in bocca al lupo e buon vento! 🐺 🌬",
+      "publishedAt": "2026-12-20T21:14:31+00:00",
+      "url": "https://t.me/eoltravel/13012"
+    },
+    {
       "id": "13011",
-      "headline": "🔴 ALISCAFI: DOMANI SOSPESA PRIMA PARTENZA PER E DA ALICUDI E FILICUDI ",
-      "text": "🔴 ALISCAFI: DOMANI SOSPESA PRIMA PARTENZA PER E DA ALICUDI E FILICUDI \n\n❌ Sospese quindi:\n\n- 5:00 da Lipari \nper Alicudi e Filicudi\n\n- 6:30 da Alicudi\n- 7:05 da Filicudi\nper Rinella, Lipari, Vulcano e Milazzo",
+      "headline": "🔴 ALISCAFI: *DOMANI* SOSPESA PRIMA PARTENZA PER E DA ALICUDI E FILICUDI ",
+      "text": "🔴 ALISCAFI: *DOMANI* SOSPESA PRIMA PARTENZA PER E DA ALICUDI E FILICUDI \n\n❌ Sospese quindi:\n\n- 5:00 da Lipari \nper Alicudi e Filicudi\n\n- 6:30 da Alicudi\n- 7:05 da Filicudi\nper Rinella, Lipari, Vulcano e Milazzo",
       "publishedAt": "2026-12-20T19:32:20+00:00",
       "url": "https://t.me/eoltravel/13011"
     },
@@ -72,20 +86,6 @@
       "text": "⚠️ ALISCAFI: *ANTICIPO* ULTIMA PARTENZA PER MILAZZO \n\nQuella che sarebbe dovuta essere l'ultima partenza per Milazzo di oggi, anticipa il rientro ai seguenti orari:\n\n16:20 da Panarea (invece che 18:10) \n- 16:50 da S.M. Salina (invece che 18:45) \n- 17:20 da Lipari (invece che 19:10) \n- 17:35 da Vulcano (invece che 17:35) \nper Milazzo \n\n✅ L'ultima partenza attualmente confermata per Milazzo risulta quindi essere la seguente (ma tenetevi aggiornati per eventuali comunicazioni di anticipi):\n\n- 17:45 da Rinella 🟡 \n- 18:00 da S.M. Salina 🟡 \n- 18:40 da Lipari 🟡 \n- 18:55 da Vulcano 🟡 \nper Milazzo \n\n🟡 Tutti gli scali con riseva",
       "publishedAt": "2026-12-20T13:01:35+00:00",
       "url": "https://t.me/eoltravel/13002"
-    },
-    {
-      "id": "13001",
-      "headline": "ALISCAFI ",
-      "text": "ALISCAFI \n\n14:30 da Milazzo (15:45 da Lipari) \n✅ regolare fino a Panarea\n❌ omette Stromboli\n\n⚠️ Anticipa gli scali di rientro per Milazzo a partire da Panarea\n\nQuindi:\n\n- 14:30 da Milazzo \n- 15:30 da Vulcano\n- 15:50 da Lipari \n- 16:20 da S.M.Salina\n- 16:55 da Panarea \nper Stromboli ❌ \n\n- 17:40 da Stromboli ❌ \n- 16:20 da Panarea (invece che 18:10) ⚠️ \n- 16:50 da S.M. Salina (invece che 18:45) ⚠️ \n- 17:20 da Lipari (invece che 19:10) ⚠️ \n- 17:35 da Vulcano (invece che 17:35) ⚠️ \nper Milazzo",
-      "publishedAt": "2026-12-20T12:45:51+00:00",
-      "url": "https://t.me/eoltravel/13001"
-    },
-    {
-      "id": "13000",
-      "headline": "🔴 ALISCAFI: SOSPESA 14:00 DA MILAZZO ",
-      "text": "🔴 ALISCAFI: SOSPESA 14:00 DA MILAZZO \n\n❌ Sospese quindi:\n\n- 14:00 da Milazzo \n- 15:05 da Lipari\n- 15:40 da Panarea\nper Ginostra e Stromboli\n\n- 16:10 da Ginostra\n- 16:30 da Stromboli\n- 17:05 da Panarea\n- 17:40 da Lipari\n- 17:55 da Vulcano\nper Milazzo",
-      "publishedAt": "2026-12-20T12:09:24+00:00",
-      "url": "https://t.me/eoltravel/13000"
     }
   ]
 }
