@@ -1,8 +1,22 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-20T05:08:39.998085+00:00",
+  "updatedAt": "2026-12-20T05:23:46.015282+00:00",
   "items": [
+    {
+      "id": "12991",
+      "headline": "6:45 da Milazzo ( 8:00 da Lipari )",
+      "text": "6:45 da Milazzo ( 8:00 da Lipari )\n❌ omette Rinella, Filicudi e Alicudi\n\n- 6:45 da Milazzo \n- 7:45 da Vulcano\n- 8:00 da Lipari \n- 8:35 da S.M. Salina\n- 8:50 da Rinella ❌ \n- 9:25 da Filicudi ❌ \nper Alicudi ❌ \n\n- 10:05 da Alicudi ❌ \n- 10:40 da Filicudi ❌ \n- 11:15 da Rinella ❌ \n- 11:50 da Lipari \n- 12:05 da da Vulcano\nper Milazzo",
+      "publishedAt": "2026-12-20T05:16:16+00:00",
+      "url": "https://t.me/eoltravel/12991"
+    },
+    {
+      "id": "12990",
+      "headline": "🔴 ALISCAFI: SOSPESA 5:45 DA MILAZZO ",
+      "text": "🔴 ALISCAFI: SOSPESA 5:45 DA MILAZZO \n\n❌ Sospese quindi:\n\n- 5:45 da Milazzo \n- 7:30 da Ginostra\n- 8:00 da Panarea \n-8:35 da Lipari \n-8:50 da Vulcano\nper Milazzo",
+      "publishedAt": "2026-12-20T05:09:58+00:00",
+      "url": "https://t.me/eoltravel/12990"
+    },
     {
       "id": "12989",
       "headline": "ALISCAFI ",
@@ -72,20 +86,6 @@
       "text": "⚠️ 🟢 NAVI: CONFERMATA STASERA 21:00 DA NAPOLI \n\nLa nave P. Novelli recupererà stasera il viaggio omesso ieri.\nAll'arrivo alle Eolie, domani giovedì 17, effettuerà l'itinerario originariamente previsto per oggi.\n\n✅ Confermate quindi * domani *:\n\n- 6:45 da Stromboli\n- 7:20 da Ginostra\n- 8:15 da Panarea\n- 9:25 da S.M. Salina\n- 10:45 da Lipari \n- 11:20 da Vulcano\nper Milazzo \n\n🚢 INFO E PRENOTAZIONI NAVI \n👉 3270758966",
       "publishedAt": "2026-12-16T14:55:37+00:00",
       "url": "https://t.me/eoltravel/12980"
-    },
-    {
-      "id": "12979",
-      "headline": "🔴 NAVI: SOSPESA 20:00 DA NAPOLI ",
-      "text": "🔴 NAVI: SOSPESA 20:00 DA NAPOLI \n\nCausa problema tecnico, sospesa la partenza della P. Novelli da Napoli di stasera.\n\n❌ Sospesa quindi *domani* la relativa linea inter-isole:\n\n- 6:45 da Stromboli\n- 7:20 da Ginostra\n- 8:15 da Panarea\n- 9:25 da S.M. Salina\n- 10:45 da Lipari \n- 11:20 da Vulcano\nper Milazzo \n\n🚢 INFO E PRENOTAZIONI NAVI \n👉 3270758966",
-      "publishedAt": "2026-12-15T17:11:02+00:00",
-      "url": "https://t.me/eoltravel/12979"
-    },
-    {
-      "id": "12977",
-      "headline": "⚠️ VULCANO, SOLO ALISCAFO MIRELLA MORACE OPERA AL VECCHIO SCALO 18:10 ",
-      "text": "⚠️ VULCANO, SOLO ALISCAFO MIRELLA MORACE OPERA AL VECCHIO SCALO 18:10 \n\nLa partenza delle 18:10 da Vulcano per Lipari verrà effettuata dal vecchio molo.",
-      "publishedAt": "2026-12-15T14:30:59+00:00",
-      "url": "https://t.me/eoltravel/12977"
     }
   ]
 }
