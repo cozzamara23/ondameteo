@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-21T18:11:33.210212+00:00",
+  "updatedAt": "2026-12-21T18:26:40.280900+00:00",
   "items": [
+    {
+      "id": "13034",
+      "headline": "🔴 NAVI: SOSPESA 21:00 DA MILAZZO ",
+      "text": "🔴 NAVI: SOSPESA 21:00 DA MILAZZO \n\n❌ Sospese quindi:\n\n- 21:00 da Milazzo \n- 22:50 da Vulcano \n- 23:30 da Lipari \nper Salina \n\n- 00:50 da S.M. Salina \n- 2:05 da Lipari \n- 2:40 da Vulcano \nper Milazzo",
+      "publishedAt": "2026-12-21T18:25:01+00:00",
+      "url": "https://t.me/eoltravel/13034"
+    },
     {
       "id": "13033",
       "headline": "ALISCAFI ",
@@ -79,13 +86,6 @@
       "text": "ALISCAFI \n\n10:30 da Milazzo ( 11:45 da Lipari )\n❌ omette Rinella\n\nQuindi:\n\n- 10:30 da Milazzo \n- 11:25 da Vulcano\n- 11:45 da Lipari\n- 12:15 da S.M. Salina \nper Rinella ❌ \n\n- 13:00 da Rinella ❌ \n- 13:15 da S.M. Salina\n- 13:50 da Lipari \n- 14:05 da Vulcano\nper Milazzo",
       "publishedAt": "2026-12-21T09:22:13+00:00",
       "url": "https://t.me/eoltravel/13022"
-    },
-    {
-      "id": "13021",
-      "headline": "🟢 NAVI: CONFERMATA PARTENZA PER NAPOLI ",
-      "text": "🟢 NAVI: CONFERMATA PARTENZA PER NAPOLI \n\n🟡 Con riserva per tutti gli scali tranne Lipari \n\n✅ Confermate quindi:\n\n- 12:30 da Milazzo \n- 14:20 da Vulcano 🟡 \n- 15:00 da Lipari \n- 16:00 da Rinella 🟡 \n- 17:20 da Panarea 🟡 \n- 18:05 da Ginostra 🟡 \n- 19:00 da Stromboli 🟡 \nper Napoli \n\n✅ Confermata di conseguenza anche la linea di ritorno da Napoli (potrebbe comunque subire variazioni a seconda delle condizioni meteomarine):\n\nMartedì 22 \n\n- 20:00 da Napoli \nper le Eolie e Milazzo\n\nMercoledí 23 \n\n- 6:45 da Stromboli\n- 7:20 da Ginostra\n- 8:15 da Panarea\n- 9:25 da S.M. Salina\n- 10:45 da Lipari \n- 11:20 da Vulcano\nper Milazzo",
-      "publishedAt": "2026-12-21T08:27:32+00:00",
-      "url": "https://t.me/eoltravel/13021"
     }
   ]
 }
