@@ -1,12 +1,19 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-21T13:39:01.519514+00:00",
+  "updatedAt": "2026-12-21T13:54:08.456336+00:00",
   "items": [
     {
+      "id": "13028",
+      "headline": "🟢 ALISCAFI: CONFERMATA 15:00 DA MILAZZO ",
+      "text": "🟢 ALISCAFI: CONFERMATA 15:00 DA MILAZZO \n\n15:00 da Milazzo ( 16:15 da Lipari )\n❌ omette Rinella\n\n- 15:00 da Milazzo \n- 15.55 da Vulcano\n- 16:15 da Lipari\nper S.M. Salina e Rinella ❌ \n\n- 16:45 da S.M. Salina\n- 17:00 da Rinella ❌ \nper Lipari, Vulcano e Milazzo",
+      "publishedAt": "2026-12-21T13:39:59+00:00",
+      "url": "https://t.me/eoltravel/13028"
+    },
+    {
       "id": "13027",
-      "headline": "🔴 ALISCAFI: SOSPESA 15:00 DA MILAZZO ",
-      "text": "🔴 ALISCAFI: SOSPESA 15:00 DA MILAZZO \n\n15 :00 da Milazzo ( 16:15 da Lipari )\n❌ omette Rinella\n\n- 15:00 da Milazzo \n- 15.55 da Vulcano\n- 16:15 da Lipari\nper S.M. Salina e Rinella ❌ \n\n- 16:45 da S.M. Salina\n- 17:00 da Rinella ❌ \nper Lipari, Vulcano e Milazzo",
+      "headline": "ALISCAFI",
+      "text": "ALISCAFI\n\n15 :00 da Milazzo ( 16:15 da Lipari )\n❌ omette Rinella\n\n- 15:00 da Milazzo \n- 15.55 da Vulcano\n- 16:15 da Lipari\nper S.M. Salina e Rinella ❌ \n\n- 16:45 da S.M. Salina\n- 17:00 da Rinella ❌ \nper Lipari, Vulcano e Milazzo",
       "publishedAt": "2026-12-21T13:25:17+00:00",
       "url": "https://t.me/eoltravel/13027"
     },
@@ -79,13 +86,6 @@
       "text": "🟢 ALISCAFI: CONFERMATA PRIMA PARTENZA PER MILAZZO (6:50 DA LIPARI)\n\n✅ Confermate quindi:\n\n- 6:00 da Rinella\n- 6:15 da S.M. Salina\n- 6:50 da Lipari\n- 7:05 da Vulcano\nper Milazzo",
       "publishedAt": "2026-12-21T04:52:38+00:00",
       "url": "https://t.me/eoltravel/13017"
-    },
-    {
-      "id": "13016",
-      "headline": "🟢 ALISCAFI: CONFERMATA PARTENZE PER MESSINA E REGGIO ",
-      "text": "🟢 ALISCAFI: CONFERMATA PARTENZE PER MESSINA E REGGIO \n\n❌ Omessa Rinella\n\nQuindi:\n\n- 5:30 da S.M. Salina\n- 5:45 da Rinella ❌ \n- 6:20 da Lipari \n- 6:35 da Vulcano\nper Messina e Reggio",
-      "publishedAt": "2026-12-21T04:28:11+00:00",
-      "url": "https://t.me/eoltravel/13016"
     }
   ]
 }
