@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-21T11:07:51.323143+00:00",
+  "updatedAt": "2026-12-21T11:22:58.732067+00:00",
   "items": [
+    {
+      "id": "13024",
+      "headline": "ALISCAFI ",
+      "text": "ALISCAFI \n\n12:45 da Messina\n❌ Onesso lo scalo di Rinella \n\nQuindi:\n\n- 12:45 da Messina \n- 13:25 da Reggio \n- 15:05 da Vulcano\n- 15:25 da Lipari \nper Rinella ❌ \n\n- 16:00 da Rinella ❌ \n- 16:15 da S.M. Salina \n- 17:00 da Lipari \n- 17:10 da Vulcano\nper Milazzo",
+      "publishedAt": "2026-12-21T11:17:07+00:00",
+      "url": "https://t.me/eoltravel/13024"
+    },
     {
       "id": "13023",
       "headline": "ALISCAFI ",
@@ -79,13 +86,6 @@
       "text": "📌 Nota: ricordiamo che le comunicazioni relative al meteo non hanno carattere di ufficialità, ma hanno il solo fine di darvi qualche suggerimento fondato sull'esperienza per aiutarvi ad organizzare i vostri viaggi. \nLa situazione effettiva potrà comunque essere migliore o peggiore delle previsioni.",
       "publishedAt": "2026-12-20T21:14:53+00:00",
       "url": "https://t.me/eoltravel/13013"
-    },
-    {
-      "id": "13012",
-      "headline": "ℹ️ AGGIORNAMENTO METEO PER I PROSSIMI GIORNI ",
-      "text": "ℹ️ AGGIORNAMENTO METEO PER I PROSSIMI GIORNI \n\nCari passeggeri, pare ci attenda una settimana piuttosto problematica.\n\nDomani, lunedì 21 , potrebbero esserci problemi fin dalla mattina, in particolare per le isole più distanti e le tratte più lunghe. Non ci aspettiamo un blocco dei collegamenti con Milazzo, ma sarà comunque possibile qualche sospensione, in particolare in serata\n\nMartedì 22 potrebbero esserci significative difficoltà in mattinata, anche da e per Milazzo. In serata sembrerebbe migliorare, ma al contempo il vento gira a levante, vento che come sapete può comportare difficoltà di attracco nella maggior parte dei porti eoliani\n\nE' presto per dare indicazioni previse nei giorni a venire, ma mercoledì e forse in parte anche giovedì sembra permanere questo vento di levante potenzialmente molto problematico.\n\nDi seguito un riepilogo specifico sui collegamenti per la giornata di domani.\n\nContinueremo come sempre ad aggiornare il canale appena avremo ulteriori info: in bocca al lupo e buon vento! 🐺 🌬",
-      "publishedAt": "2026-12-20T21:14:31+00:00",
-      "url": "https://t.me/eoltravel/13012"
     }
   ]
 }
