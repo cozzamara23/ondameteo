@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-21T10:37:37.253353+00:00",
+  "updatedAt": "2026-12-21T10:52:44.196409+00:00",
   "items": [
+    {
+      "id": "13023",
+      "headline": "ALISCAFI ",
+      "text": "ALISCAFI \n\n14:00 da Milazzo ( 15:05 da Lipari )\n❌ omette Ginostra\n\n⚠️ Effettua lo scalo di Panarea solo all'andata \n\nQuindi:\n\n- 14:00 da Milazzo \n- 15:05 da Lipari\n- 15:40 da Panarea \nper Ginostra ❌ e Stromboli \n\n- 16:10 da Ginostra ❌ \n- 16:30 da Stromboli \n- 17:05 da Panarea ❌ \n- 17:40 da Lipari\n- 17:55 da Vulcano\nper Milazzo",
+      "publishedAt": "2026-12-21T10:45:03+00:00",
+      "url": "https://t.me/eoltravel/13023"
+    },
     {
       "id": "13022",
       "headline": "ALISCAFI ",
@@ -79,13 +86,6 @@
       "text": "ℹ️ AGGIORNAMENTO METEO PER I PROSSIMI GIORNI \n\nCari passeggeri, pare ci attenda una settimana piuttosto problematica.\n\nDomani, lunedì 21 , potrebbero esserci problemi fin dalla mattina, in particolare per le isole più distanti e le tratte più lunghe. Non ci aspettiamo un blocco dei collegamenti con Milazzo, ma sarà comunque possibile qualche sospensione, in particolare in serata\n\nMartedì 22 potrebbero esserci significative difficoltà in mattinata, anche da e per Milazzo. In serata sembrerebbe migliorare, ma al contempo il vento gira a levante, vento che come sapete può comportare difficoltà di attracco nella maggior parte dei porti eoliani\n\nE' presto per dare indicazioni previse nei giorni a venire, ma mercoledì e forse in parte anche giovedì sembra permanere questo vento di levante potenzialmente molto problematico.\n\nDi seguito un riepilogo specifico sui collegamenti per la giornata di domani.\n\nContinueremo come sempre ad aggiornare il canale appena avremo ulteriori info: in bocca al lupo e buon vento! 🐺 🌬",
       "publishedAt": "2026-12-20T21:14:31+00:00",
       "url": "https://t.me/eoltravel/13012"
-    },
-    {
-      "id": "13011",
-      "headline": "🔴 ALISCAFI: *DOMANI* SOSPESA PRIMA PARTENZA PER E DA ALICUDI E FILICUDI ",
-      "text": "🔴 ALISCAFI: *DOMANI* SOSPESA PRIMA PARTENZA PER E DA ALICUDI E FILICUDI \n\n❌ Sospese quindi:\n\n- 5:00 da Lipari \nper Alicudi e Filicudi\n\n- 6:30 da Alicudi\n- 7:05 da Filicudi\nper Rinella, Lipari, Vulcano e Milazzo",
-      "publishedAt": "2026-12-20T19:32:20+00:00",
-      "url": "https://t.me/eoltravel/13011"
     }
   ]
 }
