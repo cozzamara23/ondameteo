@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-21T07:05:53.297393+00:00",
+  "updatedAt": "2026-12-21T07:20:59.087261+00:00",
   "items": [
+    {
+      "id": "13020",
+      "headline": "NAVI ",
+      "text": "NAVI \n\nda Milazzo 09:30, con riserva 🟡 gli scali di Rinella e S.M. Salina",
+      "publishedAt": "2026-12-21T07:20:30+00:00",
+      "url": "https://t.me/eoltravel/13020"
+    },
     {
       "id": "13019",
       "headline": "ALISCAFI ",
@@ -13,7 +20,7 @@
     {
       "id": "13018",
       "headline": "ALISCAFI ",
-      "text": "ALISCAFI \n\nDomani, giovedì 26\n\n6:45 da Milazzo ( 8:00 da Lipari )\n🟡 con riserva per Rinella, Filicudi e Alicudi\n\nQuindi:\n\n- 6:45 da Milazzo \n- 7:45 da Vulcano\n- 8:00 da Lipari \n- 8:35 da S.M. Salina\n- 8:50 da Rinella 🟡 \n- 9:25 da Filicudi 🟡 \nper Alicudi 🟡 \n\n- 10:05 da Alicudi 🟡 \n- 10:40 da Filicudi 🟡 \n- 11:15 da Rinella 🟡 \n- 11:50 da Lipari \n- 12:05 da Vulcano\nper Milazzo",
+      "text": "ALISCAFI \n\n6:45 da Milazzo ( 8:00 da Lipari )\n🟡 con riserva per Rinella, Filicudi e Alicudi\n\nQuindi:\n\n- 6:45 da Milazzo \n- 7:45 da Vulcano\n- 8:00 da Lipari \n- 8:35 da S.M. Salina\n- 8:50 da Rinella 🟡 \n- 9:25 da Filicudi 🟡 \nper Alicudi 🟡 \n\n- 10:05 da Alicudi 🟡 \n- 10:40 da Filicudi 🟡 \n- 11:15 da Rinella 🟡 \n- 11:50 da Lipari \n- 12:05 da Vulcano\nper Milazzo",
       "publishedAt": "2026-12-21T05:48:58+00:00",
       "url": "https://t.me/eoltravel/13018"
     },
@@ -79,13 +86,6 @@
       "text": "🟢 ALISCAFI : CONFERMATA 19:15 DA MILAZZO \n\n❌ Omette Rinella\n\n⚠️ *Anticipa* da S.M. Salina per Lipari di 25 minuti\n\n✅ Confermate quindi:\n\n- 19:15 da Milazzo \n- 20:10 da Vulcano \n- 20:25 da Lipari\nper S.M. Salina e Rinella ❌ \n\n- 21:00 da Rinella ❌ \n- 20:50 da S.M. Salina (invece che 21:15) ⚠️ \nper Lipari\n\n🔷 INFO E PRENOTAZIONI LIBERTY \n- 0909812448\n- 3280318861 ( solo testo su whatsapp o telegram)",
       "publishedAt": "2026-12-20T15:57:46+00:00",
       "url": "https://t.me/eoltravel/13009"
-    },
-    {
-      "id": "13008",
-      "headline": "⚠️ ALISCAFI, RETTIFICA *DOMANI* PARTENZA PER MESSINA E REGGIO ",
-      "text": "⚠️ ALISCAFI, RETTIFICA *DOMANI* PARTENZA PER MESSINA E REGGIO \n\nNon è ancora confermata la seguente linea:\n\n- 5:30 da S.M. Salina\n- 5:45 da Rinella\n- 6:20 da Lipari \n- 6:35 da Vulcano\nper Messina e Reggio\n\n👉 Vi terremo aggiornati appena avremo notizie (probabilmente domattina, in base al meteo)",
-      "publishedAt": "2026-12-20T15:46:41+00:00",
-      "url": "https://t.me/eoltravel/13008"
     }
   ]
 }
