@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-21T14:54:36.432246+00:00",
+  "updatedAt": "2026-12-21T15:09:43.116200+00:00",
   "items": [
+    {
+      "id": "13033",
+      "headline": "ALISCAFI ",
+      "text": "ALISCAFI \n\nIl mezzo che avrebbe dovuto raggiungere Alicudi ❌ omette lo scalo di Rinella al ritorno\n\nQuindi:\n\n- 16:40 da Alicudi ❌ \n- 17:15 da Filicudi ❌ \n- 17:45 da Rinella ❌ \n- 18:00 da S.M. Salina \n- 18:40 da Lipari \n- 18:55 da Vulcano \nper Milazzo",
+      "publishedAt": "2026-12-21T15:05:52+00:00",
+      "url": "https://t.me/eoltravel/13033"
+    },
     {
       "id": "13032",
       "headline": "🔴 ALISCAFI: SOSPESA *DOMANI* PRIMA PARTENZA PER MILAZZO (6:50 DA LIPARI)",
@@ -79,13 +86,6 @@
       "text": "🟢 NAVI: CONFERMATA PARTENZA PER NAPOLI \n\n🟡 Con riserva per tutti gli scali tranne Lipari \n\n✅ Confermate quindi:\n\n- 12:30 da Milazzo \n- 14:20 da Vulcano 🟡 \n- 15:00 da Lipari \n- 16:00 da Rinella 🟡 \n- 17:20 da Panarea 🟡 \n- 18:05 da Ginostra 🟡 \n- 19:00 da Stromboli 🟡 \nper Napoli \n\n✅ Confermata di conseguenza anche la linea di ritorno da Napoli (potrebbe comunque subire variazioni a seconda delle condizioni meteomarine):\n\nMartedì 22 \n\n- 20:00 da Napoli \nper le Eolie e Milazzo\n\nMercoledí 23 \n\n- 6:45 da Stromboli\n- 7:20 da Ginostra\n- 8:15 da Panarea\n- 9:25 da S.M. Salina\n- 10:45 da Lipari \n- 11:20 da Vulcano\nper Milazzo",
       "publishedAt": "2026-12-21T08:27:32+00:00",
       "url": "https://t.me/eoltravel/13021"
-    },
-    {
-      "id": "13020",
-      "headline": "NAVI ",
-      "text": "NAVI \n\nF. Lippi 9:30 da Milazzo ( 11:55 da Lipari )\n🟡 con riserva per Rinella e S.M. Salina\n\nQuindi:\n\n- 9:30 da Milazzo \n- 11:20 da Vulcano\n- 11:55 da Lipari\nper Rinella 🟡 e S.M. Salina 🟡 \n\n- 12:55 da Rinella 🟡 \n- 13:30 da S.M. Salina 🟡 \n- 14:30 da Lipari \n- 15:00 da Vulcano\nper Milazzo",
-      "publishedAt": "2026-12-21T07:20:30+00:00",
-      "url": "https://t.me/eoltravel/13020"
     }
   ]
 }
