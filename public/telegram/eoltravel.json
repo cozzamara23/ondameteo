@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-22T10:34:38.168317+00:00",
+  "updatedAt": "2026-12-22T10:49:44.578176+00:00",
   "items": [
+    {
+      "id": "13050",
+      "headline": "🟢 ALISCAFI: CONFERMATA 10:30 DA MILAZZO 🟡 Con riserva per Rinella ✅ Confermate quindi: - 10:30 da Milazzo - 11:25 da Vulcano - 11:45 da Lipari - 12:15 da S.M. Salina per Rinella 🟡 ",
+      "text": "🟢 ALISCAFI: CONFERMATA 10:30 DA MILAZZO 🟡 Con riserva per Rinella ✅ Confermate quindi: - 10:30 da Milazzo - 11:25 da Vulcano - 11:45 da Lipari - 12:15 da S.M. Salina per Rinella 🟡 - 13:00 da Rinella 🟡 - 13:15 da S.M. Salina - 13:50 da Lipari - 14:05 da…",
+      "publishedAt": "2026-12-22T10:35:34+00:00",
+      "url": "https://t.me/eoltravel/13050"
+    },
     {
       "id": "13049",
       "headline": "🟢 ALISCAFI: CONFERMATA 18:30 DA MILAZZO ",
@@ -79,13 +86,6 @@
       "text": "🔴 ALISCAFI: SOSPESA 6:45 DA MILAZZO \n\n❌ Sospese quindi:\n\n- 6:45 da Milazzo \n- 7:45 da Vulcano\n- 8:00 da Lipari \n- 8:35 da S.M. Salina\n- 8:50 da Rinella \n- 9:25 da Filicudi \nper Alicudi \n\n- 10:05 da Alicudi \n- 10:40 da Filicudi \n- 11:15 da Rinella \n- 11:50 da Lipari \n- 12:05 da da Vulcano\nper Milazzo",
       "publishedAt": "2026-12-22T05:07:25+00:00",
       "url": "https://t.me/eoltravel/13038"
-    },
-    {
-      "id": "13037",
-      "headline": "🔴 ALISCAFI: SOSPESA 5:45 DA MILAZZO ",
-      "text": "🔴 ALISCAFI: SOSPESA 5:45 DA MILAZZO \n\n❌ Sospese quindi:\n\n- 5:45 da Milazzo \n- 7:30 da Ginostra\n- 8:00 da Panarea \n-8:35 da Lipari \n-8:50 da Vulcano\nper Milazzo",
-      "publishedAt": "2026-12-22T04:47:08+00:00",
-      "url": "https://t.me/eoltravel/13037"
     }
   ]
 }
