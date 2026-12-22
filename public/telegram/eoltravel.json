@@ -1,8 +1,22 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-22T12:05:19.349560+00:00",
+  "updatedAt": "2026-12-22T12:20:25.733096+00:00",
   "items": [
+    {
+      "id": "13053",
+      "headline": "⚠️ ALISCAFI: ANTICIPO PARTENZA PER MILAZZO ",
+      "text": "⚠️ ALISCAFI: ANTICIPO PARTENZA PER MILAZZO \n\nIl mezzo diretto a Stromboli anticipa la linea di rientro a Milazzo di 30 minuti, ovvero:\n\n- 16:10 da Ginostra ❌ \n- 16:00 da Stromboli (invece che 16:30)\n- 17:05 da Panarea ❌ \n- 17:10 da Lipari (invece che 17:40) \n- 17:25 da Vulcano (invece che 17:55)\nper Milazzo",
+      "publishedAt": "2026-12-22T12:10:42+00:00",
+      "url": "https://t.me/eoltravel/13053"
+    },
+    {
+      "id": "13052",
+      "headline": "ALISCAFI ",
+      "text": "ALISCAFI \n\n14:00 da Milazzo ( 15:05 da Lipari )\n❌ omette Ginostra\n\n⚠️ Effettua lo scalo di Panarea solo all'andata \n\n⚠️ * Anticipa * la linea di rientro per Milazzo di 30 minuti a partire da Stromboli\n\nQuindi:\n\n- 14:00 da Milazzo \n- 15:05 da Lipari\n- 15:40 da Panarea \nper Ginostra ❌ e Stromboli \n\n- 16:10 da Ginostra ❌ \n- 16:00 da Stromboli (invece che 16:30)\n- 17:05 da Panarea ❌ \n- 17:10 da Lipari (invece che 17:40) \n- 17:25 da Vulcano (invece che 17:55)\nper Milazzo",
+      "publishedAt": "2026-12-22T12:08:54+00:00",
+      "url": "https://t.me/eoltravel/13052"
+    },
     {
       "id": "13051",
       "headline": "ALISCAFI ",
@@ -72,20 +86,6 @@
       "text": "🟢 ALISCAFI : CONFERMATA SECONDA PARTENZA PER MILAZZO (8:10 DA LIPARI)\n\nCome già comunicato ieri, ricordiamo che è ✅ confermata la seguente partenza per Milazzo:\n\n- 7:30 da S.M. Salina\n- 8:10 da Lipari\n- 8:25 da Vulcano\nper Milazzo \n\n⚠️ È l'unica partenza LibertyLines attualmente confermata",
       "publishedAt": "2026-12-22T06:26:58+00:00",
       "url": "https://t.me/eoltravel/13042"
-    },
-    {
-      "id": "13041",
-      "headline": "⚠️ ALISCAFI, RETTIFICA: 8:30 DA MILAZZO ANCORA NON CONFERMATA ",
-      "text": "⚠️ ALISCAFI, RETTIFICA: 8:30 DA MILAZZO ANCORA NON CONFERMATA \n\nDaremo comunicazione quanto prima.",
-      "publishedAt": "2026-12-22T06:21:21+00:00",
-      "url": "https://t.me/eoltravel/13041"
-    },
-    {
-      "id": "13039",
-      "headline": "🔴 ALISCAFI SOSPESA 7:30 DA MILAZZO ",
-      "text": "🔴 ALISCAFI SOSPESA 7:30 DA MILAZZO \n\n❌ Sospese quindi:\n\n- 7:30 da Milazzo \n- 8:25 da Vulcano\n- 8:35 da Lipari \n- 9:15 da S.M. Salina\n- 9:50 da Panarea \nper Ginostra e Stromboli\n\n- 11:00 da Stromboli \n- 11:15 da Ginostra \n- 11:45 da Panarea \n- 12:20 da S.M. Salina\n- 12:55 da Lipari \n- 13:10 da Vulcano\nper Milazzo",
-      "publishedAt": "2026-12-22T05:19:59+00:00",
-      "url": "https://t.me/eoltravel/13039"
     }
   ]
 }
