@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-22T14:36:41.990947+00:00",
+  "updatedAt": "2026-12-22T14:51:48.838482+00:00",
   "items": [
+    {
+      "id": "13055",
+      "headline": "⚠️ FILICUDI, LO SCALO VERRÀ EFFETTUATO SOLO ALL'ANDATA",
+      "text": "⚠️ FILICUDI, LO SCALO VERRÀ EFFETTUATO SOLO ALL'ANDATA",
+      "publishedAt": "2026-12-22T14:51:36+00:00",
+      "url": "https://t.me/eoltravel/13055"
+    },
     {
       "id": "13054",
       "headline": "⚠️ ALISCAFI, *ANTICIPO* PARTENZA PER MILAZZO ",
@@ -79,13 +86,6 @@
       "text": "🔴 ALISCAFI: SOSPESA QUARTA PARTENZA PER MILAZZO (9:20 DA LIPARI) \n\n❌ Sospese quindi: \n\n- 7:55 da Lipari\nper Rinella e S.M. Salina\n\n- 8:20 da Rinella\n- 8:45 da S.M.Salina\n- 9:20 da Lipari \n- 9.35 da Vulcano\nper Milazzo",
       "publishedAt": "2026-12-22T06:28:50+00:00",
       "url": "https://t.me/eoltravel/13043"
-    },
-    {
-      "id": "13042",
-      "headline": "🟢 ALISCAFI : CONFERMATA SECONDA PARTENZA PER MILAZZO (8:10 DA LIPARI)",
-      "text": "🟢 ALISCAFI : CONFERMATA SECONDA PARTENZA PER MILAZZO (8:10 DA LIPARI)\n\nCome già comunicato ieri, ricordiamo che è ✅ confermata la seguente partenza per Milazzo:\n\n- 7:30 da S.M. Salina\n- 8:10 da Lipari\n- 8:25 da Vulcano\nper Milazzo \n\n⚠️ È l'unica partenza LibertyLines attualmente confermata",
-      "publishedAt": "2026-12-22T06:26:58+00:00",
-      "url": "https://t.me/eoltravel/13042"
     }
   ]
 }
