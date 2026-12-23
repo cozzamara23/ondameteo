@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-23T08:15:03.169107+00:00",
+  "updatedAt": "2026-12-23T08:30:09.261472+00:00",
   "items": [
+    {
+      "id": "13061",
+      "headline": "⚠️ ALISCAFI: ANTICIPO PARTENZA DA STROMBOLI, GINOSTRA E PANAREA ",
+      "text": "⚠️ ALISCAFI: ANTICIPO PARTENZA DA STROMBOLI, GINOSTRA E PANAREA \n\n🟡 Tutti e tre gli scali con riserva.\n\n- 10:35 da Stromboli 🟡 (anzichè 11:00)\n- 10:50 da Ginostra 🟡 (anzichè 11:15)\n- 11:20 da Panarea 🟡 (anzichè 11:45)\nper S.M. Salina, Lipari, Vulcano e Milazzo",
+      "publishedAt": "2026-12-23T08:29:44+00:00",
+      "url": "https://t.me/eoltravel/13061"
+    },
     {
       "id": "13060",
       "headline": "ALISCAFI ",
@@ -79,13 +86,6 @@
       "text": "🟢 ALISCAFI: CONFERMATA 18:30 DA MILAZZO \n\n✅ Confermata quindi:\n\n- 18:30 da Milazzo \n- 19:25 da Vulcano \n- 19:40 da Lipari \nper S.M. Salina\n\n🟡 Tempo permettendo potrebbe quindi essere confermata la partenza di domattina per Messina e Reggio: daremo comunicazione in caso contrario.\n\n🔷 INFO E PRENOTAZIONI LIBERTY \n- 0909812448\n- 3280318861 ( solo testo su whatsapp o telegram)",
       "publishedAt": "2026-12-22T10:03:45+00:00",
       "url": "https://t.me/eoltravel/13049"
-    },
-    {
-      "id": "13048",
-      "headline": "🔴 ALISCAFI: SOSPESA 12:45 DA MESSINA ",
-      "text": "🔴 ALISCAFI: SOSPESA 12:45 DA MESSINA \n\n❌ Sospese quindi:\n\n- 12:45 da Messina \n- 13:25 da Reggio\n- 15:05 da Vulcano\n- 15:25 da Lipari \n- 16:00 da Rinella\nper S.M. Salina\n\n- 16:15 da S.M. Salina\n- 17:00 da Lipari \n- 17:10 da Vulcano\nper Milazzo",
-      "publishedAt": "2026-12-22T10:00:54+00:00",
-      "url": "https://t.me/eoltravel/13048"
     }
   ]
 }
