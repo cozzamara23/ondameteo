@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-24T12:13:18.480772+00:00",
+  "updatedAt": "2026-12-24T12:28:24.394476+00:00",
   "items": [
+    {
+      "id": "13070",
+      "headline": "ALISCAFI ",
+      "text": "ALISCAFI \n\n14:00 da Milazzo (15:05 da Lipari) \n🟡 con riserva per Ginostra\n\nQuindi:\n\n- 14:00 da Milazzo\n- 15:05 da Lipari\n- 15:40 da Panarea \nper Ginostra 🟡 \ne Stromboli \n\n- 16:10 da Ginostra 🟡 \n- 16:30 da Stromboli \n- 17:05 da Panarea \n- 17:40 da Lipari \n- 17:55 da Vulcano\nper Milazzo",
+      "publishedAt": "2026-12-24T12:25:58+00:00",
+      "url": "https://t.me/eoltravel/13070"
+    },
     {
       "id": "13069",
       "headline": "ALISCAFI ",
@@ -79,13 +86,6 @@
       "text": "🔴 ALISCAFI: SOSPESA PRIMA PARTENZA PER E DA ALICUDI E FILICUDI \n\n❌ Sospese quindi:\n\n- 5:00 da Lipari \nper Alicudi e Filicudi\n\n- 6:30  da Alicudi\n- 7:05 da Filicudi\nper Rinella, Lipari, Vulcano e Milazzo",
       "publishedAt": "2026-12-23T04:04:34+00:00",
       "url": "https://t.me/eoltravel/13057"
-    },
-    {
-      "id": "13056",
-      "headline": "🟢 ALISCAFI, PANAREA : CONFERMATO SCALO ANCHE AL RITORNO ",
-      "text": "🟢 ALISCAFI, PANAREA : CONFERMATO SCALO ANCHE AL RITORNO \n\n- 16:00 da Stromboli (invece che 16:30)\n- 16:30 da Panarea (invece che 17:05) ✅ \n- 16:45 da Lipari (invece che 17:40) \n- 17:00 da Vulcano (invece che 17:55)\nper Milazzo \n\n👉 Segnaliamo comunque che questa linea è in ritardo di 15 minuti circa",
-      "publishedAt": "2026-12-22T15:30:10+00:00",
-      "url": "https://t.me/eoltravel/13056"
     }
   ]
 }
