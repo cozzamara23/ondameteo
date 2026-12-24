@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-24T08:41:57.880339+00:00",
+  "updatedAt": "2026-12-24T08:44:25.815741+00:00",
   "items": [
+    {
+      "id": "13067",
+      "headline": "⚠️ ALISCAFI: ANTICIPO PARTENZA DA STROMBOLI ALLE 10:40",
+      "text": "⚠️ ALISCAFI: ANTICIPO PARTENZA DA STROMBOLI ALLE 10:40\n\nQuindi:\n\n- 10:40 da Stromboli (anzichè 11:00)\n- 111:15 da Ginostra \n- 11:45 da Panarea \n- 12:20 da S.M. Salina \n- 12:55 da Lipari \n- 13:10 da Vulcano\nper Milazzo",
+      "publishedAt": "2026-12-24T08:44:22+00:00",
+      "url": "https://t.me/eoltravel/13067"
+    },
     {
       "id": "13066",
       "headline": "⚠️ ❌ NAVI, RETTIFICA : HELGA *OMETTE* PANAREA, GINOSTRA E STROMBOLI ",
@@ -79,13 +86,6 @@
       "text": "⚠️ ALISCAFI, *ANTICIPO* PARTENZA PER MILAZZO \n\nIl mezzo diretto a Stromboli anticipa la linea di rientro a Milazzo come segue:\n\n- 16:10 da Ginostra ❌ \n- 16:00 da Stromboli (invece che 16:30)\n- 17:05 da Panarea ❌ \n- 16:45 da Lipari (invece che 17:40) \n- 17:00 da Vulcano (invece che 17:55)\nper Milazzo",
       "publishedAt": "2026-12-22T12:36:40+00:00",
       "url": "https://t.me/eoltravel/13054"
-    },
-    {
-      "id": "13052",
-      "headline": "ALISCAFI ",
-      "text": "ALISCAFI \n\n14:00 da Milazzo ( 15:05 da Lipari )\n❌ omette Ginostra\n\n⚠️ Effettua lo scalo di Panarea solo all'andata \n\n⚠️ * Anticipa * la linea di rientro per Milazzo a partire da Stromboli.\n\nQuindi:\n\n- 14:00 da Milazzo \n- 15:05 da Lipari\n- 15:40 da Panarea \nper Ginostra ❌ e Stromboli \n\n- 16:10 da Ginostra ❌ \n- 16:00 da Stromboli (invece che 16:30)\n- 17:05 da Panarea ❌ \n- 16:45 da Lipari (invece che 17:40) \n- 17:00 da Vulcano (invece che 17:55)\nper Milazzo",
-      "publishedAt": "2026-12-22T12:08:54+00:00",
-      "url": "https://t.me/eoltravel/13052"
     }
   ]
 }
