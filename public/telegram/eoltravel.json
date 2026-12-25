@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-25T04:05:52.516350+00:00",
+  "updatedAt": "2026-12-25T04:20:58.096225+00:00",
   "items": [
+    {
+      "id": "13071",
+      "headline": "🔴 ALISCAFI:  SOSPESA PRIMA PARTENZA PER E DA ALICUDI E FILICUDI ",
+      "text": "🔴 ALISCAFI:  SOSPESA PRIMA PARTENZA PER E DA ALICUDI E FILICUDI \n\n❌ Sospese quindi:\n\n- 5:00 da Lipari \nper Alicudi e Filicudi\n\n- 6:30  da Alicudi\n- 7:05 da Filicudi\nper Rinella, Lipari",
+      "publishedAt": "2026-12-25T04:08:22+00:00",
+      "url": "https://t.me/eoltravel/13071"
+    },
     {
       "id": "13070",
       "headline": "ALISCAFI ",
@@ -79,13 +86,6 @@
       "text": "ALISCAFI \n\n5:45 da Milazzo \n🟡 riserva per Ginostra, Stromboli e Panarea\n\nQuindi:\n\n- 5:45 da Milazzo \nper Stromboli 🟡 , Ginostra 🟡  e Panarea\n\n- 7:15 da Stromboli 🟡 \n- 7:30 da Ginostra 🟡 \n- 8:00 da Panarea 🟡 \n- 8:35 da Lipari \n- 8:50 da Vulcano\nper Milazzo",
       "publishedAt": "2026-12-23T05:10:39+00:00",
       "url": "https://t.me/eoltravel/13058"
-    },
-    {
-      "id": "13057",
-      "headline": "🔴 ALISCAFI: SOSPESA PRIMA PARTENZA PER E DA ALICUDI E FILICUDI ",
-      "text": "🔴 ALISCAFI: SOSPESA PRIMA PARTENZA PER E DA ALICUDI E FILICUDI \n\n❌ Sospese quindi:\n\n- 5:00 da Lipari \nper Alicudi e Filicudi\n\n- 6:30  da Alicudi\n- 7:05 da Filicudi\nper Rinella, Lipari, Vulcano e Milazzo",
-      "publishedAt": "2026-12-23T04:04:34+00:00",
-      "url": "https://t.me/eoltravel/13057"
     }
   ]
 }
