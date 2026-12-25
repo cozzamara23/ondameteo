@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-25T16:57:03.280061+00:00",
+  "updatedAt": "2026-12-25T17:12:09.307099+00:00",
   "items": [
+    {
+      "id": "13078",
+      "headline": "🔴 Annullata per domani 26/12/26:",
+      "text": "🔴 Annullata per domani 26/12/26:\n\n❌ Partenza per Messina e Reggio :\n\n- 5:30 da S.M. Salina\n- 5:45 da Rinella\n- 6:20 da Lipari\n- 6:35 da Vulcano\nper Messina e Reggio",
+      "publishedAt": "2026-12-25T17:02:27+00:00",
+      "url": "https://t.me/eoltravel/13078"
+    },
     {
       "id": "13077",
       "headline": "🔴 ALISCAFI: SOSPESA 19:15 DA MILAZZO ",
@@ -79,13 +86,6 @@
       "text": "⚠️ ALISCAFI: ANTICIPO PARTENZA DA STROMBOLI ALLE 10:40\n\nQuindi:\n\n- 10:40 da Stromboli (anzichè 11:00)\n- 11:15 da Ginostra \n- 11:45 da Panarea \n- 12:20 da S.M. Salina \n- 12:55 da Lipari \n- 13:10 da Vulcano\nper Milazzo",
       "publishedAt": "2026-12-24T08:44:22+00:00",
       "url": "https://t.me/eoltravel/13067"
-    },
-    {
-      "id": "13066",
-      "headline": "⚠️ ❌ NAVI, RETTIFICA : HELGA *OMETTE* PANAREA, GINOSTRA E STROMBOLI ",
-      "text": "⚠️ ❌ NAVI, RETTIFICA : HELGA *OMETTE* PANAREA, GINOSTRA E STROMBOLI \n\nLa nave Helga 6:30 da Milazzo ( 9:15 da Lipari ) \n❌ omette lo scalo di Panarea, Ginostra e Stromboli \n\nQuindi:\n\n- 6:30 da Milazzo \n- 8:40 da Vulcano\n- 9:15 da Lipari\n- 10:15 da S.M. Salina\n- 11:25 da Panarea ❌ \nper Ginostra ❌ e Stromboli ❌ \n\n- 12:10 da Ginostra ❌ \n- 13:15 da Stromboli ❌ \n- 14:35 da Panarea ❌ \n- 15:45 da S.M. Salina\n- 16:30 da Lipari \n- 17:00 da Vulcano\nper Milazzo",
-      "publishedAt": "2026-12-24T08:26:04+00:00",
-      "url": "https://t.me/eoltravel/13066"
     }
   ]
 }
