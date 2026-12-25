@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-25T11:54:39.211856+00:00",
+  "updatedAt": "2026-12-25T12:09:45.199659+00:00",
   "items": [
+    {
+      "id": "13075",
+      "headline": "ALISCAFI : 14:30 DA MILAZZO ",
+      "text": "ALISCAFI : 14:30 DA MILAZZO \n\n( 15:45 da Lipari )\n\n🟡 con riserva per Ginostra\n\n- 14:30 da Milazzo \n- 15:30 da Vulcano\n- 15:45 da Lipari \n- 16:20 da Panarea \n- 17:30 Ginostra 🟡 \nper Stromboli \n\n- 17:40 da Stromboli \n- 18:10 da Panarea \n- 18:45 da S.M.Salina\n- 19:10 da Lipari \n- 19:25 da Vulcano\nper Milazzo",
+      "publishedAt": "2026-12-25T12:07:07+00:00",
+      "url": "https://t.me/eoltravel/13075"
+    },
     {
       "id": "13074",
       "headline": "ALISCAFI ",
@@ -79,13 +86,6 @@
       "text": "🔴 ALISCAFI:  SOSPESA PRIMA PARTENZA PER E DA ALICUDI E FILICUDI \n\n❌ Sospese quindi:\n\n- 5:00 da Lipari \nper Alicudi e Filicudi\n\n- 6:30  da Alicudi\n- 7:05 da Filicudi\nper Rinella, Lipari, Vulcano e Milazzo",
       "publishedAt": "2026-12-24T04:19:08+00:00",
       "url": "https://t.me/eoltravel/13063"
-    },
-    {
-      "id": "13061",
-      "headline": "⚠️ ALISCAFI: ANTICIPO PARTENZA DA STROMBOLI, GINOSTRA E PANAREA ",
-      "text": "⚠️ ALISCAFI: ANTICIPO PARTENZA DA STROMBOLI, GINOSTRA E PANAREA \n\n🟡 Tutti e tre gli scali con riserva.\n\n- 10:35 da Stromboli 🟡 (anzichè 11:00)\n- 10:50 da Ginostra 🟡 (anzichè 11:15)\n- 11:20 da Panarea 🟡 (anzichè 11:45)\nper S.M. Salina, Lipari, Vulcano e Milazzo",
-      "publishedAt": "2026-12-23T08:29:44+00:00",
-      "url": "https://t.me/eoltravel/13061"
     }
   ]
 }
