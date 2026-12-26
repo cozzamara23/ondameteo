@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-26T07:18:28.026180+00:00",
+  "updatedAt": "2026-12-26T07:33:33.423969+00:00",
   "items": [
+    {
+      "id": "13090",
+      "headline": "NAVI ",
+      "text": "NAVI \n\nNave F. Lippi 9:30 da Milazzo\n\n❌ omette anche S.M. Salina \nEffettuerà solo lo scalo di Rinella\n\nQuindi:\n\n-11:55 da Lipari\n❌ omette S.M. Salina\n-13:30 da Rinella \n-14:30 da Lipari \n-15:05 da Vulcano 🟡 con massina riserva \nper Milazzo",
+      "publishedAt": "2026-12-26T07:27:40+00:00",
+      "url": "https://t.me/eoltravel/13090"
+    },
     {
       "id": "13089",
       "headline": "🔴 ALISCAFI: SOSPESA 8:30 DA MILAZZO ",
@@ -76,16 +83,9 @@
     {
       "id": "13079",
       "headline": "ℹ️ AGGIORNAMENTO METEO PER I PROSSIMI GIORNI ",
-      "text": "ℹ️ AGGIORNAMENTO METEO PER I PROSSIMI GIORNI \n\nCari passeggeri, non c'è modo migliore per noi per augurarvi buon Natale se non con un bell'annuncio meteo! 🎅🏼 Sperando che non dobbiate partire proprio per Santo Stefano...\n\nDomani 26 dicembre infatti ci sarà un significativo peggioramento meteo, non solo per il rafforzamento del vento e del moto ondoso, ma anche perché la direzione del vento tende leggermente a est: questa combinazione di fattori potrebbe comportare problemi alla navigazione, sia per le isole più distanti, ma anche nei collegamenti da e per Milazzo. \nI problemi dovrebbero concentrarsi in particolare nella prima metà della giornata, e potrebbero scemare in serata.\n\nLa situazione dovrebbe rientrare nella normalità già a partire da domenica 27.\n\nEntro stasera faremo un riepilogo delle partenze già sospese per domani.\n\nContinueremo come sempre ad aggiornare il canale appena avremo ulteriori info (anche a Natale!): in bocca al lupo, buon vento e buone feste! 🐺 🌬 🎉",
+      "text": "ℹ️ AGGIORNAMENTO METEO PER I PROSSIMI GIORNI \n\nCari passeggeri, non c'è modo migliore per noi per augurarvi buon Natale se non con un bell'annuncio meteo! 🎅🏼 Sperando che non dobbiate partire proprio per Santo Stefano...\n\nDomani 26 dicembre infatti ci sarà un significativo peggioramento meteo, non solo per il rafforzamento del vento e del moto ondoso, ma anche perché la direzione del vento tende leggermente a est: questa combinazione di fattori potrebbe comportare problemi alla navigazione, sia per le isole più distanti, ma anche nei collegamenti da e per Milazzo. \nI problemi dovrebbero concentrarsi in particolare nella prima metà della giornata, e potrebbero scemare in serata.\n\nLa situazione dovrebbe rientrare nella normalità già a partire da domenica 27.\n\nContinueremo come sempre ad aggiornare il canale appena avremo ulteriori info (anche a Natale!): in bocca al lupo, buon vento e buone feste! 🐺 🌬 🎉",
       "publishedAt": "2026-12-25T17:19:56+00:00",
       "url": "https://t.me/eoltravel/13079"
-    },
-    {
-      "id": "13078",
-      "headline": "🔴 ALISCAFI: SOSPESA *DOMANI* PARTENZA PER MESSINA E REGGIO ",
-      "text": "🔴 ALISCAFI: SOSPESA *DOMANI* PARTENZA PER MESSINA E REGGIO \n\n❌ Sospese quindi:\n\n- 5:30 da S.M. Salina\n- 5:45 da Rinella\n- 6:20 da Lipari\n- 6:35 da Vulcano\nper Messina e Reggio",
-      "publishedAt": "2026-12-25T17:02:27+00:00",
-      "url": "https://t.me/eoltravel/13078"
     }
   ]
 }
