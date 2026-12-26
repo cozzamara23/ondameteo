@@ -1,8 +1,22 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-26T09:04:05.760582+00:00",
+  "updatedAt": "2026-12-26T09:19:11.474194+00:00",
   "items": [
+    {
+      "id": "13094",
+      "headline": "🔴 ALISCAFI: SOSPESA 12:30 DA MILAZZO ",
+      "text": "🔴 ALISCAFI: SOSPESA 12:30 DA MILAZZO \n\n❌ Sospese Quindi:\n\n- 12:30 da Milazzo \n- 13:25 da Vulcano \n- 13:45 da Lipari \nper S.M. Salina e Rinella \n\n- 14:20 da S.M. Salina \n- 14:35 da Rinella \n- 15:10 da Lipari \n- 15:25 da Vulcano \nper Milazzo",
+      "publishedAt": "2026-12-26T09:08:03+00:00",
+      "url": "https://t.me/eoltravel/13094"
+    },
+    {
+      "id": "13093",
+      "headline": "⚠️ NAVI, A FILICUDI ATTRACCO A PECORINI",
+      "text": "⚠️ NAVI, A FILICUDI ATTRACCO A PECORINI\n\nLa nave Nerea effettuerà lo scalo di Filicudi a Pecorini (anziché Filicudi porto) andata e ritorno, causa condimeteo avverse.",
+      "publishedAt": "2026-12-26T09:07:57+00:00",
+      "url": "https://t.me/eoltravel/13093"
+    },
     {
       "id": "13092",
       "headline": "🔴 ALISCAFI : SOSPESA 10:30 DA MILAZZO ",
@@ -72,20 +86,6 @@
       "text": "ALISCAFI \n\nDomani, sabato 26:\n\n6:45 da Milazzo ( 8:00 da Lipari )\n❌ omette Filicudi e Alicudi\n\n⚠️ * Anticipa * rientro per Milazzo \n\nQuindi:\n\n- 6:45 da Milazzo \n- 7:45 da Vulcano\n- 8:00 da Lipari \n- 8:35 da S.M. Salina\n- 8:50 da Rinella \n- 9:25 da Filicudi ❌ \nper Alicudi ❌ \n\n- 10:05 da Alicudi ❌ \n- 10:40 da Filicudi ❌ \n- 8:50 da Rinella (anziché 11:15) ⚠️ \n- 9:30 da Lipari (anziché 11:50) ⚠️ \n- 9:45 da Vulcano (anziché 12:05) ⚠️ \nper Milazzo",
       "publishedAt": "2026-12-25T19:03:08+00:00",
       "url": "https://t.me/eoltravel/13083"
-    },
-    {
-      "id": "13082",
-      "headline": "🔴 NAVI: SOSPESA 21:00 DA MILAZZO ",
-      "text": "🔴 NAVI: SOSPESA 21:00 DA MILAZZO \n\n❌ Sospese quindi:\n\n- 21:00 da Milazzo \n- 22:50 da Vulcano \n- 23:30 da Lipari \nper Salina \n\n- 00:50 da S.M. Salina \n- 2:05 da Lipari \n- 2:40 da Vulcano \nper Milazzo",
-      "publishedAt": "2026-12-25T17:33:50+00:00",
-      "url": "https://t.me/eoltravel/13082"
-    },
-    {
-      "id": "13081",
-      "headline": "Se apprezzi i nostri aggiornamenti, ricorda di acquistare i tuoi biglietti e abbonamenti con noi, tramite i nostri contatti o direttamente allo sportello di Lipari!",
-      "text": "Se apprezzi i nostri aggiornamenti, ricorda di acquistare i tuoi biglietti e abbonamenti con noi, tramite i nostri contatti o direttamente allo sportello di Lipari!\n\nA te non costa nulla, ma per noi vale tutto ❤️ \n\n🔷 INFO E PRENOTAZIONI \n\n🛥 Aliscafi LibertyLines e SNAV\n(dalle 6:00 alle 20:30)\n- 0909812448           \n- 3280318861 ( solo telegram o whatsapp )\n\n🚢 Navi (Caronte&Tourist/Siremar)\ndalle 6:00 alle 18:00\n(sabato fino alle 16:15, domenica fino alle 14:30)\n- 3270758966\n\n👉 Orari ALISCAFI LibertyLines \n👉 Orari NAVI Siremar",
-      "publishedAt": "2026-12-25T17:21:47+00:00",
-      "url": "https://t.me/eoltravel/13081"
     }
   ]
 }
