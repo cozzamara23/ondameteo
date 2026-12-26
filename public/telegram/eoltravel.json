@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-26T16:37:26.142427+00:00",
+  "updatedAt": "2026-12-26T16:52:32.657955+00:00",
   "items": [
+    {
+      "id": "13101",
+      "headline": "🟢 ALISCAFI: CONFERMATA 19:15 DA MILAZZO ",
+      "text": "🟢 ALISCAFI: CONFERMATA 19:15 DA MILAZZO \n\n✅ Confermate quindi:\n\n- 19:15 da Milazzo \n- 20:10 da Vulcano\n- 20:25 da Lipari\nper S.M. Salina e Rinella\n\n- 21:00 da Rinella\n- 21:15 da S.M. Salina\nper Lipari\n\n🔹 INFO E PRENOTAZIONI LIBERTYLINES \n- 0909812448           \n- 3280318861 ( solo testo su telegram o whatsapp )",
+      "publishedAt": "2026-12-26T16:38:52+00:00",
+      "url": "https://t.me/eoltravel/13101"
+    },
     {
       "id": "13099",
       "headline": "🟢 ALISCAFI: CONFERMATA 17:15 DA MILAZZO ",
@@ -79,13 +86,6 @@
       "text": "🔴 ALISCAFI: SOSPESA 8:30 DA MILAZZO \n\n❌ Sospese quindi:\n\n- 8:30 da Milazzo \n- 9:25 da Vulcano\n- 9:45 da Lipari \nper Santa Marina Salina e Rinella\n\n- 10:15 da S.M. Salina\n- 10:30 da Rinella\n- 11:05 da Lipari \n- 11:20 da Vulcano\nper Milazzo",
       "publishedAt": "2026-12-26T07:04:51+00:00",
       "url": "https://t.me/eoltravel/13089"
-    },
-    {
-      "id": "13088",
-      "headline": "NAVI",
-      "text": "NAVI\n\nNave F. Lippi 9:30 da Milazzo \n⚠️ con massima riserva per Vulcano",
-      "publishedAt": "2026-12-26T07:02:54+00:00",
-      "url": "https://t.me/eoltravel/13088"
     }
   ]
 }
