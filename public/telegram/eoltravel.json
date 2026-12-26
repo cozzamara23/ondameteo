@@ -1,12 +1,12 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-26T07:33:33.423969+00:00",
+  "updatedAt": "2026-12-26T07:48:38.903068+00:00",
   "items": [
     {
       "id": "13090",
       "headline": "NAVI ",
-      "text": "NAVI \n\nNave F. Lippi 9:30 da Milazzo\n\n❌ omette anche S.M. Salina \nEffettuerà solo lo scalo di Rinella\n\nQuindi:\n\n-11:55 da Lipari\n❌ omette S.M. Salina\n-13:30 da Rinella \n-14:30 da Lipari \n-15:05 da Vulcano 🟡 con massina riserva \nper Milazzo",
+      "text": "NAVI \n\nNave F. Lippi 9:30 da Milazzo\n❌ omette anche S.M. Salina \n✅ Effettuerà solo lo scalo di Rinella\n⚠️ Vulcano con massima riserva\n\nQuindi:\n\n- 9:30 da Milazzo \n- 11:20 da Vulcano ⚠️ \n- 11:55 da Lipari\nper Rinella e S.M. Salina ❌ \n\n- 13:30 da Rinella\n-13:30 da S.M. Salina ❌ \n- 14:30 da Lipari \n- 15:05 da Vulcano ⚠️ \nper Milazzo",
       "publishedAt": "2026-12-26T07:27:40+00:00",
       "url": "https://t.me/eoltravel/13090"
     },
@@ -20,7 +20,7 @@
     {
       "id": "13088",
       "headline": "NAVI",
-      "text": "NAVI\n\nNave F. Lippi 9:30 da Milazzo \n🟡 con massima riserva per Vulcano",
+      "text": "NAVI\n\nNave F. Lippi 9:30 da Milazzo \n⚠️ con massima riserva per Vulcano",
       "publishedAt": "2026-12-26T07:02:54+00:00",
       "url": "https://t.me/eoltravel/13088"
     },
