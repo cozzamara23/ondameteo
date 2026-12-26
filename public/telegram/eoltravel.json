@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-26T07:03:22.432833+00:00",
+  "updatedAt": "2026-12-26T07:18:28.026180+00:00",
   "items": [
+    {
+      "id": "13089",
+      "headline": "🔴 ALISCAFI: SOSPESA 8:30 DA MILAZZO ",
+      "text": "🔴 ALISCAFI: SOSPESA 8:30 DA MILAZZO \n\n❌ Sospese quindi:\n\n- 8:30 da Milazzo \n- 9:25 da Vulcano\n- 9:45 da Lipari \nper Santa Marina Salina e Rinella\n\n- 10:15 da S.M. Salina\n- 10:30 da Rinella\n- 11:05 da Lipari \n- 11:20 da Vulcano\nper Milazzo",
+      "publishedAt": "2026-12-26T07:04:51+00:00",
+      "url": "https://t.me/eoltravel/13089"
+    },
     {
       "id": "13088",
       "headline": "NAVI",
@@ -79,13 +86,6 @@
       "text": "🔴 ALISCAFI: SOSPESA *DOMANI* PARTENZA PER MESSINA E REGGIO \n\n❌ Sospese quindi:\n\n- 5:30 da S.M. Salina\n- 5:45 da Rinella\n- 6:20 da Lipari\n- 6:35 da Vulcano\nper Messina e Reggio",
       "publishedAt": "2026-12-25T17:02:27+00:00",
       "url": "https://t.me/eoltravel/13078"
-    },
-    {
-      "id": "13077",
-      "headline": "🔴 ALISCAFI: SOSPESA 19:15 DA MILAZZO ",
-      "text": "🔴 ALISCAFI: SOSPESA 19:15 DA MILAZZO \n\n❌ Sospese quindi:\n\n- 19:15 da Milazzo \n- 20:10 da Vulcano\n- 20:25 da Lipari\nper S.M. Salina e Rinella\n\n- 21:00 da Rinella\n- 21:15 da S.M. Salina\nper Lipari\n\n❌ Sospese quindi *domani* seconda partenza per Milazzo \n\n- 6:40 da Lipari\nper S.M. Salina e Rinella\n\n- 7:20 da Rinella \n- 7:35 da S.M. Salina\n- 8:10 da Lipari\n- 8:25 da Vulcano\nper Milazzo",
-      "publishedAt": "2026-12-25T16:35:25+00:00",
-      "url": "https://t.me/eoltravel/13077"
     }
   ]
 }
