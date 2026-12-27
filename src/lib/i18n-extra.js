@@ -136,6 +136,9 @@ const D = {
   "hs.when": ["Partenza", "Departure", "Abfahrt", "Départ"],
   "hs.nowOpt": ["Adesso", "Now", "Jetzt", "Maintenant"],
   "hs.at": ["Onde da {d} · {h} m all'orario scelto", "Waves from {d} · {h} m at the chosen time", "Wellen aus {d} · {h} m zur gewählten Zeit", "Vagues de {d} · {h} m à l'heure choisie"],
+  "sea.state": ["Stato del mare", "Sea state", "Seegang", "État de la mer"],
+  "sea.force": ["Forza {n}", "Force {n}", "Stärke {n}", "Force {n}"],
+  "sea.scale": ["Scala Douglas da 0 a 9", "Douglas scale 0 to 9", "Douglas-Skala 0 bis 9", "Échelle Douglas de 0 à 9"],
 };
 
 export function tx(key, vars, lang = "it") {

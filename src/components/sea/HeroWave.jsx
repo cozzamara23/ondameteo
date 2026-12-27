@@ -1,5 +1,6 @@
 import WaveDial from "@/components/sea/WaveDial";
-import { beaufort, beaufortLabel, dirLabel, fmt, kmh, seaRating, toneClass, windName } from "@/lib/seaFormat";
+import { beaufort, beaufortLabel, dirLabel, douglas, douglasLabel, fmt, kmh, seaRating, toneClass, windName } from "@/lib/seaFormat";
+import { tx } from "@/lib/i18n-extra";
 import { useT } from "@/lib/i18n";
 
 function Stat({ label, value, unit, small = false }) {
@@ -19,7 +20,8 @@ function Stat({ label, value, unit, small = false }) {
 }
 
 export default function HeroWave({ current }) {
-  const { t } = useT();
+  const { t, lang } = useT();
+  const seaForce = douglas(current?.waveHeight);
   const rating = seaRating({ waveHeight: current?.waveHeight, windSpeed: current?.windSpeed });
   const bft = beaufortLabel(current?.windSpeed);
   const bftNum = beaufort(current?.windSpeed);
@@ -55,8 +57,18 @@ export default function HeroWave({ current }) {
           <p className="mt-4 max-w-lg font-display text-lg italic leading-snug text-foreground/75">{rating.advice}</p>
         </div>
 
-        <div className="flex justify-center lg:col-span-5 lg:justify-end">
+        <div className="flex flex-col items-center gap-3 lg:col-span-5 lg:items-end">
           <WaveDial direction={current?.waveDirection} size={200} wind={windName(current?.windDirection)} />
+          {/* Stato del mare con la scala Douglas, più facile da capire dei soli metri. */}
+          {seaForce != null ? (
+            <div className="w-[200px] rounded-2xl border border-border bg-background/60 px-4 py-2.5 text-center">
+              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">{tx("sea.state", null, lang)}</p>
+              <p className="mt-1 font-display text-lg font-semibold leading-tight text-foreground">
+                {tx("sea.force", { n: seaForce }, lang)} · {douglasLabel(current?.waveHeight)}
+              </p>
+              <p className="mt-0.5 text-[10px] text-muted-foreground">{tx("sea.scale", null, lang)}</p>
+            </div>
+          ) : null}
         </div>
       </div>
 

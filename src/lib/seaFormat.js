@@ -87,6 +87,28 @@ export function beaufortLabel(kn) {
   return pick(BEAUFORT_LABELS)[b];
 }
 
+// Stato del mare (scala Douglas) dall'altezza dell'onda in metri: forza 0-9.
+export function douglas(h) {
+  if (h == null || h === "" || Number.isNaN(Number(h))) return null;
+  const limits = [0.0001, 0.1, 0.5, 1.25, 2.5, 4, 6, 9, 14];
+  let d = 0;
+  while (d < limits.length && Number(h) > limits[d]) d += 1;
+  return d;
+}
+
+const DOUGLAS_LABELS = {
+  it: ["Calmo", "Quasi calmo", "Poco mosso", "Mosso", "Molto mosso", "Agitato", "Molto agitato", "Grosso", "Molto grosso", "Tempestoso"],
+  en: ["Calm (glassy)", "Calm (rippled)", "Smooth", "Slight", "Moderate", "Rough", "Very rough", "High", "Very high", "Phenomenal"],
+  de: ["Spiegelglatt", "Ruhig", "Schwach bewegt", "Leicht bewegt", "Mäßig bewegt", "Grob", "Sehr grob", "Hoch", "Sehr hoch", "Außergewöhnlich schwer"],
+  fr: ["Calme (miroir)", "Calme (ridée)", "Belle", "Peu agitée", "Agitée", "Forte", "Très forte", "Grosse", "Très grosse", "Énorme"],
+};
+
+export function douglasLabel(h) {
+  const d = douglas(h);
+  if (d == null) return null;
+  return pick(DOUGLAS_LABELS)[d];
+}
+
 // Descrizione con il grado della scala accanto: "Brezza tesa (Bft 5)".
 export function beaufortFull(kn) {
   const b = beaufort(kn);
