@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-28T08:10:41.191151+00:00",
+  "updatedAt": "2026-12-28T08:25:47.718094+00:00",
   "items": [
+    {
+      "id": "13105",
+      "headline": "NAVI ",
+      "text": "NAVI \n\nNave P. Veronese 12:30 da Milazzo (15:00 da Lipari) \n🟡 con riserva per Panarea, Ginostra e Stromboli\n\nQuindi:\n\n- 12:30 da Milazzo \n- 14:20 da Vulcano\n- 15:00 da Lipari \n- 16:00 da Rinella\n- 17:20 da Panarea 🟡 \n- 18:05 da Ginostra 🟡 \n- 19:00 da Stromboli 🟡 \nper Napoli",
+      "publishedAt": "2026-12-28T08:14:55+00:00",
+      "url": "https://t.me/eoltravel/13105"
+    },
     {
       "id": "13104",
       "headline": "ALISCAFI ",
@@ -79,13 +86,6 @@
       "text": "⚠️ NAVI, A FILICUDI ATTRACCO A PECORINI\n\nLa nave Nerea effettuerà lo scalo di Filicudi a Pecorini (anziché Filicudi porto) andata e ritorno, causa condimeteo avverse.",
       "publishedAt": "2026-12-26T09:07:57+00:00",
       "url": "https://t.me/eoltravel/13093"
-    },
-    {
-      "id": "13092",
-      "headline": "🔴 ALISCAFI : SOSPESA 10:30 DA MILAZZO ",
-      "text": "🔴 ALISCAFI : SOSPESA 10:30 DA MILAZZO \n\n❌ Sospese quindi:\n\n- 10:30 da Milazzo \n- 11:25 da Vulcano\n- 11:45 da Lipari\n- 12:15 da S.M. Salina \nper Rinella \n\n- 13:00 da Rinella \n- 13:15 da S.M. Salina\n- 13:50 da Lipari \n- 14:05 da Vulcano \nper Milazzo",
-      "publishedAt": "2026-12-26T08:45:29+00:00",
-      "url": "https://t.me/eoltravel/13092"
     }
   ]
 }
