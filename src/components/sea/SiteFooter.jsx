@@ -43,6 +43,7 @@ export default function SiteFooter() {
       clearInterval(every);
     };
   }, []);
+  const [fullNotice, setFullNotice] = useState(false);
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-border bg-secondary/40">
@@ -52,8 +53,22 @@ export default function SiteFooter() {
           <div className="space-y-2 text-sm leading-relaxed text-muted-foreground">
             <p className="font-semibold text-foreground">{t("ft.title")}</p>
             <p>{t("ft.p1")}</p>
-            <p>{t("ft.p2")}</p>
-            <p>{t("ft.p3")}</p>
+            {/* Il resto dell'avviso si apre col pulsante, per non allungare la pagina. */}
+            {fullNotice ? (
+              <div id="avviso-completo" className="space-y-2">
+                <p>{t("ft.p2")}</p>
+                <p>{t("ft.p3")}</p>
+              </div>
+            ) : null}
+            <button
+              type="button"
+              onClick={() => setFullNotice((v) => !v)}
+              aria-expanded={fullNotice}
+              aria-controls="avviso-completo"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4 sm:min-h-0"
+            >
+              {tx(fullNotice ? "ft.lessNotice" : "ft.fullNotice", null, lang)}
+            </button>
           </div>
         </div>
 

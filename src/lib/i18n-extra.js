@@ -148,6 +148,8 @@ const D = {
   "m.reduce": ["Riduci", "Show less", "Weniger", "Réduire"],
   "m.readAll": ["Leggi tutto", "Read all", "Alles lesen", "Tout lire"],
   "hs.teaser": ["Onde di prua o di poppa, andata e ritorno", "Head or following seas, both ways", "Wellen von vorn oder achtern, hin und zurück", "Vagues de face ou de l'arrière, aller et retour"],
+  "ft.fullNotice": ["Leggi l'avviso completo", "Read the full disclaimer", "Vollständigen Hinweis lesen", "Lire l'avertissement complet"],
+  "ft.lessNotice": ["Chiudi l'avviso", "Close the disclaimer", "Hinweis schließen", "Fermer l'avertissement"],
 };
 
 export function tx(key, vars, lang = "it") {
