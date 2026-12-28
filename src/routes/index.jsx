@@ -12,7 +12,6 @@ import OpenMeteoComparison from "@/components/sea/OpenMeteoComparison";
 import PdfExport from "@/components/sea/PdfExport";
 import { fetchOpenMeteoLive, withOpenMeteoWaves } from "@/lib/openMeteoPrimary";
 import TravelPlanner from "@/components/sea/TravelPlanner";
-import { useIsMobile } from "@/hooks/use-mobile";
 import HydrofoilSeas from "@/components/sea/HydrofoilSeas";
 import SiteFooter from "@/components/sea/SiteFooter";
 import { POPULAR_SPOTS } from "@/lib/seaDefaults";
@@ -178,7 +177,6 @@ function HomeContent() {
   const [showMore, setShowMore] = useState(false);
   const [noticeData, setNoticeData] = useState({ eoltravel });
   const [expandedTelegramPosts, setExpandedTelegramPosts] = useState({});
-  const isMobile = useIsMobile();
   const [refreshingNotices, setRefreshingNotices] = useState(false);
   const [noticeRefreshTime, setNoticeRefreshTime] = useState(null);
   const [noticeRefreshOutcome, setNoticeRefreshOutcome] = useState(null);
@@ -478,25 +476,6 @@ function HomeContent() {
           <div id="oggi" style={anchor} className="relative z-10 -mt-12 sm:-mt-14">
             <TodaySummary report={report} />
           </div>
-
-          {/* Sul telefono l'ultimo avviso Telegram sta subito qui, senza scorrere fino in fondo. */}
-          {isMobile && noticeData.eoltravel?.items?.[0] ? (() => {
-            const post = noticeData.eoltravel.items[0];
-            const body = post.text?.split(/\r?\n/).slice(1).join(" ").trim() || "";
-            return (
-              <div data-pdf-ignore="true" className="mt-4 rounded-[24px] border border-border bg-card px-5 py-4">
-                <p className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-                  <span>{tx("m.lastNotice", null, lang)} · Eoltravel</span>
-                  <span>{post.publishedAt ? new Intl.DateTimeFormat(localeOf(lang), { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" }).format(new Date(post.publishedAt)) : ""}</span>
-                </p>
-                <p className="mt-1.5 text-sm font-semibold text-foreground">{post.headline}</p>
-                {body ? <p className="mt-1 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{body}</p> : null}
-                <a href="#traghetti" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">
-                  {tx("m.allNotices", null, lang)}
-                </a>
-              </div>
-            );
-          })() : null}
 
           <div data-pdf-block="onde" className="mt-6">
             <HeroWave current={current} />
