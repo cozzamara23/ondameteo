@@ -8,6 +8,7 @@ import { localizeItDate, meansLabel, tr, useT } from "@/lib/i18n";
 import TravelSearch from "@/components/sea/TravelSearch";
 import DestinationRow from "@/components/sea/DestinationRow";
 import { tx } from "@/lib/i18n-extra";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 // Il giudizio arriva con l'etichetta italiana: lo riporto alla lingua scelta.
 function outlookText(outlook, t) {
@@ -74,6 +75,9 @@ export default function TravelPlanner({ report }) {
   const [toId, setToId] = useState("lipari");
   const [date, setDate] = useState(today);
   const [means, setMeans] = useState("tutti");
+  // Sul telefono: solo le prossime 3 corse per tratta, le altre con "Mostra tutte".
+  const isMobile = useIsMobile();
+  const [allTrips, setAllTrips] = useState(false);
 
   const keepsMeans = (label) => means === "tutti" || (means === "nave" ? /nave/i.test(label) : !/nave/i.test(label));
 
@@ -180,11 +184,23 @@ export default function TravelPlanner({ report }) {
                     {leg.to}
                   </h3>
                   {leg.departures.length ? (
-                    <ul className="mt-2 divide-y divide-border/70">
-                      {leg.departures.map((d) => (
-                        <DepartureRow key={d.key} d={d} />
-                      ))}
-                    </ul>
+                    <>
+                      <ul className="mt-2 divide-y divide-border/70">
+                        {(isMobile && !allTrips ? leg.departures.slice(0, 3) : leg.departures).map((d) => (
+                          <DepartureRow key={d.key} d={d} />
+                        ))}
+                      </ul>
+                      {isMobile && leg.departures.length > 3 ? (
+                        <button
+                          type="button"
+                          onClick={() => setAllTrips((v) => !v)}
+                          aria-expanded={allTrips}
+                          className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
+                        >
+                          {allTrips ? tx("m.fewerTrips", null, lang) : tx("m.allTrips", { n: leg.departures.length }, lang)}
+                        </button>
+                      ) : null}
+                    </>
                   ) : (
                     <p className="mt-3 rounded-[16px] bg-secondary/60 px-4 py-3 text-sm text-muted-foreground">
                       {means !== "tutti" ? t("tp.noneMeans") : date === today ? t("tp.noneToday") : t("tp.none")}

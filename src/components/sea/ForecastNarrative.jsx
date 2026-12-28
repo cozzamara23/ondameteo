@@ -1,5 +1,8 @@
 import { beaufortFull, dirLabel, fmt, kmh, seaRating, toneClass, waveLabel } from "@/lib/seaFormat";
+import { useState } from "react";
 import { useT } from "@/lib/i18n";
+import { tx } from "@/lib/i18n-extra";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 function Skeleton() {
   return (
@@ -21,8 +24,17 @@ function sentences(text) {
 
 // Il testo arriva in 1-3 paragrafi: adesso, prossime 24 ore, prossimi giorni.
 // Lo mostro a blocchi con un titolo, e i prossimi giorni come elenco.
-function NarrativeBlocks({ text, t }) {
-  const paras = String(text || "").split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+function NarrativeBlocks({ text, t, onlyFirst = false }) {
+  const all = String(text || "").split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+  const paras = onlyFirst ? all.slice(0, 1) : all;
+  if (onlyFirst && paras.length) {
+    return (
+      <div>
+        <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">{t("fc.h.now")}</h3>
+        <p className="mt-1.5 font-display text-[clamp(1.15rem,1.8vw,1.45rem)] leading-relaxed text-foreground/85">{paras[0]}</p>
+      </div>
+    );
+  }
   if (paras.length <= 1) {
     return <p className="text-base leading-relaxed text-foreground/85 sm:text-lg">{paras[0] || ""}</p>;
   }
@@ -61,7 +73,11 @@ function NarrativeBlocks({ text, t }) {
 }
 
 export default function ForecastNarrative({ current, narrative, loading, updatedAt, place }) {
-  const { t } = useT();
+  const { t, lang } = useT();
+  // Sul telefono si vede solo "Adesso"; il resto si apre con "Leggi di più".
+  const isMobile = useIsMobile();
+  const [more, setMore] = useState(false);
+  const short = isMobile && !more;
   const rating = seaRating({ waveHeight: current?.waveHeight, windSpeed: current?.windSpeed });
   const bft = beaufortFull(current?.windSpeed);
 
@@ -94,9 +110,19 @@ export default function ForecastNarrative({ current, narrative, loading, updated
         {loading ? (
           <Skeleton />
         ) : (
-          <NarrativeBlocks text={narrative} t={t} />
+          <NarrativeBlocks text={narrative} t={t} onlyFirst={short} />
         )}
-        <p className="mt-5 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">
+        {isMobile && !loading ? (
+          <button
+            type="button"
+            onClick={() => setMore((v) => !v)}
+            aria-expanded={more}
+            className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-accent underline underline-offset-4"
+          >
+            {tx(more ? "m.less" : "m.readMore", null, lang)}
+          </button>
+        ) : null}
+        <p className={`mt-5 border-t ${short ? "hidden " : ""}border-border pt-4 text-sm leading-relaxed text-muted-foreground`}>
           <span className="font-medium text-foreground">{t("fc.advice")} </span>
           {rating.advice}
         </p>

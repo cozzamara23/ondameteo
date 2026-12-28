@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Ship } from "lucide-react";
+import { ChevronDown, Ship } from "lucide-react";
+import { useIsMobile } from "@/hooks/use-mobile";
 import WaveArrow from "@/components/sea/WaveArrow";
 import { dateLabel, dayLabel, dirLabel, fmt, hourLabel } from "@/lib/seaFormat";
 import { useT } from "@/lib/i18n";
@@ -30,12 +31,35 @@ export default function HydrofoilSeas({ placeId, current, hourly = [] }) {
   const { lang } = useT();
   // Orario della corsa: "adesso" oppure una delle prossime 48 ore.
   const [when, setWhen] = useState("now");
+  // Sul telefono il riquadro parte chiuso, come gli altri menu a scomparsa.
+  const isMobile = useIsMobile();
+  const [open, setOpen] = useState(false);
   const hours = hourly.filter((h) => h?.time && h.waveDirection != null);
   const row = when === "now" ? current : hours.find((h) => h.time === when) || current;
   const routes = hydrofoilRoutes(placeId);
   const waveFrom = row?.waveDirection;
   if (!routes.length || waveFrom == null) return null;
   const here = routes[0].from.name;
+
+  if (isMobile && !open) {
+    return (
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-expanded={false}
+        className="flex w-full items-center justify-between gap-4 rounded-[24px] border border-[#0b4f53] bg-[#0e5e63] px-4 py-4 text-left text-white shadow-sm"
+      >
+        <span>
+          <span className="block font-display text-[1.35rem] font-semibold tracking-tight">{tx("hs.title", null, lang)}</span>
+          <span className="mt-1 block text-sm text-white/80">{tx("hs.teaser", null, lang)}</span>
+        </span>
+        <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#0e5e63]">
+          {tx("ui.show", null, lang)}
+          <ChevronDown className="h-4 w-4" aria-hidden="true" />
+        </span>
+      </button>
+    );
+  }
 
   return (
     <div className="rounded-[24px] border border-border bg-card p-4 sm:p-5">
@@ -49,7 +73,7 @@ export default function HydrofoilSeas({ placeId, current, hourly = [] }) {
           <select
             value={when}
             onChange={(e) => setWhen(e.target.value)}
-            className="h-9 rounded-full border border-border bg-background px-3 text-xs font-semibold text-foreground"
+            className="h-11 rounded-full border border-border bg-background px-3 text-sm font-semibold text-foreground sm:h-9 sm:text-xs"
           >
             <option value="now">{tx("hs.nowOpt", null, lang)}</option>
             {hours.map((h) => (
@@ -85,6 +109,11 @@ export default function HydrofoilSeas({ placeId, current, hourly = [] }) {
         </table>
       </div>
       <p className="mt-3 text-xs text-muted-foreground">{tx("hs.note", null, lang)}</p>
+      {isMobile ? (
+        <button type="button" onClick={() => setOpen(false)} className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-accent underline underline-offset-4">
+          {tx("ui.hide", null, lang)}
+        </button>
+      ) : null}
     </div>
   );
 }

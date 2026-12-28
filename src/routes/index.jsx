@@ -12,6 +12,7 @@ import OpenMeteoComparison from "@/components/sea/OpenMeteoComparison";
 import PdfExport from "@/components/sea/PdfExport";
 import { fetchOpenMeteoLive, withOpenMeteoWaves } from "@/lib/openMeteoPrimary";
 import TravelPlanner from "@/components/sea/TravelPlanner";
+import { useIsMobile } from "@/hooks/use-mobile";
 import HydrofoilSeas from "@/components/sea/HydrofoilSeas";
 import SiteFooter from "@/components/sea/SiteFooter";
 import { POPULAR_SPOTS } from "@/lib/seaDefaults";
@@ -153,7 +154,7 @@ function SectionNav({ items, top, lang }) {
           <li key={item.id} className="shrink-0">
             <a
               href={`#${item.id}`}
-              className="inline-flex h-9 items-center rounded-full border border-white/25 px-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-white transition hover:bg-white hover:text-[#0B4F4C]"
+              className="inline-flex h-11 items-center rounded-full border border-white/25 px-4 text-xs font-semibold sm:h-9 sm:text-[11px] uppercase tracking-[0.1em] text-white transition hover:bg-white hover:text-[#0B4F4C]"
               style={{ backgroundColor: "rgba(255,255,255,0.10)" }}
             >
               {item.label}
@@ -177,6 +178,7 @@ function HomeContent() {
   const [showMore, setShowMore] = useState(false);
   const [noticeData, setNoticeData] = useState({ eoltravel });
   const [expandedTelegramPosts, setExpandedTelegramPosts] = useState({});
+  const isMobile = useIsMobile();
   const [refreshingNotices, setRefreshingNotices] = useState(false);
   const [noticeRefreshTime, setNoticeRefreshTime] = useState(null);
   const [noticeRefreshOutcome, setNoticeRefreshOutcome] = useState(null);
@@ -477,6 +479,25 @@ function HomeContent() {
             <TodaySummary report={report} />
           </div>
 
+          {/* Sul telefono l'ultimo avviso Telegram sta subito qui, senza scorrere fino in fondo. */}
+          {isMobile && noticeData.eoltravel?.items?.[0] ? (() => {
+            const post = noticeData.eoltravel.items[0];
+            const body = post.text?.split(/\r?\n/).slice(1).join(" ").trim() || "";
+            return (
+              <div data-pdf-ignore="true" className="mt-4 rounded-[24px] border border-border bg-card px-5 py-4">
+                <p className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+                  <span>{tx("m.lastNotice", null, lang)} · Eoltravel</span>
+                  <span>{post.publishedAt ? new Intl.DateTimeFormat(localeOf(lang), { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" }).format(new Date(post.publishedAt)) : ""}</span>
+                </p>
+                <p className="mt-1.5 text-sm font-semibold text-foreground">{post.headline}</p>
+                {body ? <p className="mt-1 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{body}</p> : null}
+                <a href="#traghetti" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">
+                  {tx("m.allNotices", null, lang)}
+                </a>
+              </div>
+            );
+          })() : null}
+
           <div data-pdf-block="onde" className="mt-6">
             <HeroWave current={current} />
           </div>
@@ -641,7 +662,7 @@ function HomeContent() {
                                     aria-expanded={expanded}
                                     className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-accent underline underline-offset-4"
                                   >
-                                    {expanded ? "Riduci" : "Leggi tutto"}
+                                    {tx(expanded ? "m.reduce" : "m.readAll", null, lang)}
                                     <ChevronDown className={`h-3.5 w-3.5 transition-transform ${expanded ? "rotate-180" : ""}`} aria-hidden="true" />
                                   </button>
                                 ) : null}

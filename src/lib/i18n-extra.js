@@ -139,6 +139,15 @@ const D = {
   "sea.state": ["Stato del mare", "Sea state", "Seegang", "État de la mer"],
   "sea.force": ["Forza {n}", "Force {n}", "Stärke {n}", "Force {n}"],
   "sea.scale": ["Scala Douglas da 0 a 9", "Douglas scale 0 to 9", "Douglas-Skala 0 bis 9", "Échelle Douglas de 0 à 9"],
+  "m.readMore": ["Leggi di più", "Read more", "Mehr lesen", "Lire la suite"],
+  "m.less": ["Mostra meno", "Show less", "Weniger anzeigen", "Afficher moins"],
+  "m.allTrips": ["Mostra tutte le corse ({n})", "Show all trips ({n})", "Alle Fahrten anzeigen ({n})", "Afficher tous les trajets ({n})"],
+  "m.fewerTrips": ["Mostra solo le prossime", "Show only the next ones", "Nur die nächsten anzeigen", "Afficher seulement les prochains"],
+  "m.lastNotice": ["Ultimo avviso", "Latest notice", "Letzter Hinweis", "Dernier avis"],
+  "m.allNotices": ["Vedi tutti gli avvisi", "See all notices", "Alle Hinweise ansehen", "Voir tous les avis"],
+  "m.reduce": ["Riduci", "Show less", "Weniger", "Réduire"],
+  "m.readAll": ["Leggi tutto", "Read all", "Alles lesen", "Tout lire"],
+  "hs.teaser": ["Onde di prua o di poppa, andata e ritorno", "Head or following seas, both ways", "Wellen von vorn oder achtern, hin und zurück", "Vagues de face ou de l'arrière, aller et retour"],
 };
 
 export function tx(key, vars, lang = "it") {
