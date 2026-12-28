@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2026-12-28T09:56:29.865556+00:00",
+  "updatedAt": "2026-12-28T10:11:36.286998+00:00",
   "items": [
+    {
+      "id": "13107",
+      "headline": "ALISCAFI ",
+      "text": "ALISCAFI \n\n7:30 da Milazzo ( 8:45 da Lipari )\n\n🟡 con riserva lo scalo di Ginostra stromboli\n\nLo scalo di Stromboli con rserva è stato Omesso ❌ \n\nQuindi:\n\n- 7:30 da Milazzo \n- 8:25 da Vulcano\n- 8:45 da Lipari \n- 9:15 da S.M. Salina\n- 9:50 da Panarea \n-10:20 da Ginostra 🟡 \nper Stromboli 🟡 ❌ \n\n- 11:00 da Stromboli 🟡 ❌ \n- 11:15 da Ginostra 🟡 \n- 11:45 da Panarea \n- 12:20 da S.M. Salina \n- 12:55 da Lipari \n- 13:10 da Vulcano\nper Milazzo",
+      "publishedAt": "2026-12-28T10:11:24+00:00",
+      "url": "https://t.me/eoltravel/13107"
+    },
     {
       "id": "13105",
       "headline": "NAVI ",
@@ -13,7 +20,7 @@
     {
       "id": "13104",
       "headline": "ALISCAFI ",
-      "text": "ALISCAFI \n\n5:45 da Milazzo \n🟡 riserva scalo di Stromboli \n🟡 riserva scalo di Ginostra\n\nQuindi:\n\n- 5:45 da Milazzo \n🟡 con riserva per Stromboli\n🟡 con riserva per Ginostra\n\n- 7:15 da Stromboli 🟡 \n- 7:30 da Ginostra 🟡 \n- 8:00 da Panarea\n- 8:35 da Lipari \n- 8:50 da Vulcano\nper Milazzo",
+      "text": "ALISCAFI \n\n5:45 da Milazzo \n🟡 con riserva per Ginostra e Stromboli\n\nQuindi:\n\n- 5:45 da Milazzo \nper Ginostra 🟡 e Stromboli 🟡 \n\n- 7:15 da Stromboli 🟡 \n- 7:30 da Ginostra 🟡 \n- 8:00 da Panarea\n- 8:35 da Lipari \n- 8:50 da Vulcano\nper Milazzo",
       "publishedAt": "2026-12-28T04:21:40+00:00",
       "url": "https://t.me/eoltravel/13104"
     },
@@ -79,13 +86,6 @@
       "text": "🔴 ALISCAFI: SOSPESA 12:30 DA MILAZZO \n\n❌ Sospese Quindi:\n\n- 12:30 da Milazzo \n- 13:25 da Vulcano \n- 13:45 da Lipari \nper S.M. Salina e Rinella \n\n- 14:20 da S.M. Salina \n- 14:35 da Rinella \n- 15:10 da Lipari \n- 15:25 da Vulcano \nper Milazzo",
       "publishedAt": "2026-12-26T09:08:03+00:00",
       "url": "https://t.me/eoltravel/13094"
-    },
-    {
-      "id": "13093",
-      "headline": "⚠️ NAVI, A FILICUDI ATTRACCO A PECORINI",
-      "text": "⚠️ NAVI, A FILICUDI ATTRACCO A PECORINI\n\nLa nave Nerea effettuerà lo scalo di Filicudi a Pecorini (anziché Filicudi porto) andata e ritorno, causa condimeteo avverse.",
-      "publishedAt": "2026-12-26T09:07:57+00:00",
-      "url": "https://t.me/eoltravel/13093"
     }
   ]
 }
