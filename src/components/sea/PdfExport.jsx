@@ -43,13 +43,13 @@ export default function PdfExport({ place, blocks = [], data = {} }) {
     setInfo(null);
   };
 
-  // Cambiando lingua l'anteprima già pronta non è più valida.
+  // Cambiando lingua o località della tabella l'anteprima già pronta non è più valida.
   useEffect(() => {
     reset();
-  }, [lang]);
+  }, [lang, data.tableSpotId]);
 
   const fileName = `${fileBase(place)}-ondameteo${lang === "it" ? "" : `-${lang}`}.pdf`;
-  const labelOf = (b) => (b.labelKey ? t(b.labelKey) : b.label);
+  const labelOf = (b) => (b.labelKey ? t(b.labelKey, b.labelVars) : b.label);
 
   const toggle = (id) => {
     setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));

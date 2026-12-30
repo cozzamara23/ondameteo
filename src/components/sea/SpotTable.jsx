@@ -102,15 +102,11 @@ function Table({ slots }) {
 }
 
 // Riquadro a scomparsa: i dati si scaricano solo quando lo si apre.
-export default function SpotTable({ id, anchorStyle, placeId }) {
+// La località scelta sta nella pagina, così la usa anche il PDF.
+export default function SpotTable({ id, anchorStyle, spotId, onSpotChange }) {
   const { lang } = useT();
-  const initial = POPULAR_SPOTS.some((s) => s.id === placeId) ? placeId : POPULAR_SPOTS[0].id;
   const [open, setOpen] = useState(false);
-  const [spotId, setSpotId] = useState(initial);
   const [data, setData] = useState(null);
-
-  // Cambiando località in alto, il riquadro la segue.
-  useEffect(() => setSpotId(initial), [initial]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -168,7 +164,7 @@ export default function SpotTable({ id, anchorStyle, placeId }) {
             {tx("tab.place", null, lang)}
             <select
               value={spotId}
-              onChange={(e) => setSpotId(e.target.value)}
+              onChange={(e) => onSpotChange(e.target.value)}
               className="h-11 min-w-[180px] rounded-full border border-border bg-background px-4 text-base font-semibold text-foreground"
             >
               {POPULAR_SPOTS.map((s) => (

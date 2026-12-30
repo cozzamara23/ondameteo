@@ -348,6 +348,12 @@ function HomeContent() {
     return i > 0 ? i : 0;
   }, [report]);
 
+  // Località del riquadro "Vento e onde", usata anche nel PDF: segue quella scelta in alto.
+  const pageSpotId = POPULAR_SPOTS.some((s) => s.id === report?.place?.id) ? report.place.id : POPULAR_SPOTS[0].id;
+  const [tableSpotId, setTableSpotId] = useState(pageSpotId);
+  useEffect(() => setTableSpotId(pageSpotId), [pageSpotId]);
+  const tableSpot = POPULAR_SPOTS.find((s) => s.id === tableSpotId) || POPULAR_SPOTS[0];
+
   const navItems = [
     { id: "oggi", label: tx("nav.today", null, lang) },
     { id: "previsioni", label: tx("nav.forecast", null, lang) },
@@ -402,8 +408,8 @@ function HomeContent() {
                   ) : null}
                   <PdfExport
                     place={currentLabel}
-                    blocks={PDF_BLOCKS}
-                    data={{ report, narrative, eoltravel: noticeData.eoltravel }}
+                    blocks={PDF_BLOCKS.map((b) => (b.id === "tabella" ? { ...b, labelVars: { place: tableSpot.name } } : b))}
+                    data={{ report, narrative, eoltravel: noticeData.eoltravel, tableSpotId: tableSpot.id }}
                   />
                 </div>
               </div>
@@ -526,7 +532,7 @@ function HomeContent() {
 
             {/* I menu a scomparsa, con la stessa distanza tra uno e l'altro. */}
             <div id="settimana" className="space-y-4">
-              <SpotTable id="vento-onde" anchorStyle={anchor} placeId={report?.place?.id} />
+              <SpotTable id="vento-onde" anchorStyle={anchor} spotId={tableSpot.id} onSpotChange={setTableSpotId} />
               <WindfinderForecast
                 anchorStyle={anchor}
                 id="windfinder-lipari"

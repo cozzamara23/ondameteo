@@ -483,7 +483,7 @@ const D = {
   ],
   "blk.dati": [`Condizioni attuali`, `Current conditions`, `Aktuelle Bedingungen`, `Conditions actuelles`],
   "blk.aliscafi": [`Ultimi 3 avvisi Eoltravel (Telegram)`, `Latest 3 Eoltravel notices (Telegram)`, `Letzte 3 Eoltravel-Hinweise (Telegram)`, `3 derniers avis Eoltravel (Telegram)`],
-  "blk.tabella": [`Vento e onde ogni 3 ore (Lipari, Milazzo)`, `Wind and waves every 3 hours (Lipari, Milazzo)`, `Wind und Wellen alle 3 Stunden (Lipari, Milazzo)`, `Vent et vagues toutes les 3 h (Lipari, Milazzo)`],
+  "blk.tabella": [`Vento e onde ogni 3 ore ({place})`, `Wind and waves every 3 hours ({place})`, `Wind und Wellen alle 3 Stunden ({place})`, `Vent et vagues toutes les 3 h ({place})`],
   "blk.liberty": [
     `Avvisi Liberty Lines (Telegram)`,
     `Liberty Lines notices (Telegram)`,

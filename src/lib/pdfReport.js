@@ -100,8 +100,6 @@ const STATUS_TONE = { sospeso: "rose", confermato: "emerald", incerto: "amber", 
 // Nel PDF bastano le ultime comunicazioni: quelle più vecchie allungano solo il documento.
 const MAX_NOTICES = 3;
 
-// Tabella vento e onde ogni 3 ore: le due località del riquadro.
-const TABLE_SPOTS = ["lipari", "milazzo"];
 const TYPES = ["aliscafo", "nave", "misto", "generale"];
 
 // Messaggi promozionali o di eventi: non servono a chi viaggia, li tolgo dal PDF.
@@ -167,7 +165,7 @@ function splitPost(post) {
   return { title: lines[0], body: lines.slice(1).join("\n") };
 }
 
-export async function buildReportPdf({ report, narrative, eoltravel, place, selected = [] }) {
+export async function buildReportPdf({ report, narrative, eoltravel, tableSpotId = "lipari", place, selected = [] }) {
   const { jsPDF } = await import("jspdf");
   const pdf = new jsPDF({ unit: "pt", format: "a4", orientation: "portrait" });
   const logo = await loadLogo();
@@ -683,9 +681,9 @@ export async function buildReportPdf({ report, narrative, eoltravel, place, sele
     y += 10;
   };
 
-  const windTables = (tables) => {
-    tables.forEach(spotTable);
-    if (tables.some((table) => table.slots.length)) paragraph(tx("tab.legend", null, lang), { size: 8, color: C.muted, gap: 0 });
+  const windTable = (table) => {
+    spotTable(table);
+    if (table.slots.length) paragraph(tx("tab.legend", null, lang), { size: 8, color: C.muted, gap: 0 });
   };
 
   // ---------- composizione ----------
@@ -705,9 +703,9 @@ export async function buildReportPdf({ report, narrative, eoltravel, place, sele
   }
 
   if (sel.has("tabella")) {
-    const tables = await Promise.all(TABLE_SPOTS.map(loadSpotTable));
+    const table = await loadSpotTable(tableSpotId);
     startGroup(tx("tab.title", null, lang));
-    windTables(tables);
+    windTable(table);
   }
 
   if (sel.has("aliscafi")) {
