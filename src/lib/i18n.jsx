@@ -55,42 +55,12 @@ const D = {
 
   // Installazione
   "install.button": [`Installa app`, `Install app`, `App installieren`, `Installer l'app`],
-  "install.aria": [`Installa l'app sul telefono`, `Install the app on your phone`, `App auf dem Handy installieren`, `Installer l'app sur le téléphone`],
   "install.title": [`Installa OndaMeteo`, `Install OndaMeteo`, `OndaMeteo installieren`, `Installer OndaMeteo`],
   "install.desc": [
     `Aggiungi l'app alla schermata Home: si apre a tutto schermo, come un'app vera.`,
     `Add the app to your home screen: it opens full screen, like a real app.`,
     `Füge die App zum Home-Bildschirm hinzu: Sie öffnet sich im Vollbild wie eine echte App.`,
     `Ajoutez l'app à l'écran d'accueil : elle s'ouvre en plein écran, comme une vraie app.`,
-  ],
-  "install.android1": [`Apri il menu ⋮ in alto a destra`, `Open the ⋮ menu at the top right`, `Öffne das Menü ⋮ oben rechts`, `Ouvrez le menu ⋮ en haut à droite`],
-  "install.android2": [
-    `Tocca “Installa app” o “Aggiungi a schermata Home”`,
-    `Tap “Install app” or “Add to Home screen”`,
-    `Tippe auf „App installieren“ oder „Zum Startbildschirm hinzufügen“`,
-    `Touchez « Installer l'application » ou « Ajouter à l'écran d'accueil »`,
-  ],
-  "install.iosTitle": [`iPhone e iPad · Safari`, `iPhone and iPad · Safari`, `iPhone und iPad · Safari`, `iPhone et iPad · Safari`],
-  "install.ios1": [`Tocca l'icona Condividi in basso`, `Tap the Share icon at the bottom`, `Tippe unten auf das Teilen-Symbol`, `Touchez l'icône Partager en bas`],
-  "install.ios2": [
-    `Scorri e scegli “Aggiungi a Home”`,
-    `Scroll and choose “Add to Home Screen”`,
-    `Scrolle und wähle „Zum Home-Bildschirm“`,
-    `Faites défiler et choisissez « Sur l'écran d'accueil »`,
-  ],
-  "install.deskTitle": [`Computer · Chrome`, `Computer · Chrome`, `Computer · Chrome`, `Ordinateur · Chrome`],
-  "install.desk1": [
-    `Clicca l'icona di installazione nella barra degli indirizzi`,
-    `Click the install icon in the address bar`,
-    `Klicke auf das Installationssymbol in der Adressleiste`,
-    `Cliquez sur l'icône d'installation dans la barre d'adresse`,
-  ],
-  "install.desk2": [`Conferma con “Installa”`, `Confirm with “Install”`, `Mit „Installieren“ bestätigen`, `Confirmez avec « Installer »`],
-  "install.note": [
-    `Su Safari l'installazione si fa dal menu Condividi; su Chrome compare anche un avviso automatico.`,
-    `On Safari you install from the Share menu; Chrome also shows an automatic prompt.`,
-    `In Safari installierst du über das Teilen-Menü; Chrome zeigt zusätzlich einen automatischen Hinweis.`,
-    `Sur Safari, l'installation se fait depuis le menu Partager ; sur Chrome, une invite automatique apparaît aussi.`,
   ],
 
   // Lingua

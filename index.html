@@ -8,6 +8,15 @@
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%images/logo.svg" />
     <link rel="apple-touch-icon" href="%BASE_URL%images/icon-192.png" />
     <meta name="description" content="Onde, vento e previsioni marine per le isole Eolie e Milazzo." />
+    <meta name="apple-mobile-web-app-title" content="OndaMeteo" />
+    <script>
+      // Il segnale "installabile" può arrivare prima che l'app sia pronta: lo tengo da parte.
+      window.addEventListener("beforeinstallprompt", function (event) {
+        event.preventDefault();
+        window.__installPrompt = event;
+        window.dispatchEvent(new Event("om-install-ready"));
+      });
+    </script>
     <title>OndaMeteo — Onde e meteo del mare</title>
   </head>
   <body>
