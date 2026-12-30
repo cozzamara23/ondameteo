@@ -353,9 +353,9 @@ function HomeContent() {
     { id: "previsioni", label: tx("nav.forecast", null, lang) },
     ...(showTravel ? [{ id: "corse", label: tx("nav.trips", null, lang) }] : []),
     { id: "onde", label: tx("nav.chart", null, lang) },
+    { id: "vento-onde", label: tx("nav.table", null, lang) },
     { id: "windfinder-lipari", label: "LIPARI" },
     { id: "windfinder-milazzo", label: "MILAZZO" },
-    { id: "vento-onde", label: tx("nav.table", null, lang) },
     { id: "traghetti", label: tx("nav.ferries", null, lang) },
   ];
   // Quando si salta a una sezione, il titolo non finisce sotto le barre fisse.
@@ -526,6 +526,7 @@ function HomeContent() {
 
             {/* I menu a scomparsa, con la stessa distanza tra uno e l'altro. */}
             <div id="settimana" className="space-y-4">
+              <SpotTable id="vento-onde" anchorStyle={anchor} placeId={report?.place?.id} />
               <WindfinderForecast
                 anchorStyle={anchor}
                 id="windfinder-lipari"
@@ -541,8 +542,6 @@ function HomeContent() {
                 name="Milazzo"
                 spot="milazzo_sicily_italy"
               />
-
-              <SpotTable id="vento-onde" anchorStyle={anchor} placeId={report?.place?.id} />
             </div>
 
             <section id="traghetti" style={anchor}>
