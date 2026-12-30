@@ -7,15 +7,18 @@ import {
   dayFullLabel,
   dayLabel,
   dirLabel,
+  douglas,
+  douglasLabel,
   fmt,
   hourLabel,
   kmh,
   seaRating,
-  waveLabel,
   weatherInfo,
 } from "@/lib/seaFormat";
 import { addDays, departuresForDay, isEolieArea, markBest } from "@/lib/travelAdvice";
 import { getLang, localeOf, meansLabel, stampLabel, tr } from "@/lib/i18n";
+import { tx } from "@/lib/i18n-extra";
+import { TABLE_SLOTS, loadSpotTable, waveTone, windTone } from "@/lib/spotTable";
 
 const A4_W = 595.28;
 const A4_H = 841.89;
@@ -94,6 +97,11 @@ async function loadLogo() {
 }
 
 const STATUS_TONE = { sospeso: "rose", confermato: "emerald", incerto: "amber", info: "slate" };
+// Nel PDF bastano le ultime comunicazioni: quelle più vecchie allungano solo il documento.
+const MAX_NOTICES = 3;
+
+// Tabella vento e onde ogni 3 ore: le due località del riquadro.
+const TABLE_SPOTS = ["lipari", "milazzo"];
 const TYPES = ["aliscafo", "nave", "misto", "generale"];
 
 // Messaggi promozionali o di eventi: non servono a chi viaggia, li tolgo dal PDF.
@@ -298,11 +306,33 @@ export async function buildReportPdf({ report, narrative, eoltravel, place, sele
     const bw = pdf.getTextWidth(big);
     font(15, "normal", C.muted);
     pdf.text("m", x + bw + 5, y + 64);
+
+    // Forza del mare (scala Douglas), accanto all'altezza dell'onda.
+    const force = douglas(current.waveHeight);
+    if (force != null) {
+      const fx = Math.max(x + 104, x + bw + 24);
+      font(7.5, "bold", C.muted);
+      pdf.text(clean(tx("sea.forceTitle", null, lang)).toUpperCase(), fx, y + 20);
+      font(46, "bold", C.fg);
+      pdf.text(String(force), fx, y + 64);
+      const nx = fx + pdf.getTextWidth(String(force)) + 5;
+      const nameW = M + 206 - nx;
+      const name = clean(douglasLabel(current.waveHeight));
+      let size = 10;
+      font(size, "bold", C.fg);
+      while (size > 6 && Math.max(...name.split(" ").map((w) => pdf.getTextWidth(w))) > nameW) {
+        size -= 0.5;
+        font(size, "bold", C.fg);
+      }
+      const nameLines = pdf.splitTextToSize(name, nameW);
+      nameLines.forEach((ln, i) => pdf.text(ln, nx, y + 64 - (nameLines.length - 1 - i) * (size + 1.5)));
+    }
+
     chip(t("fc.travel", { label: r.label }), x, y + 86, r.tone, { size: 8 });
 
     const bft = beaufortFull(current.windSpeed);
     const stats = [
-      [t("stat.sea"), waveLabel(current.waveHeight)],
+      [t("dial.caption"), dirLabel(current.waveDirection)],
       [t("stat.period"), `${fmt(current.wavePeriod, 1)} s`],
       [
         t("chart.swell"),
@@ -597,7 +627,10 @@ export async function buildReportPdf({ report, narrative, eoltravel, place, sele
   const localStamp = (iso, fallback) => (lang === "it" ? fallback : stampLabel(iso, fallback, lang));
 
   const feed = (title, data) => {
-    const items = (data?.items || []).filter((post) => !isPromo(post));
+    const items = (data?.items || [])
+      .filter((post) => !isPromo(post))
+      .sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || "")))
+      .slice(0, MAX_NOTICES);
     const updated = localStamp(data?.updatedAt || data?.items?.[0]?.publishedAt, data?.updatedLabel);
     sectionTitle(title, data?.updatedLabel ? t("tg.lastMsg", { t: updated }) : t("tg.channel"));
     if (!items.length) {
@@ -630,6 +663,91 @@ export async function buildReportPdf({ report, narrative, eoltravel, place, sele
     });
   };
 
+  // ---------- 8. vento e onde ogni 3 ore ----------
+  // Freccia che punta verso dove vanno vento e onde, come nelle tabelle dei bollettini.
+  const arrow = (cx, cy, from, color) => {
+    if (from == null || Number.isNaN(Number(from))) return;
+    const a = ((Number(from) + 180) * Math.PI) / 180;
+    const at = (along, side) => [
+      cx + Math.sin(a) * along + Math.cos(a) * side,
+      cy - Math.cos(a) * along + Math.sin(a) * side,
+    ];
+    pdf.setFillColor(...color);
+    pdf.triangle(...at(5, 0), ...at(-4, 3.2), ...at(-4, -3.2), "F");
+  };
+
+  const spotTable = ({ name, slots, source }) => {
+    const labelW = 95;
+    const rowH = 15;
+    const colW = (W - labelW) / TABLE_SLOTS;
+    ensure(40 + rowH * 11);
+    sectionTitle(name, source);
+    if (!slots.length) {
+      paragraph(tx("tab.none", null, lang), { size: 9.5, color: C.muted });
+      return;
+    }
+    const x0 = M + labelW;
+    const top = y;
+
+    // Giorni: il nome sta sopra le sue colonne, se c'è spazio.
+    const days = [];
+    slots.forEach((s, i) => {
+      const date = String(s.time).slice(0, 10);
+      if (days.at(-1)?.date === date) days.at(-1).n += 1;
+      else days.push({ date, i, n: 1 });
+    });
+    days.forEach(({ date, i, n }) => {
+      const room = n * colW - 4;
+      const long = clean(`${dayFullLabel(date)} ${dateLabel(date)}`);
+      const short = clean(`${dayLabel(date)} ${dateLabel(date)}`);
+      font(8.5, "bold", C.fg);
+      const label = [long, short].find((l) => pdf.getTextWidth(l) <= room);
+      if (label) pdf.text(label, x0 + i * colW + 3, y + 10.5);
+    });
+    y += rowH;
+
+    const number = (v, digits) => (v == null || Number.isNaN(Number(v)) ? "-" : clean(fmt(v, digits)));
+    const rows = [
+      { label: tx("tab.hour", null, lang), text: (s) => String(s.time).slice(11, 13), style: "bold" },
+      { label: tx("tab.windDir", null, lang), arrow: (s) => s.windDirection, color: C.fg },
+      { label: `${t("stat.wind")} (km/h)`, text: (s) => number(kmh(s.windSpeed), 0), tone: (s) => s.windSpeed != null && windTone(s.windSpeed) },
+      { label: `${t("om.gustsLabel")} (km/h)`, text: (s) => number(kmh(s.windGusts), 0), tone: (s) => s.windGusts != null && windTone(s.windGusts) },
+      { label: tx("tab.waveDir", null, lang), arrow: (s) => s.waveDirection, color: C.wave },
+      { label: `${tx("tab.wave", null, lang)} (m)`, text: (s) => number(s.waveHeight, 1), tone: (s) => s.waveHeight != null && waveTone(s.waveHeight), style: "bold" },
+      { label: `${t("stat.period")} (s)`, text: (s) => number(s.wavePeriod, 0) },
+      { label: `${tx("om.rain", null, lang)} (mm)`, text: (s) => (s.rain > 0 ? number(s.rain, 1) : s.rain == null ? "-" : "0") },
+      { label: `${t("stat.air")} (°C)`, text: (s) => number(s.airTemp, 0) },
+    ].filter((row) => row.arrow || slots.some((s) => row.text(s) !== "-"));
+
+    rows.forEach((row) => {
+      font(8, "normal", C.muted);
+      pdf.text(fit(row.label, labelW - 6), M, y + 10.5);
+      slots.forEach((s, i) => {
+        const cx = x0 + i * colW + colW / 2;
+        if (row.arrow) {
+          arrow(cx, y + rowH / 2, row.arrow(s), row.color);
+          return;
+        }
+        const tone = row.tone && TONE[row.tone(s)];
+        if (tone) {
+          pdf.setFillColor(...tone.bg);
+          pdf.rect(x0 + i * colW + 0.4, y + 1, colW - 0.8, rowH - 2, "F");
+        }
+        font(7.5, row.style || "normal", tone ? tone.fg : C.fg);
+        pdf.text(row.text(s), cx, y + 10.2, { align: "center" });
+      });
+      y += rowH;
+      line(M, y, M + W, y, C.border, 0.3);
+    });
+    days.slice(1).forEach(({ i }) => line(x0 + i * colW, top, x0 + i * colW, y, C.muted, 0.6));
+    y += 10;
+  };
+
+  const windTables = (tables) => {
+    tables.forEach(spotTable);
+    if (tables.some((table) => table.slots.length)) paragraph(tx("tab.legend", null, lang), { size: 8, color: C.muted, gap: 0 });
+  };
+
   // ---------- composizione ----------
   const g1 = ["onde", "grafico", "previsione", "giorni"].filter((id) => sel.has(id));
   if (g1.length) {
@@ -645,6 +763,12 @@ export async function buildReportPdf({ report, narrative, eoltravel, place, sele
     startGroup(travel ? t("tp.title") : t("blk.dati"));
     if (travel) departures();
     if (sel.has("dati")) extras();
+  }
+
+  if (sel.has("tabella")) {
+    const tables = await Promise.all(TABLE_SPOTS.map(loadSpotTable));
+    startGroup(tx("tab.title", null, lang));
+    windTables(tables);
   }
 
   if (sel.has("aliscafi")) {

@@ -7,6 +7,7 @@ import HeroWave from "@/components/sea/HeroWave";
 import WaveChart from "@/components/sea/WaveChart";
 import ForecastNarrative from "@/components/sea/ForecastNarrative";
 import OceanMetrics from "@/components/sea/OceanMetrics";
+import SpotTable from "@/components/sea/SpotTable";
 import WindfinderForecast from "@/components/sea/WindfinderForecast";
 import OpenMeteoComparison from "@/components/sea/OpenMeteoComparison";
 import PdfExport from "@/components/sea/PdfExport";
@@ -38,6 +39,7 @@ const PDF_BLOCKS = [
   { id: "giorni", labelKey: "blk.giorni" },
   { id: "partenze", labelKey: "blk.partenze" },
   { id: "dati", labelKey: "blk.dati", defaultOn: false },
+  { id: "tabella", labelKey: "blk.tabella", defaultOn: false },
   { id: "aliscafi", labelKey: "blk.aliscafi" },
 ];
 
@@ -373,6 +375,7 @@ function HomeContent() {
     { id: "onde", label: tx("nav.chart", null, lang) },
     { id: "windfinder-lipari", label: "LIPARI" },
     { id: "windfinder-milazzo", label: "MILAZZO" },
+    { id: "vento-onde", label: tx("nav.table", null, lang) },
     { id: "meteo-11-giorni", label: "OPEN-METEO" },
     { id: "traghetti", label: tx("nav.ferries", null, lang) },
   ];
@@ -542,7 +545,7 @@ function HomeContent() {
               <WaveChart hourly={report?.hourly || []} from={startIndex} />
             </div>
 
-            {/* I tre menu a scomparsa, con la stessa distanza tra uno e l'altro. */}
+            {/* I menu a scomparsa, con la stessa distanza tra uno e l'altro. */}
             <div id="settimana" data-pdf-block="giorni" className="space-y-4">
               <WindfinderForecast
                 anchorStyle={anchor}
@@ -559,6 +562,8 @@ function HomeContent() {
                 name="Milazzo"
                 spot="milazzo_sicily_italy"
               />
+
+              <SpotTable id="vento-onde" anchorStyle={anchor} placeId={report?.place?.id} />
 
             {openMeteo?.hourly?.time?.length ? (
               <section id="meteo-11-giorni" style={anchor} className="scroll-mt-8">
