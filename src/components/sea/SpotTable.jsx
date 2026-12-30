@@ -25,6 +25,9 @@ function Table({ slots }) {
     if (days.at(-1)?.date === date) days.at(-1).n += 1;
     else days.push({ date, n: 1 });
   });
+  // A giorni alterni cambia lo sfondo delle colonne, così il passaggio si vede subito.
+  const dayOf = slots.map((s) => days.findIndex((d) => d.date === String(s.time).slice(0, 10)));
+  const shade = (i) => (dayOf[i] % 2 ? "bg-[#E6EDEC]" : "");
   const firstOfDay = (i) => i > 0 && String(slots[i].time).slice(0, 10) !== String(slots[i - 1].time).slice(0, 10);
 
   const rows = [
@@ -39,11 +42,12 @@ function Table({ slots }) {
   ].filter((row) => row.arrow || slots.some((s) => row.value(s) !== "-"));
 
   const head = "sticky left-0 z-10 bg-card pr-3 text-left text-xs font-medium text-muted-foreground";
-  const edge = (i) => (firstOfDay(i) ? "border-l border-l-foreground/40" : "");
+  const rule = "border-b border-b-border";
+  const edge = (i) => `${rule} ${firstOfDay(i) ? "border-l-[3px] border-l-[#0e5e63]" : ""}`;
 
   return (
     <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label={tx("tab.title", null, lang)}>
-      <table className="w-full min-w-[960px] border-collapse text-center text-[13px] tnum">
+      <table className="w-full min-w-[960px] border-separate border-spacing-0 text-center text-[13px] tnum">
         <thead>
           <tr>
             <td className={`${head} w-[124px] min-w-[124px]`} />
@@ -52,18 +56,18 @@ function Table({ slots }) {
                 key={date}
                 scope="colgroup"
                 colSpan={n}
-                className={`whitespace-nowrap px-1.5 pb-1 text-left text-sm font-semibold text-foreground ${i ? "border-l border-l-foreground/40" : ""}`}
+                className={`h-9 whitespace-nowrap px-2 text-left text-sm font-semibold text-white ${i % 2 ? "bg-[#3b7f84]" : "bg-[#0e5e63]"} ${i ? "border-l-[3px] border-l-card" : ""}`}
               >
                 <span className="sticky left-[130px] inline-block">
-                  {n > 3 ? dayFullLabel(date) : n > 1 ? dayLabel(date) : ""} {n > 1 ? dateLabel(date) : ""}
+                  {n > 3 ? dayFullLabel(date) : dayLabel(date)} {n > 1 ? dateLabel(date) : ""}
                 </span>
               </th>
             ))}
           </tr>
-          <tr className="border-b border-border">
-            <th scope="row" className={head}>{tx("tab.hour", null, lang)}</th>
+          <tr>
+            <th scope="row" className={`${head} ${rule}`}>{tx("tab.hour", null, lang)}</th>
             {slots.map((s, i) => (
-              <th key={s.time} scope="col" className={`h-8 font-semibold text-foreground ${edge(i)}`}>
+              <th key={s.time} scope="col" className={`h-8 font-semibold text-foreground ${shade(i)} ${edge(i)}`}>
                 {String(s.time).slice(11, 13)}
               </th>
             ))}
@@ -71,8 +75,8 @@ function Table({ slots }) {
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={row.id} className="border-b border-border">
-              <th scope="row" className={head}>
+            <tr key={row.id}>
+              <th scope="row" className={`${head} ${rule}`}>
                 {row.label}
                 {row.unit ? <span className="opacity-75"> ({row.unit})</span> : null}
               </th>
@@ -80,7 +84,7 @@ function Table({ slots }) {
                 if (row.arrow) {
                   const from = row.arrow(s);
                   return (
-                    <td key={s.time} className={`h-8 ${edge(i)}`} title={has(from) ? dirLabel(from) : undefined}>
+                    <td key={s.time} className={`h-8 ${shade(i)} ${edge(i)}`} title={has(from) ? dirLabel(from) : undefined}>
                       <WaveArrow direction={from} size={17} className={`mx-auto ${row.color}`} />
                       <span className="sr-only">{dirLabel(from)}</span>
                     </td>
@@ -88,7 +92,7 @@ function Table({ slots }) {
                 }
                 const tone = row.tone?.(s);
                 return (
-                  <td key={s.time} className={`h-8 ${edge(i)} ${tone ? CELL[tone] : "text-foreground"} ${row.bold ? "font-semibold" : ""}`}>
+                  <td key={s.time} className={`h-8 ${edge(i)} ${tone ? CELL[tone] : `text-foreground ${shade(i)}`} ${row.bold ? "font-semibold" : ""}`}>
                     {row.value(s)}
                   </td>
                 );

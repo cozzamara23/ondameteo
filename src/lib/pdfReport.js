@@ -43,6 +43,9 @@ const C = {
   swell: [122, 170, 160],
   todayRow: [232, 240, 243],
   best: [221, 238, 228],
+  dayBand1: [14, 94, 99],
+  dayBand2: [59, 127, 132],
+  dayShade: [228, 234, 232],
 };
 
 const TONE = {
@@ -627,23 +630,6 @@ export async function buildReportPdf({ report, narrative, eoltravel, tableSpotId
     const x0 = M + labelW;
     const top = y;
 
-    // Giorni: il nome sta sopra le sue colonne, se c'è spazio.
-    const days = [];
-    slots.forEach((s, i) => {
-      const date = String(s.time).slice(0, 10);
-      if (days.at(-1)?.date === date) days.at(-1).n += 1;
-      else days.push({ date, i, n: 1 });
-    });
-    days.forEach(({ date, i, n }) => {
-      const room = n * colW - 4;
-      const long = clean(`${dayFullLabel(date)} ${dateLabel(date)}`);
-      const short = clean(`${dayLabel(date)} ${dateLabel(date)}`);
-      font(8.5, "bold", C.fg);
-      const label = [long, short].find((l) => pdf.getTextWidth(l) <= room);
-      if (label) pdf.text(label, x0 + i * colW + 3, y + 10.5);
-    });
-    y += rowH;
-
     const number = (v, digits) => (v == null || Number.isNaN(Number(v)) ? "-" : clean(fmt(v, digits)));
     const rows = [
       { label: tx("tab.hour", null, lang), text: (s) => String(s.time).slice(11, 13), style: "bold" },
@@ -656,6 +642,34 @@ export async function buildReportPdf({ report, narrative, eoltravel, tableSpotId
       { label: `${tx("om.rain", null, lang)} (mm)`, text: (s) => (s.rain > 0 ? number(s.rain, 1) : s.rain == null ? "-" : "0") },
       { label: `${t("stat.air")} (°C)`, text: (s) => number(s.airTemp, 0) },
     ].filter((row) => row.arrow || slots.some((s) => row.text(s) !== "-"));
+
+    // Giorni: il nome sta sopra le sue colonne, se c'è spazio.
+    const days = [];
+    slots.forEach((s, i) => {
+      const date = String(s.time).slice(0, 10);
+      if (days.at(-1)?.date === date) days.at(-1).n += 1;
+      else days.push({ date, i, n: 1 });
+    });
+    // Fascia colorata per ogni giorno e sfondo alternato, per far risaltare il cambio di data.
+    days.forEach(({ date, i, n }, k) => {
+      const room = n * colW - 6;
+      if (k % 2) {
+        pdf.setFillColor(...C.dayShade);
+        pdf.rect(x0 + i * colW, y + rowH, n * colW, rowH * rows.length, "F");
+      }
+      pdf.setFillColor(...(k % 2 ? C.dayBand2 : C.dayBand1));
+      pdf.rect(x0 + i * colW + (k ? 0.8 : 0), y, n * colW - (k ? 0.8 : 0), rowH - 1, "F");
+      const long = clean(`${dayFullLabel(date)} ${dateLabel(date)}`);
+      const short = clean(`${dayLabel(date)} ${dateLabel(date)}`);
+      font(8.5, "bold", [255, 255, 255]);
+      let label = [long, short].find((l) => pdf.getTextWidth(l) <= room);
+      if (!label) {
+        font(6.5, "bold", [255, 255, 255]);
+        label = clean(dayLabel(date));
+      }
+      pdf.text(label, x0 + i * colW + 4, y + 10);
+    });
+    y += rowH;
 
     rows.forEach((row) => {
       font(8, "normal", C.muted);
@@ -677,7 +691,7 @@ export async function buildReportPdf({ report, narrative, eoltravel, tableSpotId
       y += rowH;
       line(M, y, M + W, y, C.border, 0.3);
     });
-    days.slice(1).forEach(({ i }) => line(x0 + i * colW, top, x0 + i * colW, y, C.muted, 0.6));
+    days.slice(1).forEach(({ i }) => line(x0 + i * colW, top + rowH, x0 + i * colW, y, C.dayBand1, 1.6));
     y += 10;
   };
 
