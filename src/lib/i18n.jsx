@@ -275,10 +275,10 @@ const D = {
   "tg.title": [`Traghetti e aliscafi`, `Ferries and hydrofoils`, `Fähren und Tragflügelboote`, `Ferries et hydroglisseurs`],
   "tg.live": [`Aggiornamenti Telegram live`, `Live Telegram updates`, `Live-Updates von Telegram`, `Mises à jour Telegram en direct`],
   "tg.note": [
-    `In questa versione gli avvisi non vengono acquisiti automaticamente. Apri i canali delle compagnie e verifica sempre orari e cancellazioni prima di partire.`,
-    `Notices are not fetched automatically in this version. Open the operators' channels and always verify timetables and cancellations before travelling.`,
-    `In dieser Version werden Hinweise nicht automatisch abgerufen. Öffne die Kanäle der Betreiber und prüfe Fahrpläne und Ausfälle vor der Abfahrt.`,
-    `Dans cette version, les avis ne sont pas récupérés automatiquement. Consultez les canaux des compagnies et vérifiez les horaires et annulations avant le départ.`,
+    `Gli avvisi vengono acquisiti automaticamente dal canale Telegram e possono arrivare con qualche minuto di ritardo. Apri i canali delle compagnie e verifica sempre orari e cancellazioni prima di partire.`,
+    `Notices are fetched automatically from the Telegram channel and may arrive a few minutes late. Open the operators' channels and always verify timetables and cancellations before travelling.`,
+    `Hinweise werden automatisch aus dem Telegram-Kanal abgerufen und können einige Minuten verspätet erscheinen. Öffne die Kanäle der Betreiber und prüfe Fahrpläne und Ausfälle vor der Abfahrt.`,
+    `Les avis sont récupérés automatiquement depuis la chaîne Telegram et peuvent arriver avec quelques minutes de retard. Consultez les canaux des compagnies et vérifiez les horaires et annulations avant le départ.`,
   ],
   "tg.original": [
     ``,

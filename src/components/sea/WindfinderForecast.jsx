@@ -31,8 +31,14 @@ function WidgetFrame({ host, spot, name }) {
     // L'iframe ha la stessa origine (srcdoc): adatto l'altezza al contenuto del widget.
     const fit = () => {
       try {
-        const h = el.contentDocument?.documentElement?.scrollHeight;
-        if (h && h > 80) setHeight(h + 8);
+        // Misuro il fondo del contenuto: scrollHeight non scende mai sotto l'altezza
+        // dell'iframe stesso e farebbe crescere lo spazio vuoto a ogni controllo.
+        const doc = el.contentDocument;
+        const top = doc.body.getBoundingClientRect().top;
+        const h = Math.max(...[...doc.body.children].map((c) => c.getBoundingClientRect().bottom - top));
+        const root = doc.documentElement;
+        const bar = root.scrollWidth > root.clientWidth ? 16 : 0; // barra per scorrere di lato
+        if (h > 80) setHeight(Math.ceil(h) + bar);
       } catch {
         // altezza predefinita
       }
