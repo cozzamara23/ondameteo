@@ -9,7 +9,6 @@ import ForecastNarrative from "@/components/sea/ForecastNarrative";
 import OceanMetrics from "@/components/sea/OceanMetrics";
 import SpotTable from "@/components/sea/SpotTable";
 import WindfinderForecast from "@/components/sea/WindfinderForecast";
-import OpenMeteoComparison from "@/components/sea/OpenMeteoComparison";
 import PdfExport from "@/components/sea/PdfExport";
 import { fetchOpenMeteoLive, withOpenMeteoWaves } from "@/lib/openMeteoPrimary";
 import TravelPlanner from "@/components/sea/TravelPlanner";
@@ -36,7 +35,6 @@ const PDF_BLOCKS = [
   { id: "onde", labelKey: "blk.onde" },
   { id: "grafico", labelKey: "blk.grafico" },
   { id: "previsione", labelKey: "blk.previsione" },
-  { id: "giorni", labelKey: "blk.giorni" },
   { id: "partenze", labelKey: "blk.partenze" },
   { id: "dati", labelKey: "blk.dati", defaultOn: false },
   { id: "tabella", labelKey: "blk.tabella", defaultOn: false },
@@ -350,24 +348,6 @@ function HomeContent() {
     return i > 0 ? i : 0;
   }, [report]);
 
-  // Sezione settimana Open-Meteo: chiusa finché non la si apre (anche dal menu in alto).
-  const [weekOpen, setWeekOpen] = useState(false);
-  useEffect(() => {
-    const check = () => {
-      if (window.location.hash === "#meteo-11-giorni") setWeekOpen(true);
-    };
-    const onClick = (e) => {
-      if (e.target?.closest?.('a[href="#meteo-11-giorni"]')) setWeekOpen(true);
-    };
-    check();
-    window.addEventListener("hashchange", check);
-    document.addEventListener("click", onClick);
-    return () => {
-      window.removeEventListener("hashchange", check);
-      document.removeEventListener("click", onClick);
-    };
-  }, []);
-
   const navItems = [
     { id: "oggi", label: tx("nav.today", null, lang) },
     { id: "previsioni", label: tx("nav.forecast", null, lang) },
@@ -376,7 +356,6 @@ function HomeContent() {
     { id: "windfinder-lipari", label: "LIPARI" },
     { id: "windfinder-milazzo", label: "MILAZZO" },
     { id: "vento-onde", label: tx("nav.table", null, lang) },
-    { id: "meteo-11-giorni", label: "OPEN-METEO" },
     { id: "traghetti", label: tx("nav.ferries", null, lang) },
   ];
   // Quando si salta a una sezione, il titolo non finisce sotto le barre fisse.
@@ -546,7 +525,7 @@ function HomeContent() {
             </div>
 
             {/* I menu a scomparsa, con la stessa distanza tra uno e l'altro. */}
-            <div id="settimana" data-pdf-block="giorni" className="space-y-4">
+            <div id="settimana" className="space-y-4">
               <WindfinderForecast
                 anchorStyle={anchor}
                 id="windfinder-lipari"
@@ -564,34 +543,6 @@ function HomeContent() {
               />
 
               <SpotTable id="vento-onde" anchorStyle={anchor} placeId={report?.place?.id} />
-
-            {openMeteo?.hourly?.time?.length ? (
-              <section id="meteo-11-giorni" style={anchor} className="scroll-mt-8">
-                {/* Chiusa di default per non appesantire la pagina: si apre col tasto o dal menu OPEN-METEO. */}
-                <button
-                  type="button"
-                  onClick={() => setWeekOpen((v) => !v)}
-                  aria-expanded={weekOpen}
-                  aria-controls="meteo-7-giorni-contenuto"
-                  className="flex w-full items-center justify-between gap-4 rounded-[24px] border border-[#0b4f53] bg-[#0e5e63] px-4 py-4 text-left text-white shadow-sm transition-colors hover:bg-[#0b4f53] sm:px-5"
-                >
-                  <span>
-                    <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-white/75">Open-Meteo</span>
-                    <span className="mt-1 block font-display text-[clamp(1.35rem,2.4vw,1.9rem)] font-semibold tracking-tight text-white">{tx("week.title", null, lang)}</span>
-                    <span className="mt-1 block text-sm text-white/80">{tx("week.sub", null, lang)}</span>
-                  </span>
-                  <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#0e5e63]">
-                    {tx(weekOpen ? "ui.hide" : "ui.show", null, lang)}
-                    <ChevronDown className={`h-4 w-4 transition-transform ${weekOpen ? "rotate-180" : ""}`} aria-hidden="true" />
-                  </span>
-                </button>
-                {weekOpen ? (
-                  <div id="meteo-7-giorni-contenuto" className="mt-3 rounded-[24px] border border-border bg-card p-3 sm:p-5">
-                    <OpenMeteoComparison data={openMeteo} report={copernicusReport} />
-                  </div>
-                ) : null}
-              </section>
-            ) : null}
             </div>
 
             <section id="traghetti" style={anchor}>

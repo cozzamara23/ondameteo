@@ -84,8 +84,6 @@ const D = {
     "Les flèches indiquent où vont le vent et les vagues. Couleurs : vert = calme, bleu = bon, jaune = agité, rouge = difficile.",
   ],
   "wf.frame": ["Previsioni Windfinder per {name}", "Windfinder forecast for {name}", "Windfinder-Vorhersage für {name}", "Prévisions Windfinder pour {name}"],
-  "week.title": ["Previsioni della settimana", "This week's forecast", "Vorhersage für die Woche", "Prévisions de la semaine"],
-  "week.sub": ["Mare e meteo fino a 7 giorni · con il confronto Copernicus", "Sea and weather up to 7 days · with Copernicus comparison", "Meer und Wetter bis zu 7 Tage · mit Copernicus-Vergleich", "Mer et météo jusqu'à 7 jours · avec la comparaison Copernicus"],
   "om.kicker": ["Meteo e mare · aggiornamento indipendente", "Weather and sea · independent update", "Wetter und Meer · unabhängige Aktualisierung", "Météo et mer · mise à jour indépendante"],
   "om.title": ["Previsioni prossimi 7 giorni", "Forecast for the next 7 days", "Vorhersage für die nächsten 7 Tage", "Prévisions des 7 prochains jours"],
   "om.intro": ["Tutto quello che serve per leggere il tempo e il mare: pioggia, ore di sole, vento, raffiche e altezza delle onde, giorno per giorno.", "Everything you need to read the weather and the sea: rain, sunshine hours, wind, gusts and wave height, day by day.", "Alles, was du brauchst, um Wetter und Meer einzuschätzen: Regen, Sonnenstunden, Wind, Böen und Wellenhöhe, Tag für Tag.", "Tout ce qu'il faut pour lire le temps et la mer : pluie, heures de soleil, vent, rafales et hauteur des vagues, jour par jour."],

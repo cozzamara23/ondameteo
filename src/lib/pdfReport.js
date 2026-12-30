@@ -444,67 +444,7 @@ export async function buildReportPdf({ report, narrative, eoltravel, place, sele
       .forEach((p) => paragraph(p, { size: 9.5, lh: 1.36, gap: 5 }));
   };
 
-  // ---------- 4. prossimi 7 giorni ----------
-  const week = () => {
-    const daily = (report?.daily || []).slice(0, 7);
-    if (!daily.length) return;
-    sectionTitle(t("wk.title"), t("wk.sub"));
-    // Se lo spazio rimasto basta quasi, stringo le righe invece di mandare la tabella a pagina nuova.
-    let rowH = 20;
-    const room = BOTTOM - y - 16;
-    if (room < rowH * daily.length && room >= 15 * daily.length) rowH = Math.floor(room / daily.length);
-    ensure(16 + rowH * daily.length);
-
-    const cols = [
-      [t("wk.day"), 70],
-      [t("wk.weather"), 88],
-      [t("wk.maxWave"), 56],
-      [t("stat.period"), 48],
-      [t("stat.wind"), 74],
-      [t("stat.air"), 56],
-      [t("stat.water"), 42],
-      [t("wk.forTravel"), W - 434],
-    ];
-    font(7, "bold", C.muted);
-    let cx = M;
-    cols.forEach(([label, w]) => {
-      pdf.text(fit(clean(label).toUpperCase(), w - 6), cx + 4, y + 9);
-      cx += w;
-    });
-    y += 14;
-    line(M, y, M + W, y, C.border, 0.6);
-
-    const base = Math.round(rowH / 2 + 3.5);
-    daily.forEach((d, i) => {
-      ensure(rowH);
-      if (i === 0) {
-        pdf.setFillColor(...C.todayRow);
-        pdf.rect(M, y, W, rowH, "F");
-      }
-      const r = seaRating({ waveHeight: d.waveHeightMax, windSpeed: d.windMax });
-      const cells = [
-        [`${dayLabel(d.date)} ${dateLabel(d.date)}`, "bold"],
-        [weatherInfo(d.weatherCode).label, "normal"],
-        [`${fmt(d.waveHeightMax, 1)} m`, "bold"],
-        [`${fmt(d.wavePeriodMax, 1)} s`, "normal"],
-        [`${kmhText(d.windMax)} ${d.windDirection != null ? dirLabel(d.windDirection) : ""}`, "normal"],
-        [`${fmt(d.airMin, 0)}° / ${fmt(d.airMax, 0)}°`, "normal"],
-        [`${fmt(d.waterMax, 0)}°`, "normal"],
-      ];
-      let x = M;
-      cells.forEach(([text, style], c) => {
-        font(9, style, C.fg);
-        pdf.text(fit(text, cols[c][1] - 6), x + 4, y + base);
-        x += cols[c][1];
-      });
-      if (r.level != null) chip(r.label, x + 4, y + base, r.tone, { size: 7.5 });
-      y += rowH;
-      line(M, y, M + W, y, C.border, 0.4);
-    });
-    y += 4;
-  };
-
-  // ---------- 5. quando partire ----------
+  // ---------- 4. quando partire ----------
   const canTravel = isEolieArea(report?.place) && current.waveHeight != null;
 
   const departures = () => {
@@ -588,7 +528,7 @@ export async function buildReportPdf({ report, narrative, eoltravel, place, sele
     paragraph(`${t("tp.foot")}${t("tp.subjectToChange")}`, { size: 8, color: C.muted, gap: 2 });
   };
 
-  // ---------- 6. condizioni attuali ----------
+  // ---------- 5. condizioni attuali ----------
   const extras = () => {
     const sunset = report?.daily?.[0]?.sunset;
     sectionTitle(t("blk.dati"));
@@ -623,7 +563,7 @@ export async function buildReportPdf({ report, narrative, eoltravel, place, sele
     }
   };
 
-  // ---------- 7. avvisi Telegram ----------
+  // ---------- 6. avvisi Telegram ----------
   const localStamp = (iso, fallback) => (lang === "it" ? fallback : stampLabel(iso, fallback, lang));
 
   const feed = (title, data) => {
@@ -663,7 +603,7 @@ export async function buildReportPdf({ report, narrative, eoltravel, place, sele
     });
   };
 
-  // ---------- 8. vento e onde ogni 3 ore ----------
+  // ---------- 7. vento e onde ogni 3 ore ----------
   // Freccia che punta verso dove vanno vento e onde, come nelle tabelle dei bollettini.
   const arrow = (cx, cy, from, color) => {
     if (from == null || Number.isNaN(Number(from))) return;
@@ -749,13 +689,12 @@ export async function buildReportPdf({ report, narrative, eoltravel, place, sele
   };
 
   // ---------- composizione ----------
-  const g1 = ["onde", "grafico", "previsione", "giorni"].filter((id) => sel.has(id));
+  const g1 = ["onde", "grafico", "previsione"].filter((id) => sel.has(id));
   if (g1.length) {
     startGroup(t("fc.title"));
     if (sel.has("onde")) hero();
     if (sel.has("grafico")) chart();
     if (sel.has("previsione")) forecast();
-    if (sel.has("giorni")) week();
   }
 
   const travel = sel.has("partenze") && canTravel;

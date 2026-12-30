@@ -415,10 +415,10 @@ const D = {
   // PDF
   "pdf.aria": [`Condividi la pagina in PDF`, `Share the page as PDF`, `Seite als PDF teilen`, `Partager la page en PDF`],
   "pdf.desc": [
-    `Prima pagina: altezza onda, grafico, previsioni e 7 giorni. Poi le corse consigliate e, in fondo, gli avvisi Telegram dei traghetti.`,
-    `First page: wave height, chart, forecast and 7 days. Then the recommended sailings and, at the end, the ferry notices from Telegram.`,
-    `Erste Seite: Wellenhöhe, Diagramm, Vorhersage und 7 Tage. Danach die empfohlenen Verbindungen und am Ende die Telegram-Hinweise der Fähren.`,
-    `Première page : hauteur des vagues, graphique, prévisions et 7 jours. Ensuite les traversées conseillées et, à la fin, les avis Telegram des ferries.`,
+    `Prima pagina: altezza onda, grafico e previsioni. Poi le corse consigliate e, in fondo, gli avvisi Telegram dei traghetti.`,
+    `First page: wave height, chart and forecast. Then the recommended sailings and, at the end, the ferry notices from Telegram.`,
+    `Erste Seite: Wellenhöhe, Diagramm und Vorhersage. Danach die empfohlenen Verbindungen und am Ende die Telegram-Hinweise der Fähren.`,
+    `Première page : hauteur des vagues, graphique et prévisions. Ensuite les traversées conseillées et, à la fin, les avis Telegram des ferries.`,
   ],
   "pdf.sections": [`Sezioni`, `Sections`, `Abschnitte`, `Sections`],
   "pdf.generate": [`Genera PDF`, `Create PDF`, `PDF erstellen`, `Créer le PDF`],
@@ -475,7 +475,6 @@ const D = {
   "blk.onde": [`Altezza onda`, `Wave height`, `Wellenhöhe`, `Hauteur des vagues`],
   "blk.grafico": [`Grafico onde 24 ore`, `24-hour wave chart`, `Wellendiagramm 24 Stunden`, `Graphique des vagues sur 24 h`],
   "blk.previsione": [`Previsioni`, `Forecast`, `Vorhersage`, `Prévisions`],
-  "blk.giorni": [`Previsioni 7 giorni`, `7-day forecast`, `7-Tage-Vorhersage`, `Prévisions sur 7 jours`],
   "blk.partenze": [
     `Quando partire (corse consigliate)`,
     `When to leave (recommended sailings)`,
