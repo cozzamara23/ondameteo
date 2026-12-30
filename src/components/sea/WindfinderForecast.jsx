@@ -7,6 +7,9 @@ import { tx } from "@/lib/i18n-extra";
 // che in una pagina già caricata non funziona: per questo vive in un iframe tutto suo.
 const PARAMS = "unit_wave=m&unit_rain=mm&unit_temperature=c&unit_wind=kmh&unit_pressure=hPa&days=3&show_day=0";
 
+// Windfinder ha un sito per ogni lingua: il riquadro segue quella scelta nella pagina.
+const HOSTS = { it: "it.windfinder.com", en: "www.windfinder.com", de: "de.windfinder.com", fr: "fr.windfinder.com" };
+
 function srcDoc({ host, spot, name }) {
   const utm = "utm_source=forecast&utm_medium=web&utm_campaign=homepageweather";
   return `<!doctype html><html><head><meta charset="utf-8"><base target="_blank">
@@ -56,7 +59,7 @@ function WidgetFrame({ host, spot, name }) {
 }
 
 // Sezione a scomparsa, chiusa di default: il widget si carica solo quando la si apre.
-export default function WindfinderForecast({ titleKey, name, spot, host = "www.windfinder.com", id, anchorStyle }) {
+export default function WindfinderForecast({ titleKey, name, spot, id, anchorStyle }) {
   const { lang } = useT();
   const [open, setOpen] = useState(false);
   // Dal menu in alto la sezione si apre da sola.
@@ -99,7 +102,7 @@ export default function WindfinderForecast({ titleKey, name, spot, host = "www.w
       </button>
       {open ? (
         <div id={contentId} className="mt-3 overflow-hidden rounded-[24px] border border-border bg-card p-2 sm:p-4">
-          <WidgetFrame host={host} spot={spot} name={name} />
+          <WidgetFrame key={lang} host={HOSTS[lang] || HOSTS.en} spot={spot} name={name} />
         </div>
       ) : null}
     </section>

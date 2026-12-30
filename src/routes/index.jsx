@@ -539,7 +539,6 @@ function HomeContent() {
                 titleKey="wf.liparTitle"
                 name="Pianoconte"
                 spot="pianoconte_sicily_italy"
-                host="it.windfinder.com"
               />
               <WindfinderForecast
                 anchorStyle={anchor}
@@ -578,7 +577,7 @@ function HomeContent() {
                         <p className="font-display text-xl font-semibold text-foreground">{channel.title}</p>
                         <p className="mt-1 text-xs text-muted-foreground">{channel.description}</p>
                       </div>
-                      <a href={channel.data.channelUrl || "https://t.me/eoltravel"} target="_blank" rel="noreferrer noopener" className="shrink-0 text-xs font-semibold text-accent underline underline-offset-4">Canale ↗</a>
+                      <a href={channel.data.channelUrl || "https://t.me/eoltravel"} target="_blank" rel="noreferrer noopener" className="shrink-0 text-xs font-semibold text-accent underline underline-offset-4">{t("tg.channel")} ↗</a>
                     </div>
                     <div className="divide-y divide-border">
                       {channel.data.items?.length ? channel.data.items.slice(0, 6).map((post, index) => {
