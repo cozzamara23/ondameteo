@@ -1,5 +1,5 @@
 // Vento e onde ogni 3 ore per 3 giorni: dati usati dal riquadro in pagina e dal PDF.
-import { fetchOpenMeteoLive } from "@/lib/openMeteoPrimary";
+import { fetchOpenMeteoLive, withOpenMeteoWaves } from "@/lib/openMeteoPrimary";
 import { POPULAR_SPOTS } from "@/lib/seaDefaults";
 
 export const TABLE_SLOTS = 24; // 3 giorni
@@ -63,10 +63,19 @@ export async function loadSpotTable(id) {
     return { name: spot.name, slots: toSlots(hourly), source: "Open-Meteo" };
   } catch (e) {
     try {
-      const res = await fetch(`${import.meta.env.BASE_URL}forecasts/${id}.json`, { cache: "no-cache" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const saved = await res.json();
-      return { name: spot?.name || id, slots: toSlots(saved.hourly || []), source: "Copernicus Marine · MET Norway" };
+      const read = async (path) => {
+        const res = await fetch(`${import.meta.env.BASE_URL}forecasts/${path}${id}.json`, { cache: "no-cache" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      };
+      // Stesse onde Open-Meteo mostrate nel resto della pagina: Copernicus solo dove mancano.
+      const [saved, waves] = await Promise.all([read(""), read("open-meteo/").catch(() => null)]);
+      const report = withOpenMeteoWaves(saved, waves);
+      return {
+        name: spot?.name || id,
+        slots: toSlots(report.hourly || []),
+        source: `${waves ? "Open-Meteo" : "Copernicus Marine"} · MET Norway`,
+      };
     } catch (e2) {
       return { name: spot?.name || id, slots: [], source: "" };
     }
