@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2027-01-01T17:44:52.995943+00:00",
+  "updatedAt": "2027-01-01T17:59:59.031674+00:00",
   "items": [
+    {
+      "id": "13122",
+      "headline": "ALISCAFI: *DOMANI* PARTENZA PER MESSINA E REGGIO ",
+      "text": "ALISCAFI: *DOMANI* PARTENZA PER MESSINA E REGGIO \n\n🟡 con riserva scalo di Rinella \n\nQuindi:\n\n- 5:30 da S.M. Salina\n- 5:45 da Rinella 🟡 \n- 6:20 da Lipari\n- 6:35 da Vulcano\nper Messina e Reggio",
+      "publishedAt": "2027-01-01T17:49:05+00:00",
+      "url": "https://t.me/eoltravel/13122"
+    },
     {
       "id": "13121",
       "headline": "ALISCAFI ",
@@ -79,13 +86,6 @@
       "text": "ALISCAFI \n\n14:00 da Milazzo (15:05 da Lipari) \n🟡 con riserva per Ginostra e Stromboli\n\nQuindi:\n\n- 14:00 da Milazzo\n- 15:05 da Lipari\n- 15:40 da Panarea \nper Ginostra 🟡 \ne Stromboli 🟡 \n\n- 16:10 da Ginostra 🟡 \n- 16:30 da Stromboli 🟡 \n- 17:05 da Panarea \n- 17:40 da Lipari \n- 17:55 da Vulcano\nper Milazzo",
       "publishedAt": "2026-12-28T11:43:42+00:00",
       "url": "https://t.me/eoltravel/13109"
-    },
-    {
-      "id": "13108",
-      "headline": "ALISCAFI ",
-      "text": "ALISCAFI \n\n13:30 da Milazzo ( 14:45 da Lipari )\n🟡 con riserva per Filicudi e Alicudi\n\nQuindi:\n\n- 13:30 da Milazzo \n- 14:25 da Vulcano\n- 14:45 da Lipari\n- 15:10 da S.M. Salina\n- 15:25 da Rinella \n- 15:55 da Filicudi 🟡 \nper Alicudi 🟡 \n\n- 16:40 da Alicudi 🟡 \n- 17:15 da Filicudi 🟡 \n- 17:45 da Rinella \n- 18:00 da S.M. Salina\n- 18:40 da Lipari \n- 18:55 da Vulcano\nper Milazzo",
-      "publishedAt": "2026-12-28T11:42:43+00:00",
-      "url": "https://t.me/eoltravel/13108"
     }
   ]
 }
