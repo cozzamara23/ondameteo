@@ -1,8 +1,22 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2027-01-01T05:08:48.396114+00:00",
+  "updatedAt": "2027-01-01T05:23:54.465715+00:00",
   "items": [
+    {
+      "id": "13115",
+      "headline": "ALISCAFI ",
+      "text": "ALISCAFI \n\n6:40 da Lipari\n🟡 con riserva per Rinella\n\nQuindi:\n\n- 6:40 da Lipari\nper S.M. Salina e Rinella 🟡 \n\n- 7:20 da Rinella 🟡 \n- 7:35 da S.M. Salina\n- 8:10 da Lipari\n- 8:25 da Vulcano\nper Milazzo",
+      "publishedAt": "2027-01-01T05:21:45+00:00",
+      "url": "https://t.me/eoltravel/13115"
+    },
+    {
+      "id": "13114",
+      "headline": "ALISCAFI ",
+      "text": "ALISCAFI \n\n6:45 da Milazzo ( 8:00 da Lipari )\n❌ omette Filicudi e Alicudi\n\nQuindi:\n\n- 6:45 da Milazzo \n- 7:45 da Vulcano\n- 8:00 da Lipari \n- 8:35 da S.M. Salina\n- 8:50 da Rinella \n- 9:25 da Filicudi ❌ \nper Alicudi ❌ \n\n- 10:05 da Alicudi ❌ \n- 10:40 da Filicudi ❌ \n- 11:15 da Rinella \n- 11:50 da Lipari \n- 12:05 da da Vulcano\nper Milazzo",
+      "publishedAt": "2027-01-01T05:16:16+00:00",
+      "url": "https://t.me/eoltravel/13114"
+    },
     {
       "id": "13113",
       "headline": "ALISCAFI ",
@@ -72,20 +86,6 @@
       "text": "ALISCAFI \n\n7:30 da Milazzo ( 8:45 da Lipari )\n\n🟡 con riserva lo scalo di Ginostra\n\nQuindi:\n\n- 7:30 da Milazzo \n- 8:25 da Vulcano\n- 8:45 da Lipari \n- 9:15 da S.M. Salina\n- 9:50 da Panarea \n-10:20 da Ginostra 🟡 \nper Stromboli \n\n- 11:00 da Stromboli \n- 11:15 da Ginostra 🟡 \n- 11:45 da Panarea \n- 12:20 da S.M. Salina \n- 12:55 da Lipari \n- 13:10 da Vulcano\nper Milazzo",
       "publishedAt": "2026-12-27T05:56:47+00:00",
       "url": "https://t.me/eoltravel/13103"
-    },
-    {
-      "id": "13102",
-      "headline": "ALISCAFI ",
-      "text": "ALISCAFI \n\n5:45 da Milazzo \n🟡 riserva per Ginostra, Stromboli e Panarea\n\nQuindi:\n\n- 5:45 da Milazzo \nper Stromboli 🟡 , Ginostra 🟡  e Panarea\n\n- 7:15 da Stromboli 🟡 \n- 7:30 da Ginostra 🟡 \n- 8:00 da Panarea 🟡 \n- 8:35 da Lipari \n- 8:50 da Vulcano\nper Milazzo",
-      "publishedAt": "2026-12-27T05:12:30+00:00",
-      "url": "https://t.me/eoltravel/13102"
-    },
-    {
-      "id": "13101",
-      "headline": "🟢 ALISCAFI: CONFERMATA 19:15 DA MILAZZO ",
-      "text": "🟢 ALISCAFI: CONFERMATA 19:15 DA MILAZZO \n\n✅ Confermate quindi:\n\n- 19:15 da Milazzo \n- 20:10 da Vulcano\n- 20:25 da Lipari\nper S.M. Salina e Rinella\n\n- 21:00 da Rinella\n- 21:15 da S.M. Salina\nper Lipari\n\n🔹 INFO E PRENOTAZIONI LIBERTYLINES \n- 0909812448           \n- 3280318861 ( solo testo su telegram o whatsapp )",
-      "publishedAt": "2026-12-26T16:38:52+00:00",
-      "url": "https://t.me/eoltravel/13101"
     }
   ]
 }
