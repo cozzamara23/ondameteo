@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2027-01-01T12:42:36.314508+00:00",
+  "updatedAt": "2027-01-01T12:57:42.392221+00:00",
   "items": [
+    {
+      "id": "13121",
+      "headline": "ALISCAFI ",
+      "text": "ALISCAFI \n\n14:00 da Milazzo (15:05 da Lipari) \n❌ omesso scalo di Ginostra \n⚠️ estrema riserva scalo di Stromboli\n\nQuindi:\n\n- 14:00 da Milazzo\n- 15:05 da Lipari\n- 15:40 da Panarea \nper Ginostra ❌ \ne Stromboli ⚠️ \n\n- 16:10 da Ginostra ❌ \n- 16:30 da Stromboli ⚠️ \n- 17:05 da Panarea \n- 17:40 da Lipari \n- 17:55 da Vulcano\nper Milazzo",
+      "publishedAt": "2027-01-01T12:54:47+00:00",
+      "url": "https://t.me/eoltravel/13121"
+    },
     {
       "id": "13119",
       "headline": "ALISCAFI ",
@@ -79,13 +86,6 @@
       "text": "ALISCAFI \n\n13:30 da Milazzo ( 14:45 da Lipari )\n🟡 con riserva per Filicudi e Alicudi\n\nQuindi:\n\n- 13:30 da Milazzo \n- 14:25 da Vulcano\n- 14:45 da Lipari\n- 15:10 da S.M. Salina\n- 15:25 da Rinella \n- 15:55 da Filicudi 🟡 \nper Alicudi 🟡 \n\n- 16:40 da Alicudi 🟡 \n- 17:15 da Filicudi 🟡 \n- 17:45 da Rinella \n- 18:00 da S.M. Salina\n- 18:40 da Lipari \n- 18:55 da Vulcano\nper Milazzo",
       "publishedAt": "2026-12-28T11:42:43+00:00",
       "url": "https://t.me/eoltravel/13108"
-    },
-    {
-      "id": "13107",
-      "headline": "ALISCAFI ",
-      "text": "ALISCAFI \n\n7:30 da Milazzo ( 8:45 da Lipari )\n\n🟡 con riserva lo scalo di Ginostra stromboli\n\nLo scalo di Stromboli con rserva è stato Omesso ❌ \n\nQuindi:\n\n- 7:30 da Milazzo \n- 8:25 da Vulcano\n- 8:45 da Lipari \n- 9:15 da S.M. Salina\n- 9:50 da Panarea \n- 10:20 da Ginostra 🟡 \nper Stromboli ❌ \n\n- 11:00 da Stromboli ❌ \n- 11:15 da Ginostra 🟡 \n- 11:45 da Panarea \n- 12:20 da S.M. Salina \n- 12:55 da Lipari \n- 13:10 da Vulcano\nper Milazzo",
-      "publishedAt": "2026-12-28T10:11:24+00:00",
-      "url": "https://t.me/eoltravel/13107"
     }
   ]
 }
