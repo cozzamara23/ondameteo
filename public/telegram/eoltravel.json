@@ -1,8 +1,29 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2027-01-02T17:25:16.197667+00:00",
+  "updatedAt": "2027-01-02T17:40:22.885683+00:00",
   "items": [
+    {
+      "id": "13143",
+      "headline": "📌 Nota: ricordiamo che le comunicazioni relative al meteo non hanno carattere di ufficialità, ma hanno il solo fine di darvi qualche suggerimento fondato sull'esperienza per aiutar",
+      "text": "📌 Nota: ricordiamo che le comunicazioni relative al meteo non hanno carattere di ufficialità, ma hanno il solo fine di darvi qualche suggerimento fondato sull'esperienza per aiutarvi ad organizzare i vostri viaggi. \nLa situazione effettiva potrà comunque essere migliore o peggiore delle previsioni.",
+      "publishedAt": "2027-01-02T17:29:57+00:00",
+      "url": "https://t.me/eoltravel/13143"
+    },
+    {
+      "id": "13142",
+      "headline": "🟥 Domani, domenica 3 Gennaio è possibile che tutti i collegamenti verranno sospesi. ✅ Possiamo confermare solo la partenza della nave F. Lippi alle 7:00 da Milazzo (ma non è detto ",
+      "text": "🟥 Domani, domenica 3 Gennaio è possibile che tutti i collegamenti verranno sospesi. ✅ Possiamo confermare solo la partenza della nave F. Lippi alle 7:00 da Milazzo (ma non è detto che tornerà, ne alle 9:30 ne tantomeno alle 17:15): potrebbe essere l'unica partenza di domani.\n\n🟥 Lunedì 4 Gennaio si prospetta una situazione sostanzialmente simile: il meteo è previsto pessimo per gran parte della giornata. In serata è previsto un miglioramento, e in tal caso è possibile che qualcuna delle ultime partenze venga effettuata. ✅ E' comunque probabile che partirà la nave Nerea, con partenza alle 7:00 da Milazzo (potenzialmente fino ad Alicudi) e rientro nel pomeriggio (16:45 da Lipari). 🟡 E' anche possibile che partirà la nave delle 17:15 da Milazzo. Per gli aliscafi si vedrà: forse si potrebbe aprire una finestra in serata.\n\n🟧 Martedì 5 viceversa la situazione della mattina potrebbe essere relativamente buona, ma è previsto un rinnovato peggioramento nel pomeriggio, che potrebbe nuovamente fermare i collegamenti. Possibile la prima partenza della nave F. Lippi delle 7:00 da Lipari (se verrà la sera prima) e probabile il viaggio della Nerea (alle 7:00 da Milazzo fino a Stromboli e ritorno nel pomeriggio). Qualche partenza di aliscafi potrebbe essere effettuata in mattinata, ma potrebbero nuovamente fermarsi presto.\n\nE' presto per fare previsioni accurate per i giorni successivi, ma sembra che mercoledì sarà brutto e poco praticabile per tutta la giornata, e così anche giovedì mattina. La situazione sembrerebbe sbloccarsi giovedì pomeriggio.\n\nEntro stasera faremo un riepilogo delle corse già sospese e confermate per domani.\n\nContinueremo come sempre ad aggiornare il canale appena avremo ulteriori info: in bocca al lupo e buon vento! 🐺 🌬",
+      "publishedAt": "2027-01-02T17:27:23+00:00",
+      "url": "https://t.me/eoltravel/13142"
+    },
+    {
+      "id": "13141",
+      "headline": "ℹ️ AGGIORNAMENTO METEO PER I PROSSIMI GIORNI ",
+      "text": "ℹ️ AGGIORNAMENTO METEO PER I PROSSIMI GIORNI \n\nCari passeggeri, confermiamo le pessime previsioni già annunciate ieri, in relativo peggioramento.",
+      "publishedAt": "2027-01-02T17:26:44+00:00",
+      "url": "https://t.me/eoltravel/13141"
+    },
     {
       "id": "13140",
       "headline": "🔴 ALISCAFI: SOSPESA 19:15 DA MILAZZO ",
@@ -65,27 +86,6 @@
       "text": "ALISCAFI \n\n12:30 da Milazzo (13:45 da Lipari) \n🟡 con riserva per S.M. Salina e Rinella\n\nQuindi:\n\n- 12:30 da Milazzo \n- 13:25 da Vulcano \n- 13:45 da Lipari \nper S.M. Salina 🟡 e Rinella 🟡 \n\n- 14:20 da S.M. Salina 🟡 \n- 14:35 da Rinella 🟡 \n- 15:10 da Lipari \n- 15:25 da Vulcano \nper Milazzo",
       "publishedAt": "2027-01-02T10:18:18+00:00",
       "url": "https://t.me/eoltravel/13131"
-    },
-    {
-      "id": "13130",
-      "headline": "ALISCAFI ",
-      "text": "ALISCAFI \n\n10:30 da Milazzo (11:45 da Lipari)\n🟡 Con riserva lo scalo di Rinella\n\nQuindi:\n\n- 10:30 da Milazzo \n- 11:25 da Vulcano\n- 11:45 da Lipari\n- 12:15 da S.M. Salina \nper Rinella 🟡 \n\n- 13:00 da Rinella 🟡 \n- 13:15 da S.M. Salina\n- 13:50 da Lipari \n- 14:05 da Vulcano\nper Milazzo",
-      "publishedAt": "2027-01-02T07:44:05+00:00",
-      "url": "https://t.me/eoltravel/13130"
-    },
-    {
-      "id": "13129",
-      "headline": "NAVI ",
-      "text": "NAVI \n\n9:30 da Milazzo (11:55 da Lipari )\n🟡 con riserva per Rinella e S.M.Salina \n\nQuindi: \n\n- 9:30 da Milazzo \n- 11:20 da Vulcano\n- 11:55 da Lipari\nper Rinella e S.M. Salina 🟡 \n\n- 12:55 da Rinella 🟡 \n- 13:30 da S.M. Salina 🟡 \n- 14:30 da Lipari \n- 15:00 da Vulcano\nper Milazzo",
-      "publishedAt": "2027-01-02T06:58:34+00:00",
-      "url": "https://t.me/eoltravel/13129"
-    },
-    {
-      "id": "13128",
-      "headline": "🔴 ALISCAFI SOSPESA 7:30 DA MILAZZO ",
-      "text": "🔴 ALISCAFI SOSPESA 7:30 DA MILAZZO \n\n❌ Sospese quindi:\n\n- 7:30 da Milazzo \n- 8:25 da Vulcano\n- 8:45 da Lipari \n- 9:15 da S.M. Salina\n- 9:50 da Panarea \nper Ginostra e Stromboli\n\n- 11:00 da Stromboli \n- 11:15 da Ginostra \n- 11:45 da Panarea \n- 12:20 da S.M. Salina\n- 12:55 da Lipari \n- 13:10 da Vulcano\nper Milazzo",
-      "publishedAt": "2027-01-02T05:51:07+00:00",
-      "url": "https://t.me/eoltravel/13128"
     }
   ]
 }
