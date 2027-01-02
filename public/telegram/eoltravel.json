@@ -1,8 +1,22 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2027-01-02T04:49:45.385927+00:00",
+  "updatedAt": "2027-01-02T05:04:50.806552+00:00",
   "items": [
+    {
+      "id": "13127",
+      "headline": "ALISCAFI ",
+      "text": "ALISCAFI \n\n6:45 da Milazzo ( 8:00 da Lipari )\n❌ omette gli scali di Filicudi , Alicudi e Rinella\n⚠️ riprende la linea da S. M. Salina alle 11:15\n\nQuindi:\n\n- 6:45 da Milazzo \n- 7:45 da Vulcano\n- 8:00 da Lipari \n- 8:35 da S.M. Salina\n- 8:50 da Rinella ❌ \n- 9:25 da Filicudi ❌ \nper Alicudi ❌ \n\n- 10:05 da Alicudi ❌ \n- 10:40 da Filicudi ❌ \n- 11:15 da S.M. Salina ( invece dello scalo di Rinella )\n- 11:50 da Lipari \n- 12:05 da da Vulcano\nper Milazzo",
+      "publishedAt": "2027-01-02T05:02:16+00:00",
+      "url": "https://t.me/eoltravel/13127"
+    },
+    {
+      "id": "13126",
+      "headline": "ALISCAFI ",
+      "text": "ALISCAFI \n\n5:45 da Milazzo \n🟡 con riserva per Ginostra e Stromboli\n\nQuindi:\n\n- 5:45 da Milazzo \nper Ginostra 🟡 e Stromboli 🟡 \n\n- 7:15 da Stromboli 🟡 \n- 7:30 da Ginostra 🟡 \n- 8:00 da Panarea\n- 8:35 da Lipari \n- 8:50 da Vulcano\nper Milazzo",
+      "publishedAt": "2027-01-02T04:58:02+00:00",
+      "url": "https://t.me/eoltravel/13126"
+    },
     {
       "id": "13125",
       "headline": "📌 Nota: ricordiamo che le comunicazioni relative al meteo non hanno carattere di ufficialità, ma hanno il solo fine di darvi qualche suggerimento fondato sull'esperienza per aiutar",
@@ -72,20 +86,6 @@
       "text": "ALISCAFI \n\n6:45 da Milazzo ( 8:00 da Lipari )\n❌ omette Filicudi e Alicudi\n\nQuindi:\n\n- 6:45 da Milazzo \n- 7:45 da Vulcano\n- 8:00 da Lipari \n- 8:35 da S.M. Salina\n- 8:50 da Rinella \n- 9:25 da Filicudi ❌ \nper Alicudi ❌ \n\n- 10:05 da Alicudi ❌ \n- 10:40 da Filicudi ❌ \n- 11:15 da Rinella \n- 11:50 da Lipari \n- 12:05 da da Vulcano\nper Milazzo",
       "publishedAt": "2027-01-01T05:16:16+00:00",
       "url": "https://t.me/eoltravel/13114"
-    },
-    {
-      "id": "13113",
-      "headline": "ALISCAFI ",
-      "text": "ALISCAFI \n\n5:45 da Milazzo \n🟡 con riserva per Ginostra\n\nQuindi:\n\n- 5:45 da Milazzo \nper Ginostra 🟡 e Stromboli \n\n- 7:15 da Stromboli \n- 7:30 da Ginostra 🟡 \n- 8:00 da Panarea\n- 8:35 da Lipari \n- 8:50 da Vulcano\nper Milazzo",
-      "publishedAt": "2027-01-01T04:36:33+00:00",
-      "url": "https://t.me/eoltravel/13113"
-    },
-    {
-      "id": "13112",
-      "headline": "Salutiamo il 2026 con questa bella foto del team Eoltravel (quasi) al completo, e vi auguriamo un buon inizio 2027!",
-      "text": "Salutiamo il 2026 con questa bella foto del team Eoltravel (quasi) al completo, e vi auguriamo un buon inizio 2027!\n\nGrazie per averci scelto e per rinnovare ogni giorno la vostra fiducia in noi.\n\nIn bocca al lupo, buon vento e buon anno! 🐺 🌬 🎉 \n\nPS: accura che nei prossimi giorni porta malutempuni... ci aggiorniamo domani 😉",
-      "publishedAt": "2026-12-31T20:02:24+00:00",
-      "url": "https://t.me/eoltravel/13112"
     }
   ]
 }
