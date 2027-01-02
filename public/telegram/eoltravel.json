@@ -1,8 +1,15 @@
 {
   "channel": "eoltravel",
   "channelUrl": "https://t.me/eoltravel",
-  "updatedAt": "2027-01-02T06:50:29.651468+00:00",
+  "updatedAt": "2027-01-02T07:05:35.458248+00:00",
   "items": [
+    {
+      "id": "13129",
+      "headline": "NAVI: 09:30 DA MILAZZO ",
+      "text": "NAVI: 09:30 DA MILAZZO \n\n🟡 Gli scali di Rinella e S.M.Salina saranno effettusti con riserva\n\n- 9:30 da Milazzo \n- 11:20 da Vulcano\n- 11:55 da Lipari\nper Rinella e S.M. Salina 🟡 \n\n- 12:55 da Rinella 🟡 \n- 13:30 da S.M. Salina 🟡 \n- 14:30 da Lipari \n- 15:00 da Vulcano\nper Milazzo",
+      "publishedAt": "2027-01-02T06:58:34+00:00",
+      "url": "https://t.me/eoltravel/13129"
+    },
     {
       "id": "13128",
       "headline": "🔴 ALISCAFI SOSPESA 7:30 DA MILAZZO ",
@@ -79,13 +86,6 @@
       "text": "ALISCAFI \n\n7:30 da Milazzo ( 8:45 da Lipari )\n❌ omette Ginostra \n🟡 con risera per Stromboli e Panarea\n\nQuindi:\n\n- 7:30 da Milazzo \n- 8:25 da Vulcano\n- 8:45 da Lipari \n- 9:15 da S.M. Salina\n- 9:50 da Panarea 🟡 \n- 10:20 da Ginostra ❌ \nper Stromboli 🟡 \n\n- 11:00 da Stromboli 🟡 \n- 11:15 da Ginostra ❌ \n- 11:45 da Panarea 🟡 \n- 12:20 da S.M. Salina \n- 12:55 da Lipari \n- 13:10 da Vulcano\nper Milazzo",
       "publishedAt": "2027-01-01T05:56:01+00:00",
       "url": "https://t.me/eoltravel/13116"
-    },
-    {
-      "id": "13115",
-      "headline": "ALISCAFI ",
-      "text": "ALISCAFI \n\n6:40 da Lipari\n🟡 con riserva per Rinella\n\nQuindi:\n\n- 6:40 da Lipari\nper S.M. Salina e Rinella 🟡 \n\n- 7:20 da Rinella 🟡 \n- 7:35 da S.M. Salina\n- 8:10 da Lipari\n- 8:25 da Vulcano\nper Milazzo",
-      "publishedAt": "2027-01-01T05:21:45+00:00",
-      "url": "https://t.me/eoltravel/13115"
     }
   ]
 }
